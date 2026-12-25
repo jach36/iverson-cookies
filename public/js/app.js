@@ -37,12 +37,11 @@ if (menu) {
   const bar = $('.closed');
   const shut = c && `We’re closed ${c.from === c.to ? fmt(c.from, d) : `${fmt(c.from, d)} to ${fmt(c.to, d)}`}${c.reason ? ' for ' + esc(c.reason) : ''}.`;
   if (c && bar) { bar.innerHTML = `${shut} You can still order now and we’ll fill it when we’re back.`; bar.hidden = false; }
-  if (c) $('.lh')?.insertAdjacentHTML('afterbegin', `<p class="shut">${shut}</p>`);
   if (!menu.live.ship || !menu.live.pickup) document.body.insertAdjacentHTML('beforeend', '<div class="preview">Preview with sample prices</div>');
 }
 const rolls = $$('.roll,.cut'), nav = $('.nav'), stage = $('.stage');
 function onScroll() {
-  nav.classList.toggle('on', stage ? stage.getBoundingClientRect().bottom <= innerHeight + 2 : scrollY > 30);
+  nav.classList.toggle('on', stage ? stage.getBoundingClientRect().bottom <= 110 : scrollY > 30);
   if (!still) for (const r of rolls) { const b = r.parentElement.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) continue; const p = (innerHeight - b.top) / (innerHeight + b.height), w = r.offsetWidth;
     r.style.transform = r.classList.contains('roll') ? `translateX(${-w + p * (innerWidth + w)}px) rotate(${(p * (innerWidth + w)) / (Math.PI * w) * 360}deg)` : `rotate(${p * 140}deg)`; }
 }

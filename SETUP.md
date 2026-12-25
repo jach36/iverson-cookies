@@ -35,10 +35,10 @@ Make one item with exactly that name in the **shipping** account, and don't show
 
 
 **Homepage cookies.** To give a cookie its own spinning picture, open the item and add a second photo of one cookie with the background removed.
-- Keep the normal photo first. The menu uses the first photo, and the homepage looks for the see-through one.
+- Keep the normal photo first. It shows when someone opens the cookie. The see-through one shows on the homepage and in the Our cookies menu.
 - It has to be a PNG with a transparent background, cropped close to the cookie, about 1200 pixels wide and under 3 MB. On an iPhone, press and hold the cookie in a photo, then tap Share and Save Image. If it saves with a white background, use a background remover such as remove.bg.
 - To replace a picture, delete the old see-through photo and add the new one. If a cookie is in both accounts, one see-through photo in either account is enough.
-- A cookie without a see-through photo uses the built-in cut-out if there is one, or its normal photo in a circle.
+- A cookie without a see-through photo uses the built-in cut-out if there is one, or its normal photo. To change the picture of a cookie that has a built-in cut-out, add a see-through photo to it.
 
 To choose which cookies appear and in what order, add this line, using item names from Square (up to 12):
 

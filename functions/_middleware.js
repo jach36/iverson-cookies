@@ -1,7 +1,7 @@
 // Puts the live menu and hours into the page before it's sent, so Google and AI engines can read them.
 import { getMenu } from '../lib/square.js';
 import { card } from '../public/js/render.js';
-import { giants } from '../public/js/lineup.js';
+import { giants, shelf } from '../public/js/lineup.js';
 import { clock } from '../public/js/dates.js';
 const PAGES = new Set(['/', '/order', '/monthly']), D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hhmm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, safe = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -25,7 +25,7 @@ async function page(ctx) {
       for (const c of menu.settings.closures) o.openingHoursSpecification.push({ '@type': 'OpeningHoursSpecification', validFrom: c.from, validThrough: c.to, opens: '00:00', closes: '00:00' });
       if (!menu.live.ship) delete o.hasMenu; t.replace(safe(o), { html: true }); } });
   let buf = '';
-  if (PAGES.has(path)) r.on('head', { element: e => e.append(`<script type="application/json" id="menu-data">${safe(menu)}</script>`, { html: true }) }).on('#grid', { element: e => e.setInnerContent(menu.ship.map(card).join(''), { html: true }) });
+  if (PAGES.has(path)) r.on('head', { element: e => e.append(`<script type="application/json" id="menu-data">${safe(menu)}</script>`, { html: true }) }).on('#grid', { element: e => e.setInnerContent(shelf(menu, 'ship').map(x => card(x.item, x.art)).join(''), { html: true }) });
   if (PAGES.has(path)) { const g = giants(menu); r.on('[data-home]', { element(e) { const u = g[+e.getAttribute('data-home')]; if (u) e.setAttribute(e.tagName === 'link' ? 'href' : 'src', u); } }); }
   const out = r.transform(res); if (PAGES.has(path)) { const h = new Response(out.body, out); h.headers.set('Cache-Control', 'no-cache'); h.headers.delete('ETag'); return h; } return out;
 }

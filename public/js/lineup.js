@@ -13,7 +13,7 @@ export function art(menu, item) {
   if (q) return { src: q.cut, big: q.cutW >= 700 ? q.cut : '', spare: spare || item.image }; return c ? { src: spare, big: file(c[2]) || '', spare: item.image } : null;
 }
 export function lineup(menu) {
-  const out = [], used = new Set(), put = ({ s, p }) => { const item = s || p; if (used.has(item)) return; used.add(item); if (p) used.add(p); const a = art(menu, item); if (a || item.image) out.push({ ...(a || { src: item.image, big: '', round: 1 }), item, only: s ? '' : 'pickup only' }); };
+  const out = [], used = new Set(), put = ({ s, p }) => { const item = s || p; if (used.has(item)) return; used.add(item); if (p) used.add(p); const a = art(menu, item); if (a || item.image) out.push({ ...(a || { src: item.image, big: '', round: 1 }), item, s, p }); };
   for (const name of menu.settings.home || []) { const f = named(menu, name); if (f) put(f); }
   if (out.length) return out.slice(0, 12);
   for (const [, re] of CUT) { const s = menu.ship.find(i => re.test(i.name)), p = menu.pickup.find(i => re.test(i.name)); if (s || p) put({ s, p }); }
@@ -22,6 +22,11 @@ export function lineup(menu) {
   const extra = out.splice(0).slice(0, 12); out.push(...mine.slice(0, 12 - extra.length), ...extra);
   for (const i of menu.ship) if (out.length < 12 && !used.has(i) && i.image && /cookie|doodle/i.test(i.name)) put({ s: i });
   return out;
+}
+/** The menu for one tab: homepage cookies first, with their cut-out pictures, then everything else with its photo. */
+export function shelf(menu, mode) {
+  const top = lineup(menu).map(f => ({ item: mode === 'ship' ? f.s : f.p, art: f })).filter(x => x.item && menu[mode].includes(x.item)), seen = new Set(top.map(x => x.item));
+  return [...top, ...menu[mode].filter(i => !seen.has(i)).map(item => ({ item }))];
 }
 /** Pictures for the giant cookies: the first two in the lineup that are sharp enough. */
 export const giants = menu => lineup(menu).map(f => f.big).filter(Boolean);
