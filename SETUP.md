@@ -16,7 +16,11 @@ The website checks Square about once a minute.
 
 **Pickup only or shipping only.** Type `Pickup only` in an item's name or description and the website keeps it off the Shipping menu, whichever account it is in. `Shipping only` keeps it off the Pickup menu.
 
-**An item is on the website but shouldn't be.** Look in both Square accounts, because the same cookie can be in each. Delete or archive it, or turn it off for the online store, then refresh the website after a minute. An item that was never turned on for the online store stays off this website too, so turn that on for new items.
+**An item is on the website but shouldn't be.** Open **Items**, then **Item library**, find the item, and set its online visibility to hidden. Then refresh the website after a minute.
+- The **Editor** in Square Online only changes the pages of the old Square website. Taking an item out of a featured section there doesn't change this website.
+- Archiving or deleting an item also takes it off the Square register in the store. To keep selling it at the counter, hide it online instead.
+- The same cookie can be in both accounts. Shipping is "Iverson Mall Cookies" and pickup is "Iverson Cookies".
+- An item that was never turned on for the online store stays off this website too, so turn that on for new items.
 
 ### The "Website settings" item
 Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. Type these lines in its description:
