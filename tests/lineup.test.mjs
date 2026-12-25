@@ -1,3 +1,4 @@
+import { oldAddress } from '../functions/_middleware.js';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { readPng, addCutouts } from '../lib/cutout.js'; import { lineup, giants, orbit } from '../public/js/lineup.js'; import { buildMenu } from '../lib/square.js'; import { png } from './png.mjs';
 const sample = JSON.parse(fs.readFileSync(new URL('../public/data/sample-menu.json', import.meta.url))), menu = async (s = '') => { const m = await buildMenu({}, structuredClone(sample)); if (s) m.settings.home = s.split(', '); return m; };
@@ -18,4 +19,9 @@ test('every item gets a turn in orbit', async () => {
   const m = await menu(), o = orbit(m, 'ship'), names = o.map(f => f.name); for (const i of m.ship) if (i.image) assert.ok(names.includes(i.name), i.name);
   assert.ok(o.some(f => /brownie/i.test(f.name) && f.round)); assert.ok(o.some(f => /oreo/i.test(f.name) && !f.item)); assert.ok(!orbit(m, 'pickup').some(f => /shirt/i.test(f.name)));
   m.ship.find(i => /brownie/i.test(i.name)).cut = 'b.png'; assert.ok(orbit(m, 'ship').some(f => f.src === 'b.png' && !f.round));
+});
+test('old addresses land on the new site', () => {
+  assert.equal(oldAddress('https://pickup.iversoncookies.com/s/order?x=1'), 'https://iversoncookies.com/?mode=pickup#shop');
+  assert.equal(oldAddress('https://www.iversoncookies.com/faq?a=1'), 'https://iversoncookies.com/faq?a=1');
+  for (const u of ['https://iversoncookies.com/', 'https://iverson-cookies.pages.dev/order']) assert.equal(oldAddress(u), null);
 });

@@ -10,8 +10,14 @@ export function hoursText(h) {
   for (const i of order) { const r = rows.at(-1); if (r && r.t === t(h[i])) r.b = i; else rows.push({ a: i, b: i, t: t(h[i]) }); }
   return rows.map(r => `${s(D[r.a])}${r.a === r.b ? '' : ' to ' + s(D[r.b])} ${r.t}`).join('<br>');
 }
+/** Sends www. to the main address, and the old pickup store's address to the Pickup menu. */
+export function oldAddress(url) {
+  const u = new URL(url), [, sub, host] = u.hostname.match(/^(www|pickup)\.(.+)$/) || []; if (!sub) return null;
+  return sub === 'www' ? `https://${host}${u.pathname}${u.search}` : `https://${host}/?mode=pickup#shop`;
+}
 // The temporary *.pages.dev address works for testing but stays out of Google, so only the real domain is listed.
 export async function onRequest(ctx) {
+  const moved = oldAddress(ctx.request.url); if (moved) return Response.redirect(moved, 301);
   const res = await page(ctx); if (!new URL(ctx.request.url).hostname.endsWith('.pages.dev')) return res;
   const h = new Response(res.body, res); h.headers.set('X-Robots-Tag', 'noindex'); return h;
 }

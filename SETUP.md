@@ -88,9 +88,31 @@ If you change the flat-rate states or the 2-box limit, also update the Shipping 
 2. **Cloudflare.** Workers & Pages, Create application, then the Cloudflare Pages link at the bottom, Import an existing Git repository. Build command `node build.mjs`, output directory `public`.
 3. **Square test run.** `node tests/sandbox.mjs` places test orders in Square's sandbox and prints what Square stored.
 4. **Square access.** In each Square account, create an app at developer.squareup.com and copy its **production** access token into the Cloudflare project under Settings, Variables and Secrets, as an encrypted secret: `SQUARE_SHIP_TOKEN` for shipping, `SQUARE_PICKUP_TOKEN` for pickup. Then redeploy. Never put a token in a file, email or chat.
-5. **Check.** Place one real shipping, pickup and monthly order on the pages.dev address and refund them.
-6. **Domain.** Add iversoncookies.com to Cloudflare as a free zone. Before changing nameservers at Squarespace, check that Cloudflare copied the `pickup` CNAME, both mailgun MX records and the SPF TXT record. Then add the domain to the Pages project under Custom domains.
-7. **Search.** Add the site to Google Search Console and Bing Webmaster Tools, and submit /sitemap.xml.
+5. **Check.** Work through the checklist below on the pages.dev address.
+6. **Switch.** Follow the switchover steps below.
+
+### Checklist before the switch
+The old Square stores keep taking orders until the switch, so there is no rush.
+- "Website settings" is in the shipping account, and typing a ZIP code on the order page shows the right shipping price.
+- The next holiday closing has a `Closed:` line, and the order page shows the notice.
+- A changed price in each Square account shows on the website in about a minute. Change it back afterward.
+- An item marked sold out in Square can't be ordered.
+- A real pickup order, shipping order and monthly order each show up in the right Square account with the items, note, address or pickup time, tax and total. The customer gets a receipt, and the bakery gets its usual alert. Refund each one in Square.
+- Someone at the bakery has made up an order from what Square shows and had everything they needed.
+
+### Switchover
+Pick a quiet hour, such as after closing.
+1. In Squarespace, open the domain and turn DNSSEC off if it's on. Take a photo of the DNS records and the current nameservers.
+2. In Cloudflare, add `iversoncookies.com` as a domain on the Free plan. Compare the records it finds with the photo. Both mailgun MX records, the SPF TXT record and the `pickup` record need to be there.
+3. In Squarespace, change the nameservers to the two Cloudflare gives. Wait until Cloudflare shows the domain as Active. This is often under an hour and can take a day.
+4. In the Pages project, open Custom domains and add `iversoncookies.com`, `www.iversoncookies.com` and `pickup.iversoncookies.com`. If Cloudflare says a record already exists for one, let it replace the record. The website sends the pickup address to the Pickup menu.
+5. Open all three addresses on a phone and place one small order.
+6. In each Square account, unpublish the old online store. Keep the Square accounts, items and payments as they are.
+7. Set the 3 month plan's price in Square. The old store used the same item, so this waits until the old store is off.
+8. Change the website, order and menu links on Google Business Profile, Facebook, Instagram, Yelp and any printed QR codes.
+9. Add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
+
+**To go back:** remove the custom domains in the Pages project, put the old records from the photo back in Cloudflare, forward the main address to the old store, and publish the old store again.
 
 ## For developers
 Pages are in `src/`. Run `node build.mjs` after editing them. `lib/square.js` reads Square, `functions/api/checkout.js` creates the payment link, `public/js/dates.js` holds the holiday rules. Tests: `node --test tests/dates.test.mjs` and `bash tests/run.sh`.
