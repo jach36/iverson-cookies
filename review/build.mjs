@@ -9,7 +9,7 @@ fs.writeFileSync(D + 'fonts.css', faces.join('\n').replace(/url\(\/fonts\/([\w-]
 const css = rel(faces.reduce((s, f) => s.replace(f, ''), src)).replace(/@media(\((?:min|max)-width:[^)]*\)){:root{/g, '@container $1{#site{').replace(/@media(\((?:min|max)-width)/g, '@container $1').replace(/([\d.]+)(?:[ds]?vh)\b/g, '$1cqh').replace(/([\d.]+)vw\b/g, '$1cqw') + '\n.preview{display:none}';
 for (const d of ['c', 'menu']) fs.cpSync(P + 'img/' + d, D + 'img/' + d, { recursive: true });
 let head, foot, pages = '', run = '';
-for (const f of fs.readdirSync(P, { recursive: true }).filter(f => f.endsWith('.html')).sort()) {
+for (const f of fs.readdirSync(P, { recursive: true }).filter(f => f.endsWith('.html') && f !== '404.html').sort()) {
   const h = read(f), id = f.replace('.html', ''), js = [...h.matchAll(/<script type="module" src="\/js\/(\w+)\.js"><\/script>/g)].map(m => m[1]).filter(j => j !== 'thanks');
   const body = rel(h.slice(h.indexOf('<body>') + 6, h.indexOf('</body>')).replace(/<script.*?<\/script>/gs, '')), a = body.indexOf('<main'), z = body.indexOf('</main>') + 7;
   if (id === 'index') { head = body.slice(0, a).trim(); foot = body.slice(z).trim(); }
