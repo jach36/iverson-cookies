@@ -14,6 +14,8 @@ The website checks Square about once a minute.
 
 **Shipping and pickup are two Square accounts.** An item in the shipping account shows under Shipping. An item in the pickup account shows under Pickup. To sell something both ways, add it to both.
 
+**Pickup only or shipping only.** Type `Pickup only` in an item's name or description and the website keeps it off the Shipping menu, whichever account it is in. `Shipping only` keeps it off the Pickup menu.
+
 ### The "Website settings" item
 Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. Type these lines in its description:
 
