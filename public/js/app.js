@@ -40,9 +40,16 @@ if (menu) {
   if (!menu.live.ship || !menu.live.pickup) document.body.insertAdjacentHTML('beforeend', '<div class="preview">Preview with sample prices</div>');
 }
 const rolls = $$('.roll,.cut'), nav = $('.nav'), stage = $('.stage');
+let glide = scrollY, turning = 0, before = 0;
+// The rolling cookies follow the scroll with a short glide instead of jumping with each wheel click.
+function roll(t) {
+  turning = 0; const dt = Math.min(50, t - (before || t)), gap = scrollY - glide; before = t; glide = Math.abs(gap) < .5 ? scrollY : glide + gap * (1 - Math.exp(-dt / 150));
+  for (const r of rolls) { const b = r.parentElement.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) continue; const p = (innerHeight - b.top + glide - scrollY) / (innerHeight + b.height), w = r.offsetWidth;
+    r.style.transform = r.classList.contains('roll') ? `translateX(${-w + p * (innerWidth + w)}px) rotate(${(p * (innerWidth + w)) / (Math.PI * w) * 360}deg)` : `rotate(${p * 140}deg)`; }
+  if (glide !== scrollY) turning = requestAnimationFrame(roll); else before = 0;
+}
 function onScroll() {
   nav.classList.toggle('on', stage ? stage.getBoundingClientRect().bottom <= 110 : scrollY > 30);
-  if (!still) for (const r of rolls) { const b = r.parentElement.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) continue; const p = (innerHeight - b.top) / (innerHeight + b.height), w = r.offsetWidth;
-    r.style.transform = r.classList.contains('roll') ? `translateX(${-w + p * (innerWidth + w)}px) rotate(${(p * (innerWidth + w)) / (Math.PI * w) * 360}deg)` : `rotate(${p * 140}deg)`; }
+  if (!still && rolls.length) turning ||= requestAnimationFrame(roll);
 }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
