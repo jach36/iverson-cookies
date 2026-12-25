@@ -31,8 +31,7 @@ Make one item with exactly that name in the **shipping** account, and don't show
     Large platters count as: 4 boxes
     Days needed before shipping: 1
     Hours needed before pickup: 3
-    Closed: Dec 24 2026 to Dec 28 2026, the holiday
-    Closed: Jul 3 2027 to Jul 6 2027, a family trip, back Jul 8 2027
+    Closed: Nov 25 2027 to Nov 28 2027, Thanksgiving
 
 
 **Homepage cookies.** To give a cookie its own spinning picture, open the item and add a second photo of one cookie with the background removed.
