@@ -10,10 +10,26 @@ Products, photos, prices, hours and holiday closings come from Square. The websi
 |---|---|
 | Products, prices, photos, sold-out items | Square |
 | Pickup hours | Square, business hours in the pickup account |
-| Shipping prices, monthly plans, holiday closings, homepage cookies | The "Website settings" item in the Square shipping account |
+| Shipping prices, monthly plans, holiday closings, which cookies come first | The "Website settings" item in the Square shipping account |
 | Page text, articles and design | The files in `src/` and `public/css/` |
 
 Changes in Square show up on the site in about a minute. [SETUP.md](SETUP.md) explains each setting and has the lines to paste into "Website settings".
+
+## Running the store from Square
+
+There are two Square accounts. Items in the shipping account show under Shipping, and items in the pickup account show under Pickup.
+
+**To add an item:** create it in Square with a name, price, category and description, then add two photos. The first is the normal photo. The second is a cut-out, which is a PNG with the background removed. Do this for everything, including brownies, goody bags and gift boxes.
+
+**The homepage orbit:** every item on the menu takes a turn circling the big cookie, then comes down into Our cookies as people scroll. Items with a cut-out look best. Items without one use their normal photo in a circle until a cut-out is added.
+
+**Pickup only or shipping only:** type `Pickup only` or `Shipping only` in the item's description, and the website keeps it off the other menu. The website can't read Square's own pickup and shipping switches, so the words are what count.
+
+**To take something down:** archive it, or mark it sold out. An item without a price doesn't show.
+
+[SETUP.md](SETUP.md#adding-an-item-with-its-photos) has the steps for taking the photo, removing the background and uploading it.
+
+**If someone else is making the cut-outs:** they can upload the finished PNG to the item in Square. To build one into the website instead, save it as a WebP in `public/img/c/` and add a line for it to `CUT` in `public/js/lineup.js`.
 
 ## Going live
 

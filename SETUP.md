@@ -9,7 +9,7 @@ The website checks Square about once a minute.
 | Add or remove a cookie | Add the item, or archive it |
 | Sold out for now | Mark it sold out |
 | Pickup hours | Edit the location's business hours in the pickup account |
-| The spinning homepage cookies | Add a see-through photo to the cookie (below) |
+| The picture of a cookie in the menu and the homepage orbit | Add a cut-out photo to the item (below) |
 | Holidays, vacations, shipping fee | Edit the "Website settings" item (below) |
 
 **Shipping and pickup are two Square accounts.** An item in the shipping account shows under Shipping. An item in the pickup account shows under Pickup. To sell something both ways, add it to both.
@@ -36,17 +36,34 @@ Make one item with exactly that name in the **shipping** account, and don't show
     Closed: Nov 25 2027 to Nov 28 2027, Thanksgiving
 
 
-**Homepage cookies.** To give a cookie its own spinning picture, open the item and add a second photo of one cookie with the background removed.
-- Keep the normal photo first. It shows when someone opens the cookie. The see-through one shows on the homepage and in the Our cookies menu.
-- It has to be a PNG with a transparent background, cropped close to the cookie, about 1200 pixels wide and under 3 MB. On an iPhone, press and hold the cookie in a photo, then tap Share and Save Image. If it saves with a white background, use a background remover such as remove.bg.
-- To replace a picture, delete the old see-through photo and add the new one. If a cookie is in both accounts, one see-through photo in either account is enough.
-- A cookie without a see-through photo uses the built-in cut-out if there is one, or its normal photo. To change the picture of a cookie that has a built-in cut-out, add a see-through photo to it.
+### Adding an item with its photos
+1. In Square, open **Items** and create the item in the shipping account, the pickup account, or both.
+2. Give it a name, a price and a category, such as Cookies, Platters, Gift boxes or Desserts. Categories become the filter buttons on the menu. If every item in an account is in the same category, the website sorts them by name instead.
+3. In the description, write what's in the box, including the count, such as "15 cookies." The count shows on the menu. If customers need to pick a flavor or size, write "Please add a note with your choice" and the website asks for it.
+4. Add the normal photo first. It shows when someone opens the item.
+5. Add the cut-out photo second (below). It shows in the menu and in the spinning orbit on the homepage.
 
-To choose which cookies appear and in what order, add this line, using item names from Square (up to 12):
+Everything on the menu takes a turn in the orbit, then comes down into Our cookies as people scroll. That includes brownies, goody bags and boxes. An item with no cut-out still takes its turn, with its normal photo in a circle.
+
+### Making a cut-out photo
+A cut-out is a picture with the background removed, so only the cookie, bag or box shows.
+1. Take the photo from straight above for cookies, or straight on for bags and boxes. Use daylight and a plain background in a different color from the item. Show one item, with all of it in the picture.
+2. Remove the background. On an iPhone, open the photo, press and hold the item, then tap Share and Save Image. On a computer, use a background remover such as remove.bg.
+3. Crop close to the item. Save it as a **PNG**, about 1200 pixels wide and under 3 MB. A JPG can't have a see-through background.
+4. Upload it to the item in Square as the second photo. The website finds it within a few minutes.
+
+- If the picture still has a white box around it on the website, the background was saved as white. Remove it again and save as PNG.
+- If an item is in both accounts with the same name, one cut-out in either account is enough.
+- To replace a cut-out, delete the old one in Square and add the new one.
+- Some cookies have a cut-out built into the website. A cut-out in Square replaces it.
+- Keep normal photos under about 500 KB, so the menu loads quickly on phones.
+
+### Choosing which cookies come first
+To choose which cookies lead the orbit and the menu, add this line to "Website settings", using item names from Square (up to 12). The rest of the menu follows them:
 
     Homepage cookies: Snickerdoodles, Strawberry Shortcake Cookies, Chocolate Chip Cookies
 
-The giant spinning cookie is the first one on the list with a picture at least 700 pixels wide. Without this line, the site uses its usual lineup, and any new cookie with a see-through photo joins it.
+The giant spinning cookie is the first one on the list with a cut-out at least 700 pixels wide. Without this line, the site uses its usual order.
 
 **Shipping prices.** Each "Shipping to" line covers a place. List states, or ZIP codes and ZIP ranges, such as `Shipping to 900-961: $24.00 for 2 boxes, then $8.00 per extra box`. A ZIP line beats a state line, and "everywhere else" covers the rest. To take orders for a place by phone only, write `Shipping to HI, AK: call us`. 
 

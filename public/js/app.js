@@ -8,6 +8,7 @@ export const menu = inline ? JSON.parse(inline.textContent) : await fetch('/api/
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const q = new URLSearchParams(location.search).get('mode');
 export let mode = ['ship', 'pickup'].includes(q) ? q : read('mode', 'ship');
+if (q === mode) save('mode', mode);
 export function setMode(m) { mode = m; save('mode', m); paint(); dispatchEvent(new Event('mode')); }
 /** One cart per tab, because shipping and pickup have different items and prices. */
 export const carts = { ship: [], pickup: [], ...read('cart', {}) };

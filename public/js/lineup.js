@@ -26,7 +26,13 @@ export function lineup(menu) {
 /** The menu for one tab: homepage cookies first, with their cut-out pictures, then everything else with its photo. */
 export function shelf(menu, mode) {
   const top = lineup(menu).map(f => ({ item: mode === 'ship' ? f.s : f.p, art: f })).filter(x => x.item && menu[mode].includes(x.item)), seen = new Set(top.map(x => x.item));
-  return [...top, ...menu[mode].filter(i => !seen.has(i)).map(item => ({ item }))];
+  return [...top, ...menu[mode].filter(i => !seen.has(i)).map(item => ({ item, art: item.cut || !item.image ? art(menu, item) : null }))];
+}
+/** Everything that takes a turn in the homepage orbit: this tab's menu first, then items sold only in the other tab. Items without a cut-out use their photo in a circle. */
+export function orbit(menu, mode) {
+  const list = m => shelf(menu, m).filter(x => !/shirt/i.test(x.item.name)).map(({ item, art }) => ({ item, name: item.name, ...(art || { src: item.image, spare: '', round: 1 }) })).filter(f => f.src);
+  const mine = list(mode).map(f => ({ ...f, item: menu[mode].find(i => i.id === f.item.id) })), have = new Set(mine.flatMap(f => [f.src, plain(f.name)]));
+  return [...mine, ...list(mode === 'ship' ? 'pickup' : 'ship').filter(f => !have.has(f.src) && !have.has(plain(f.name))).map(f => ({ ...f, item: null }))];
 }
 /** Pictures for the giant cookies: the first two in the lineup that are sharp enough. */
 export const giants = menu => lineup(menu).map(f => f.big).filter(Boolean);

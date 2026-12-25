@@ -1,8 +1,9 @@
-import { $, menu, mode, carts, add, find, getMonthly, getNote, setNote, zip, setZip } from './app.js';
+import { $, menu, mode, setMode, carts, add, find, getMonthly, getNote, setNote, zip, setZip } from './app.js';
 import { esc, money, pic, count } from './render.js';
 import { quote, explain, stateName, finePrint, boxesFor, monthlyQuote, explainMonthly } from './shipping.js';
 import { notice, pickupDays, addDays, closureOn, shopNow, fmt, clock, boxDates, everyText } from './dates.js';
 const box = $('#order'), monthly = new URLSearchParams(location.search).has('monthly'), kept = { note: getNote() }; let ack = '';
+const other = mode === 'ship' ? 'pickup' : 'ship'; if (!monthly && !carts[mode].length && carts[other].length) setMode(other); // open the cart that has something in it
 const cur = () => monthly ? 'monthly' : mode;
 const sched = l => boxDates(find('monthly', l.id).item, l.start, l.day, menu.settings);
 const lines = () => monthly ? [getMonthly()].filter(l => l && find('monthly', l.id) && l.picks?.length === find('monthly', l.id).item.boxes && l.picks.every(p => find('ship', p)) && sched(l)) : carts[mode];
