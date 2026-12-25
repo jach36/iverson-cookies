@@ -1,3 +1,4 @@
+import { buildMenu as fromSquare } from '../lib/square.js';
 import { oldAddress } from '../functions/_middleware.js';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { readPng, addCutouts } from '../lib/cutout.js'; import { lineup, giants, orbit } from '../public/js/lineup.js'; import { buildMenu } from '../lib/square.js'; import { png } from './png.mjs';
@@ -17,11 +18,16 @@ test('homepage lineup', async () => {
 });
 test('every item gets a turn in orbit', async () => {
   const m = await menu(), o = orbit(m, 'ship'), names = o.map(f => f.name); for (const i of m.ship) if (i.image) assert.ok(names.includes(i.name), i.name);
-  assert.ok(o.some(f => /brownie/i.test(f.name) && f.round)); assert.ok(o.some(f => /oreo/i.test(f.name) && !f.item)); assert.ok(!orbit(m, 'pickup').some(f => /shirt/i.test(f.name)));
+  assert.ok(o.some(f => /brownie/i.test(f.name) && f.round)); assert.ok(o.every(f => m.ship.includes(f.item))); assert.ok(!orbit(m, 'pickup').some(f => /shirt/i.test(f.name)));
   m.ship.find(i => /brownie/i.test(i.name)).cut = 'b.png'; assert.ok(orbit(m, 'ship').some(f => f.src === 'b.png' && !f.round));
 });
 test('old addresses land on the new site', () => {
   assert.equal(oldAddress('https://pickup.iversoncookies.com/s/order?x=1'), 'https://iversoncookies.com/?mode=pickup#shop');
   assert.equal(oldAddress('https://www.iversoncookies.com/faq?a=1'), 'https://iversoncookies.com/faq?a=1');
   for (const u of ['https://iversoncookies.com/', 'https://iverson-cookies.pages.dev/order']) assert.equal(oldAddress(u), null);
+});
+test('items never turned on for the online store stay off the site', async () => {
+  const real = globalThis.fetch, it = (id, web) => ({ type: 'ITEM', id, present_at_all_locations: true, item_data: { name: id, ecom_visibility: web, variations: [{ id: id + 'v', present_at_all_locations: true, item_variation_data: { price_money: { amount: 500 } } }] } });
+  const names = async list => { globalThis.fetch = async u => Response.json(String(u).includes('catalog') ? { objects: list } : { location: {} }); try { return (await fromSquare({ SQUARE_SHIP_TOKEN: 'x', SQUARE_PICKUP_TOKEN: 'x' }, { ship: [], pickup: [], settings: '' })).ship.map(i => i.name).join(); } finally { globalThis.fetch = real; } };
+  assert.equal(await names([it('On', 'VISIBLE'), it('Never', undefined), it('Off', 'UNAVAILABLE'), it('Hid', 'HIDDEN')]), 'On'); assert.equal(await names([it('A'), it('B', 'HIDDEN')]), 'A');
 });

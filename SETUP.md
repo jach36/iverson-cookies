@@ -16,6 +16,8 @@ The website checks Square about once a minute.
 
 **Pickup only or shipping only.** Type `Pickup only` in an item's name or description and the website keeps it off the Shipping menu, whichever account it is in. `Shipping only` keeps it off the Pickup menu.
 
+**An item is on the website but shouldn't be.** Look in both Square accounts, because the same cookie can be in each. Delete or archive it, or turn it off for the online store, then refresh the website after a minute. An item that was never turned on for the online store stays off this website too, so turn that on for new items.
+
 ### The "Website settings" item
 Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. Type these lines in its description:
 
@@ -43,7 +45,7 @@ Make one item with exactly that name in the **shipping** account, and don't show
 4. Add the normal photo first. It shows when someone opens the item.
 5. Add the cut-out photo second (below). It shows in the menu and in the spinning orbit on the homepage.
 
-Everything on the menu takes a turn in the orbit, then comes down into Our cookies as people scroll. That includes brownies, goody bags and boxes. An item with no cut-out still takes its turn, with its normal photo in a circle.
+Everything on the open menu, Shipping or Pickup, takes a turn in the orbit, then falls into Our cookies as people scroll. That includes brownies, goody bags and boxes. An item with no cut-out still takes its turn, with its normal photo in a circle.
 
 ### Making a cut-out photo
 A cut-out is a picture with the background removed, so only the cookie, bag or box shows.

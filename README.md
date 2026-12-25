@@ -21,11 +21,11 @@ There are two Square accounts. Items in the shipping account show under Shipping
 
 **To add an item:** create it in Square with a name, price, category and description, then add two photos. The first is the normal photo. The second is a cut-out, which is a PNG with the background removed. Do this for everything, including brownies, goody bags and gift boxes.
 
-**The homepage orbit:** every item on the menu takes a turn circling the big cookie, then comes down into Our cookies as people scroll. Items with a cut-out look best. Items without one use their normal photo in a circle until a cut-out is added.
+**The homepage orbit:** every item on the open menu, Shipping or Pickup, takes a turn circling the big cookie, then falls into Our cookies as people scroll. Items with a cut-out look best. Items without one use their normal photo in a circle until a cut-out is added.
 
 **Pickup only or shipping only:** type `Pickup only` or `Shipping only` in the item's description, and the website keeps it off the other menu. The website can't read Square's own pickup and shipping switches, so the words are what count.
 
-**To take something down:** archive it, or mark it sold out. An item without a price doesn't show.
+**To take something down:** delete it, archive it, or turn it off for the online store. If it's in both accounts, do it in both. New items need to be turned on for the online store to show. An item without a price doesn't show.
 
 [SETUP.md](SETUP.md#adding-an-item-with-its-photos) has the steps for taking the photo, removing the background and uploading it.
 
