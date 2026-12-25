@@ -1,0 +1,923 @@
+{
+ "note": "Placeholder items and prices. Only shown until each Square account is connected.",
+ "settings": "Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box\nShipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box\nShipping to FL, AL, MS, LA, AR, MO, IA, IL, WI, MN: $18.00 for 1 box, then $3.00 per extra box\nShipping to TX, OK, KS, NE, SD, ND, CO, NM, WY, PR, VI: $20.00 for 1 box, then $5.00 per extra box\nShipping to everywhere else: $24.00 for 1 box, then $6.00 per extra box\n3 month plan: 4 boxes, every 3 months\n6 month plan: 6 boxes, every 2 months\n12 month plan: 12 boxes, every month\nMonthly box shipping: every box\nSmall platters count as: 2 boxes\nMedium platters count as: 3 boxes\nLarge platters count as: 4 boxes\nClosed: Dec 24 2026 to Dec 28 2026, the holiday",
+ "hours": [
+  [
+   720,
+   1080
+  ],
+  [
+   600,
+   1260
+  ],
+  [
+   600,
+   1260
+  ],
+  [
+   600,
+   1260
+  ],
+  [
+   600,
+   1260
+  ],
+  [
+   600,
+   1260
+  ],
+  [
+   600,
+   1260
+  ]
+ ],
+ "ship": [
+  {
+   "id": "ship-snickerdoodles",
+   "name": "Snickerdoodles",
+   "desc": "Our best selling cookies. Customers say we are the only ones who bake them right. 21 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-snickerdoodles.webp",
+   "variations": [
+    {
+     "id": "ship-snickerdoodles-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-chocolate-chip-cookies",
+   "name": "Chocolate Chip Cookies",
+   "desc": "Our best selling chocolate cookies. With chunky chocolate chips. 21 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-chocolate-chip-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-chocolate-chip-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-chocolate-chip-cookies-with-pecan",
+   "name": "Chocolate Chip Cookies with Pecan",
+   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-chocolate-chip-cookies-with-pecan.webp",
+   "variations": [
+    {
+     "id": "ship-chocolate-chip-cookies-with-pecan-v",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-chocolate-chip-cookies-with-walnut",
+   "name": "Chocolate Chip Cookies with Walnut",
+   "desc": "With walnuts and chunky chocolate chips. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-chocolate-chip-cookies-with-walnut.webp",
+   "variations": [
+    {
+     "id": "ship-chocolate-chip-cookies-with-walnut-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-strawberry-shortcake-cookies",
+   "name": "Strawberry Shortcake Cookies",
+   "desc": "First created at Iverson Cookies, our very popular Strawberry Shortcake cookie went viral on social media. 15 cookies per box.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-strawberry-shortcake-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-strawberry-shortcake-cookies-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-almond-butter-crunch-cookies-with-pecan",
+   "name": "Almond Butter Crunch Cookies with Pecan",
+   "desc": "Monster sized cookies that are chewy and soft inside with pecan. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-almond-butter-crunch-cookies-with-pecan.webp",
+   "variations": [
+    {
+     "id": "ship-almond-butter-crunch-cookies-with-pecan-v",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-butter-crunch-cookies",
+   "name": "Butter Crunch Cookies",
+   "desc": "Butter Crunch cookie. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-butter-crunch-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-butter-crunch-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-double-fudge-cookies",
+   "name": "Double Fudge Cookies",
+   "desc": "Rich dark chocolate cookies with chocolate chips. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-double-fudge-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-double-fudge-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-m-m-snickerdoodles",
+   "name": "M&M Snickerdoodles",
+   "desc": "15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-m-m-snickerdoodles.webp",
+   "variations": [
+    {
+     "id": "ship-m-m-snickerdoodles-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-oatmeal-raisin-cookies",
+   "name": "Oatmeal Raisin Cookies",
+   "desc": "Classic cookie with raisin and oatmeal. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-oatmeal-raisin-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-oatmeal-raisin-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-peanut-butter-cookies",
+   "name": "Peanut Butter Cookies",
+   "desc": "Great taste of peanut butter. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-peanut-butter-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-peanut-butter-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-snickerdoodle-pecan",
+   "name": "Snickerdoodle Pecan",
+   "desc": "Monster sized snickerdoodles with pecan. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-snickerdoodle-pecan.webp",
+   "variations": [
+    {
+     "id": "ship-snickerdoodle-pecan-v",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-white-chocolate-macadamia-cookies",
+   "name": "White Chocolate Macadamia Cookies",
+   "desc": "White chocolate cookies with Macadamia nuts. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/ship-white-chocolate-macadamia-cookies.webp",
+   "variations": [
+    {
+     "id": "ship-white-chocolate-macadamia-cookies-v",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-birthday-wedding-and-mother-s-day-bag",
+   "name": "Birthday, Wedding and Mother's Day Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-birthday-wedding-and-mother-s-day-bag.webp",
+   "variations": [
+    {
+     "id": "ship-birthday-wedding-and-mother-s-day-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-christmas-goody-bag",
+   "name": "Christmas Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-christmas-goody-bag.webp",
+   "variations": [
+    {
+     "id": "ship-christmas-goody-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-halloween-goody-bag",
+   "name": "Halloween Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-halloween-goody-bag.webp",
+   "variations": [
+    {
+     "id": "ship-halloween-goody-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-monthly-box-12-months",
+   "name": "Monthly Box - 12 months",
+   "desc": "A box of your choice every month.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-monthly-box-12-months.webp",
+   "variations": [
+    {
+     "id": "ship-monthly-box-12-months-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-monthly-box-3-months",
+   "name": "Monthly Box - 3 months",
+   "desc": "A box of your choice every month.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-monthly-box-3-months.webp",
+   "variations": [
+    {
+     "id": "ship-monthly-box-3-months-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-monthly-box-6-months",
+   "name": "Monthly Box - 6 months",
+   "desc": "A box of your choice every month.",
+   "group": "Gift boxes",
+   "image": "/img/menu/ship-monthly-box-6-months.webp",
+   "variations": [
+    {
+     "id": "ship-monthly-box-6-months-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "ship-brownies-24-pieces",
+   "name": "Brownies (24 pieces)",
+   "desc": "Soft Chewy Brownies. There are 24 mini brownies in a box. A cup of 8 brownies is only for pick up orders.",
+   "group": "Desserts",
+   "image": "/img/menu/ship-brownies-24-pieces.webp",
+   "variations": [
+    {
+     "id": "ship-brownies-24-pieces-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  }
+ ],
+ "pickup": [
+  {
+   "id": "pickup-snickerdoodles",
+   "name": "Snickerdoodles",
+   "desc": "Our best selling cookies. Customers say we are the only ones who bake them right. 21 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-snickerdoodles.webp",
+   "variations": [
+    {
+     "id": "pickup-snickerdoodles-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-chocolate-chip-cookies",
+   "name": "Chocolate Chip Cookies",
+   "desc": "Our best selling chocolate chip cookies. With mini chocolate chips. 21 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-chocolate-chip-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-chocolate-chip-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-chocolate-chip-cookies-with-walnut",
+   "name": "Chocolate Chip Cookies With Walnut",
+   "desc": "Chocolate chips with walnuts. 15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-chocolate-chip-cookies-with-walnut.webp",
+   "variations": [
+    {
+     "id": "pickup-chocolate-chip-cookies-with-walnut-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-strawberry-snickerdoodle",
+   "name": "Strawberry Snickerdoodle",
+   "desc": "15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-strawberry-snickerdoodle.webp",
+   "variations": [
+    {
+     "id": "pickup-strawberry-snickerdoodle-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-biscoff-cookies",
+   "name": "Biscoff Cookies",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-biscoff-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-biscoff-cookies-v",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-butter-crunch",
+   "name": "Butter Crunch",
+   "desc": "15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-butter-crunch.webp",
+   "variations": [
+    {
+     "id": "pickup-butter-crunch-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-butter-crunch-pecan-cookies",
+   "name": "Butter Crunch Pecan Cookies",
+   "desc": "Butter crunch cookies. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-butter-crunch-pecan-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-butter-crunch-pecan-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-chocolate-chip-pecan",
+   "name": "Chocolate Chip Pecan",
+   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-chocolate-chip-pecan.webp",
+   "variations": [
+    {
+     "id": "pickup-chocolate-chip-pecan-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-coconut-pecan",
+   "name": "Coconut Pecan",
+   "desc": "6 Coconut Pecans with Choco Chips.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-coconut-pecan.webp",
+   "variations": [
+    {
+     "id": "pickup-coconut-pecan-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-cookie-pops",
+   "name": "Cookie Pops",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-cookie-pops.webp",
+   "variations": [
+    {
+     "id": "pickup-cookie-pops-v",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-double-fudge-cookies",
+   "name": "Double Fudge Cookies",
+   "desc": "Rich dark chocolate cookies with chocolate chips. 12 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-double-fudge-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-double-fudge-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dubai-cookies",
+   "name": "Dubai Cookies",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-dubai-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-dubai-cookies-v",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-frosted-sugar-cookies",
+   "name": "Frosted Sugar Cookies",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-frosted-sugar-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-frosted-sugar-cookies-v",
+     "name": "Regular",
+     "price": 400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-m-m-snickerdoodles",
+   "name": "M&M Snickerdoodles",
+   "desc": "15 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-m-m-snickerdoodles.webp",
+   "variations": [
+    {
+     "id": "pickup-m-m-snickerdoodles-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-oatmeal-raisin-cookies",
+   "name": "Oatmeal Raisin Cookies",
+   "desc": "Classic cookie with raisin and oatmeal. 12 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-oatmeal-raisin-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-oatmeal-raisin-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-oreo-cookies",
+   "name": "Oreo Cookies",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-oreo-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-oreo-cookies-v",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-peanut-butter-cookies",
+   "name": "Peanut Butter Cookies",
+   "desc": "Great taste of peanut butter. 12 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-peanut-butter-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-peanut-butter-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-s-more-cookies",
+   "name": "S'more Cookies",
+   "desc": "4 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-s-more-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-s-more-cookies-v",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-snickerdoodle-pecan",
+   "name": "Snickerdoodle Pecan",
+   "desc": "Monster sized snickerdoodles with pecan. 6 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-snickerdoodle-pecan.webp",
+   "variations": [
+    {
+     "id": "pickup-snickerdoodle-pecan-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-white-chocolate-macadamia-cookies",
+   "name": "White Chocolate Macadamia Cookies",
+   "desc": "White chocolate cookies with Macadamia nuts. 12 cookies.",
+   "group": "Cookies",
+   "image": "/img/menu/pickup-white-chocolate-macadamia-cookies.webp",
+   "variations": [
+    {
+     "id": "pickup-white-chocolate-macadamia-cookies-v",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-catering-size-banana-pudding",
+   "name": "Catering Size Banana Pudding",
+   "desc": "Half pan of banana pudding with ripe bananas, vanilla wafers and whipped cream. Feeds 8 to 10.",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-catering-size-banana-pudding.webp",
+   "variations": [
+    {
+     "id": "pickup-catering-size-banana-pudding-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-large-cookie-platter",
+   "name": "Large Cookie Platter",
+   "desc": "",
+   "group": "Platters",
+   "image": "/img/menu/pickup-large-cookie-platter.webp",
+   "variations": [
+    {
+     "id": "pickup-large-cookie-platter-v",
+     "name": "Regular",
+     "price": 14000,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-medium-cookie-platter",
+   "name": "Medium Cookie Platter",
+   "desc": "",
+   "group": "Platters",
+   "image": "/img/menu/pickup-medium-cookie-platter.webp",
+   "variations": [
+    {
+     "id": "pickup-medium-cookie-platter-v",
+     "name": "Regular",
+     "price": 8700,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-small-cookie-platter",
+   "name": "Small Cookie Platter",
+   "desc": "",
+   "group": "Platters",
+   "image": "/img/menu/pickup-small-cookie-platter.webp",
+   "variations": [
+    {
+     "id": "pickup-small-cookie-platter-v",
+     "name": "Regular",
+     "price": 5200,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-baby-shower-favor-box",
+   "name": "Baby Shower Favor Box",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-baby-shower-favor-box.webp",
+   "variations": [
+    {
+     "id": "pickup-baby-shower-favor-box-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-birthday-wedding-and-mother-s-day-bag",
+   "name": "Birthday, Wedding and Mother's Day Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-birthday-wedding-and-mother-s-day-bag.webp",
+   "variations": [
+    {
+     "id": "pickup-birthday-wedding-and-mother-s-day-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-christmas-goody-bag",
+   "name": "Christmas Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-christmas-goody-bag.webp",
+   "variations": [
+    {
+     "id": "pickup-christmas-goody-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-gingerbread-house-box",
+   "name": "Gingerbread House Box",
+   "desc": "This box includes 21 cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-gingerbread-house-box.webp",
+   "variations": [
+    {
+     "id": "pickup-gingerbread-house-box-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-handbag-favor-box",
+   "name": "Handbag Favor Box",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-handbag-favor-box.webp",
+   "variations": [
+    {
+     "id": "pickup-handbag-favor-box-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-happy-birthday-box",
+   "name": "Happy Birthday Box",
+   "desc": "This box includes 21 cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-happy-birthday-box.webp",
+   "variations": [
+    {
+     "id": "pickup-happy-birthday-box-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-pink-wedding-favor-bag",
+   "name": "Pink Wedding Favor Bag",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-pink-wedding-favor-bag.webp",
+   "variations": [
+    {
+     "id": "pickup-pink-wedding-favor-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-red-house-favor-box",
+   "name": "Red House Favor Box",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-red-house-favor-box.webp",
+   "variations": [
+    {
+     "id": "pickup-red-house-favor-box-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-thanksgiving-goody-bag",
+   "name": "Thanksgiving Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
+   "group": "Gift boxes",
+   "image": "/img/menu/pickup-thanksgiving-goody-bag.webp",
+   "variations": [
+    {
+     "id": "pickup-thanksgiving-goody-bag-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-banana-pudding-cup",
+   "name": "Banana Pudding Cup",
+   "desc": "Banana pudding cup.",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-banana-pudding-cup.webp",
+   "variations": [
+    {
+     "id": "pickup-banana-pudding-cup-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-brownie-cup",
+   "name": "Brownie Cup",
+   "desc": "Soft Chewy Brownies. There are 8 mini brownies in a cup.",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-brownie-cup.webp",
+   "variations": [
+    {
+     "id": "pickup-brownie-cup-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-brownies",
+   "name": "Brownies",
+   "desc": "Soft Chewy Brownies. Cup (8 pieces) or Box (24 pieces).",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-brownies.webp",
+   "variations": [
+    {
+     "id": "pickup-brownies-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-sweet-potato-pie",
+   "name": "Sweet Potato Pie",
+   "desc": "Homemade sweet potato pie, made with real sweet potatoes. Mini or 9 inch.",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-sweet-potato-pie.webp",
+   "variations": [
+    {
+     "id": "pickup-sweet-potato-pie-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-sweet-potato-pie-9-inches",
+   "name": "Sweet Potato Pie - 9 inches",
+   "desc": "Homemade sweet potato pie, made with real sweet potatoes for a delicious treat in every bite!",
+   "group": "Desserts",
+   "image": "/img/menu/pickup-sweet-potato-pie-9-inches.webp",
+   "variations": [
+    {
+     "id": "pickup-sweet-potato-pie-9-inches-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-t-shirt",
+   "name": "T-Shirt",
+   "desc": "White T-shirt with Iversoncookies logo on short sleeves. Specify your preferred size (S, M, L, or XL) in the notes when making a purchase",
+   "group": "More",
+   "image": "/img/menu/pickup-t-shirt.webp",
+   "variations": [
+    {
+     "id": "pickup-t-shirt-v",
+     "name": "Regular",
+     "price": null,
+     "soldOut": false
+    }
+   ]
+  }
+ ]
+}

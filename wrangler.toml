@@ -1,0 +1,10 @@
+name = "iverson-cookies"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+# Not secret: these are the two Square locations the current stores already use.
+# The access tokens are secrets. Add them in the Cloudflare dashboard, never here.
+[vars]
+SQUARE_ENV = "production"
+SQUARE_SHIP_LOCATION = "CKCF04H4A9T7K"
+SQUARE_PICKUP_LOCATION = "YNA7K71JTEF0N"

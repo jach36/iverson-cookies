@@ -1,0 +1,16 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { readPng, addCutouts } from '../lib/cutout.js'; import { lineup, giants } from '../public/js/lineup.js'; import { buildMenu } from '../lib/square.js'; import { png } from './png.mjs';
+const sample = JSON.parse(fs.readFileSync(new URL('../public/data/sample-menu.json', import.meta.url))), menu = async (s = '') => { const m = await buildMenu({}, structuredClone(sample)); if (s) m.settings.home = s.split(', '); return m; };
+test('tells see-through photos from solid ones, even when cut short', async () => {
+  const a = png(900, 900, true), b = png(900, 900, false); assert.ok(a.length > 65536);
+  assert.deepEqual(await readPng(a.subarray(0, 65536)), { w: 900, clear: true }); assert.deepEqual(await readPng(b.subarray(0, 65536)), { w: 900, clear: false }); assert.equal(await readPng(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>')), null);
+});
+test('oversized photos are skipped and reported, and checks are capped', async () => {
+  const real = globalThis.fetch; let calls = 0; const a = png(800, 800, true); globalThis.fetch = async u => { calls++; return new Response(a.subarray(0, 65536), { status: 206, headers: { 'Content-Range': `bytes 0-65535/${/huge/.test(u) ? 5e6 : a.length}` } }); };
+  try { const items = [{ name: 'Big', photos: ['x.jpg', 'huge.png'] }, { name: 'Ok', photos: ['y.jpg', 'ok.png'] }, ...Array.from({ length: 40 }, (_, i) => ({ name: 'n' + i, photos: [`main${i}.png`] }))], p = await addCutouts(items); assert.equal(p.length, 1); assert.equal(items[0].cut, undefined); assert.equal(items[1].cut, 'ok.png'); assert.equal(calls, 24); } finally { globalThis.fetch = real; }
+});
+test('homepage lineup', async () => {
+  let m = await menu(); const usual = lineup(m); assert.equal(usual.length, 12); assert.deepEqual(giants(m).slice(0, 2), ['/img/c/snick.webp', '/img/c/chip_l.webp']);
+  const it = m.ship.find(i => /almond/i.test(i.name)); it.cut = 'sq.png'; it.cutW = 1200; const l = lineup(m); assert.equal(l.length, 12); assert.equal(l.at(-1).src, 'sq.png'); assert.equal(giants(m)[0], '/img/c/snick.webp');
+  m = await menu('strawberry shortcake, Snickerdoodles, Nothing'); m.pickup.find(i => /^snickerdoodles$/i.test(i.name)).cut = 'pick.png'; const h = lineup(m); assert.deepEqual(h.map(f => f.src), ['/img/c/straw.webp', 'pick.png']); assert.equal(h[1].spare, '/img/c/snick_s.webp');
+});

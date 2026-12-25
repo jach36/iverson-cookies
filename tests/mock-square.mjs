@@ -1,0 +1,22 @@
+// A stand-in for Square so we can test without real accounts. Ship and pickup are separate accounts.
+import http from 'node:http'; import { png } from './png.mjs';
+const files = { cut: png(900, 900, true), small: png(300, 300, true), white: png(900, 900, false) };
+const today = new Date(Date.now() - 5 * 36e5), iso = n => new Date(+today + n * 864e5).toISOString().slice(0, 10);
+const item = (id, name, price, x = {}) => ({ type: 'ITEM', id, present_at_all_locations: true, item_data: { name, description_plaintext: x.desc || '', is_archived: x.arch, reporting_category: { id: x.cat || 'c1' }, image_ids: [x.img].flat().filter(Boolean), variations: x.vars || [{ type: 'ITEM_VARIATION', id: id + 'v', present_at_all_locations: true, item_variation_data: { name: 'Regular', price_money: { amount: price, currency: 'USD' }, location_overrides: x.ov } }] } });
+export const state = { settings: `Shipping to NC, DC, VA, MD: $12.00 for 2 boxes, then $4.00 per extra box\nShipping to HI: call us\nShipping to everywhere else: $18.00 for 2 boxes, then $6.00 per extra box\nSnickerdoodles count as: 1 box\nLemon drop counts as: 3 boxes\nClosed: ${iso(-1)} to ${iso(3)}, Family trip`, links: [], fail: false, edited: false, snick: 1700 };
+const imgs = () => [...'abc'].map(k => [k, 'svg']).concat(Object.keys(files).map(k => [k, 'png'])).map(([k, x]) => ({ type: 'IMAGE', id: 'im-' + k, image_data: { url: `http://127.0.0.1:8799/photo-${k}.${x}` } }));
+const cat = [{ type: 'CATEGORY', id: 'c1', category_data: { name: 'Cookies' } }, { type: 'CATEGORY', id: 'c2', category_data: { name: 'Platters' } }, { type: 'CATEGORY', id: 'c3', category_data: { name: 'Seasonal' } }];
+const data = t => t === 'SHIP' ? [state.edited ? item('s1', 'Classic Snickerdoodles', state.snick, { desc: 'Rolled in cinnamon sugar. 24 cookies.', img: ['im-b', 'im-white'] }) : item('s1', 'Snickerdoodles', state.snick, { desc: '21 cookies.', img: 'im-a' }), ...(state.edited ? [item('s9', 'Pumpkin Spice Cookies', 2050, { desc: '12 cookies.', img: ['im-c', 'im-cut'], cat: 'c3' })] : []), item('s2', 'Lemon <b>Drop</b> Cookies', 1850, { desc: '15 cookies.', arch: state.edited }), item('s3', 'Double Fudge Cookies', 1600, { ov: [{ location_id: 'LS', sold_out: true }] }), item('s4', 'Old Cookie', 1, { arch: true }), item('s5', 'Monthly Box - 3 months', 7000), item('s6', 'Monthly Box - 6 months', 13500), item('set', 'Website settings', 0, { desc: state.settings })]
+  : [item('p1', 'Snickerdoodles', 1500, { desc: '21 cookies.' }), item('p2', 'Medium Cookie Platter', 9900, { cat: 'c2', ov: [{ location_id: 'LP', price_money: { amount: 8700 } }] })];
+http.createServer(async (q, r) => {
+  let b = ''; for await (const c of q) b += c; const send = (o, s = 200) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
+  if (q.url === '/__state') { if (b) Object.assign(state, JSON.parse(b)); return send(state); }
+  if (q.url.endsWith('.png')) { const f = files[q.url.slice(7, -4)], m = q.headers.range?.match(/bytes=0-(\d+)/), part = m ? f.subarray(0, +m[1] + 1) : f; r.writeHead(m ? 206 : 200, { 'content-type': 'image/png', ...(m ? { 'content-range': `bytes 0-${part.length - 1}/${f.length}` } : {}) }); return r.end(part); }
+  if (q.url.startsWith('/photo-')) { r.writeHead(200, { 'content-type': 'image/svg+xml' }); return r.end('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><rect width="320" height="320" fill="#c96"/></svg>'); }
+  if (q.url === '/pay' || q.url === '/favicon.ico') return send({ paid: true });
+  const t = { 'Bearer SHIP': 'SHIP', 'Bearer PICK': 'PICK' }[q.headers.authorization]; if (!t) return send({ errors: [{ code: 'UNAUTHORIZED' }] }, 401); if (state.fail) return send({ errors: [{ code: 'DOWN' }] }, 500);
+  if (q.url.startsWith('/v2/catalog/list')) { const all = [...cat, ...data(t), ...imgs()], c = new URL(q.url, 'http://x').searchParams.get('cursor'); return send(c ? { objects: all.slice(3) } : { objects: all.slice(0, 3), cursor: 'n' }); }
+  if (q.url.startsWith('/v2/locations/')) return send({ location: { business_hours: { periods: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(d => ({ day_of_week: d, start_local_time: '11:00:00', end_local_time: '19:00:00' })) } } });
+  if (q.url === '/v2/online-checkout/payment-links') { state.links.push({ t, ...JSON.parse(b) }); return send({ payment_link: { url: 'http://127.0.0.1:8799/pay' } }); }
+  send({}, 404);
+}).listen(8799);

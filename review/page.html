@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Iverson Cookies mobile site review</title>
+<meta name="claude:search" content="A working review copy of the Iverson Mall Cookies mobile website. Every page can be opened from the bar at the bottom: home with spinning cookies, the shipping and pickup menus, order pages, monthly box, story, FAQ and articles. Yellow, brown and cream bakery look. Also called a website preview or prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="fonts.css">
+<style>
+%%CSS%%
+/* Review view: the site runs inside #phone, which fills a phone screen and becomes a phone frame on anything wider. */
+html,body{height:100%}body{overflow:hidden;background:var(--brown)}:root{color-scheme:light}
+#phone{position:fixed;inset:0 0 58px;container-type:size;transform:translateZ(0);background:var(--cream);overflow:hidden}#scroll{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;scroll-padding-top:var(--nav)}
+#pages{position:fixed;inset:auto 0 0;height:58px;display:flex;gap:8px;align-items:center;justify-content:center;padding:0 10px;background:var(--brown)}#pages button{width:46px;height:44px;border-radius:99px;background:var(--butter);color:var(--brown);font-size:24px;font-weight:700;line-height:1}#pages select{flex:1;max-width:300px;height:44px;border:0;border-radius:12px;background:var(--cream);color:var(--brown);font-weight:700;font-size:16px;padding:0 10px}
+#phone dialog{max-width:100cqw}
+@media(min-width:560px){body{background:var(--yellow)}#phone{inset:auto;left:calc(50% - 195px);top:16px;width:390px;height:min(844px,100% - 90px);border-radius:36px;box-shadow:0 0 0 9px var(--brown),0 20px 50px rgba(43,20,6,.35)}#pages{background:none}#phone .sheet{width:390px;margin:auto auto calc(100vh - 16px - min(844px,100vh - 90px));border-radius:24px 24px 36px 36px}#phone .menu-sheet{width:320px;height:min(844px,100vh - 90px);margin:16px calc(50vw - 195px) auto auto;border-radius:0 36px 36px 0}}
+</style></head><body>
+<div id="phone"><div id="scroll"><div id="site">
+%%HEAD%%
+%%PAGES%%
+%%FOOT%%
+</div></div></div>
+<div id="pages"><button type="button" id="prev" aria-label="Previous page">‹</button><select id="where" aria-label="Page"></select><button type="button" id="next" aria-label="Next page">›</button></div>
+<script type="application/json" id="base">%%DATA%%</script>
+<script>
+{
+  const $ = s => document.querySelector(s), phone = $('#phone'), scroller = $('#scroll'), site = $('#site'), M = JSON.parse($('#base').textContent);
+  // id, name, page, mode or view, where to scroll, open the first cookie
+  const PAGES = [['home', 'Home', 'index'], ['cookies-shipping', 'Cookies to ship', 'index', '?mode=ship', '#shop'], ['cookies-pickup', 'Cookies for pickup', 'index', '?mode=pickup', '#shop'], ['cookie', 'One cookie, opened', 'index', '?mode=ship', '#shop', 1], ['order-shipping', 'Cart, shipping', 'order', '?mode=ship'], ['order-pickup', 'Cart, pickup', 'order', '?mode=pickup'], ['monthly', 'Monthly box', 'monthly'], ['monthly-order', 'Cart, monthly box', 'order', '?monthly'], ['thanks', 'Thank you', 'thanks'], ['about', 'Our story', 'about'], ['delivery', 'Shipping and pickup', 'shipping'], ['questions', 'FAQ', 'faq'], ['shops-compared', 'Article: shops compared', 'guides/dmv-cookie-shops-compared'], ['office-party', 'Article: office party', 'guides/office-party-cookies'], ['gifts', 'Article: gifts that ship', 'guides/cookie-gifts-that-ship'], ['not-found', 'Page not found', '404']];
+  // Sample orders, so the order pages have something in them.
+  const pick = (l, re, qty) => { const i = M[l].find(i => re.test(i.name)); return i && { id: i.variations[0].id, qty, note: '' }; }, plan = M.monthly.find(m => m.months === 6);
+  const mem = { mode: '"ship"', zip: '"20748"', cart: JSON.stringify({ ship: [pick('ship', /^snickerdoodles$/i, 2), pick('ship', /^chocolate chip cookies$/i, 1)].filter(Boolean), pickup: [pick('pickup', /^snickerdoodles$/i, 1), pick('pickup', /medium.*platter/i, 1)].filter(Boolean) }), monthly: JSON.stringify(plan && { id: plan.variations[0].id, qty: 1, start: new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth() + 1, 1)).toISOString().slice(0, 7), day: 1, picks: [/^snickerdoodles$/i, /^chocolate chip cookies$/i, /strawberry/i, /oatmeal/i, /^snickerdoodles$/i, /macadamia/i].map(re => pick('ship', re)?.id) }) };
+  // Stand-ins for the browser window, so the site's own scripts measure and scroll the phone view.
+  window.__store = { getItem: k => mem[k] ?? null, setItem: (k, v) => mem[k] = String(v) }; window.__W = () => phone.clientWidth; window.__H = () => phone.clientHeight; window.__Y = () => scroller.scrollTop; window.__q = '';
+  Element.prototype.__rect = function () { const r = this.getBoundingClientRect(), p = phone.getBoundingClientRect(); return new DOMRect(r.x - p.x, r.y - p.y, r.width, r.height); };
+  window.__pay = async () => ({ ok: false, json: async () => ({ error: 'preview', message: 'This is a review copy, so payment isn’t connected yet.' }) });
+  let live = [], recording = false; // listeners each page adds, removed when you leave it
+  for (const t of [window, document]) { const add = t.addEventListener.bind(t); t.addEventListener = (k, f, o) => { if (!recording) return add(k, f, o); const on = k === 'scroll' ? scroller : t; (on === t ? add : on.addEventListener.bind(on))(k, f, o); live.push([on, k, f, o]); }; }
+  const RUN = {};
+%%RUN%%
+  const parts = Object.fromEntries([...site.children].filter(e => e.dataset.page).map(e => [e.dataset.page, e.cloneNode(true)])), frame = [...site.children].filter(e => !e.dataset.page).map(e => e.cloneNode(true)), foot = frame.pop();
+  let at = 0;
+  function show(n, o = {}) {
+    at = n; const [id, , page, q = '', to, open] = PAGES[n]; for (const [t, k, f, op] of live) t.removeEventListener(k, f, op); live = [];
+    window.__q = o.q ?? q; const body = parts[page].cloneNode(true); body.hidden = false; site.replaceChildren(...frame.map(e => e.cloneNode(true)), body, foot.cloneNode(true)); scroller.scrollTop = 0;
+    const s = document.createElement('script'); s.type = 'application/json'; s.id = 'menu-data'; s.textContent = JSON.stringify(M); site.append(s);
+    recording = true; RUN[page]().catch(e => console.error(e)); recording = false; $('#where').value = id; if (location.hash.slice(1) !== id) try { history.replaceState(null, '', '#' + id); } catch {}
+    requestAnimationFrame(() => { const h = o.to ?? to; if (h) $(h)?.scrollIntoView(); if (open && !o.quiet) $('#grid .it h3 button')?.click(); });
+  }
+  window.__go = to => { const u = new URL(to, 'http://x.y/'), p = u.pathname, mode = JSON.parse(mem.mode), find = id => PAGES.findIndex(x => x[0] === id), n = p === '/' ? find(!u.search && !u.hash ? 'home' : /pickup|party/.test(u.search) || (!u.search && mode === 'pickup') ? 'cookies-pickup' : 'cookies-shipping') : p === '/order' ? find(/monthly/.test(u.search) ? 'monthly-order' : mode === 'pickup' ? 'order-pickup' : 'order-shipping') : PAGES.findIndex(x => '/' + x[2] === p); show(n < 0 ? PAGES.length - 1 : n, { q: p === '/' && u.search ? u.search : undefined, to: u.hash || undefined }); };
+  document.addEventListener('click', e => { const a = e.target.closest('#site a[href]'); if (!a) return; const h = a.getAttribute('href'); if (/^(tel|mailto|https?):/.test(h)) return; const done = e.defaultPrevented; e.preventDefault(); if (done) return; if (h.startsWith('#')) $(h)?.scrollIntoView(); else __go(h); });
+  new ResizeObserver(() => dispatchEvent(new Event('resize'))).observe(phone);
+  $('#where').innerHTML = PAGES.map((p, i) => `<option value="${p[0]}">${i + 1}. ${p[1]}</option>`).join(''); $('#where').onchange = e => show(e.target.selectedIndex); $('#prev').onclick = () => show((at + PAGES.length - 1) % PAGES.length); $('#next').onclick = () => show((at + 1) % PAGES.length);
+  const named = () => PAGES.findIndex(p => p[0] === location.hash.slice(1)); addEventListener('hashchange', () => { const n = named(); if (n >= 0 && n !== at) show(n); });
+  const fields = () => [...document.querySelectorAll('#co input[name],#co select,#co textarea')].filter(e => e.type !== 'checkbox').map(e => [e.name, e.value]);
+  window.claude?.hot?.snapshot?.(() => ({ page: PAGES[at][0], mem, y: scroller.scrollTop, fields: fields() }));
+  const start = d => { Object.assign(mem, d.mem || {}); const n = PAGES.findIndex(p => p[0] === d.page); show(n >= 0 ? n : Math.max(0, named()), { quiet: n >= 0 }); if (n >= 0) requestAnimationFrame(() => { for (const [k, v] of d.fields || []) { const e = document.querySelector(`#co [name="${k}"]`); if (e && v) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } } scroller.scrollTop = d.y || 0; }); };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script></body></html>
