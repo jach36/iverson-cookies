@@ -115,11 +115,12 @@ If you change the flat-rate states or the 2-box limit, also update the Shipping 
 2. **Cloudflare.** Workers & Pages, Create application, then the Cloudflare Pages link at the bottom, Import an existing Git repository. Build command `node build.mjs`, output directory `public`.
 3. **Square test run.** `node tests/sandbox.mjs` places test orders in Square's sandbox and prints what Square stored.
 4. **Square access.** In each Square account, create an app at developer.squareup.com and copy its **production** access token into the Cloudflare project under Settings, Variables and Secrets, as an encrypted secret: `SQUARE_SHIP_TOKEN` for shipping, `SQUARE_PICKUP_TOKEN` for pickup. Then redeploy. Never put a token in a file, email or chat.
-5. **Order emails.** Square's own payment email can't be changed, so the website sends the bakery a second one with the full order in bullets.
-   - Create a free account at resend.com with thegreatcookie@gmail.com. Until a domain is verified there, Resend only delivers to the address the account was made with.
-   - Create an API key with "Sending access" and save it in the Cloudflare project as an encrypted secret named `RESEND_API_KEY`. Then redeploy.
-   - In each Square app, open Webhooks, Subscriptions and add one for the `payment.updated` event that points to `/api/order-paid` on the website's address. This sends the email even if the customer closes the page right after paying. Change the address there when the domain switches.
-   - To send the emails somewhere else, set `ORDER_EMAIL_TO`. More than one address, or an address that isn't the Resend account's, also needs a verified domain and `ORDER_EMAIL_FROM`.
+5. **Order emails.** Square's own payment email can't be changed, so the website sends the bakery a second one with the full order in bullets. It goes through Cloudflare, which is free for addresses confirmed in the account.
+   - The domain has to be active in Cloudflare. Then open Compute, Email Service, Email Sending and onboard iversoncookies.com. Leave Email Routing alone, because the domain's existing mail records belong to another service.
+   - Under Email Routing, Destination Addresses, add thegreatcookie@gmail.com and click the link Cloudflare sends there.
+   - Create a Cloudflare API token with only the "Email Sending: Edit" account permission. Save it in the Pages project as an encrypted secret named `CLOUDFLARE_EMAIL_TOKEN`, and add the account's ID as `CLOUDFLARE_ACCOUNT_ID`. Then redeploy.
+   - In each Square app, open Webhooks, Subscriptions and add one for the `payment.updated` event that points to `https://iversoncookies.com/api/order-paid`. This sends the email even if the customer closes the page right after paying.
+   - To send the emails somewhere else, confirm the new address in Cloudflare and set `ORDER_EMAIL_TO`.
 6. **Check.** Work through the checklist below on the pages.dev address.
 7. **Switch.** Follow the switchover steps below.
 

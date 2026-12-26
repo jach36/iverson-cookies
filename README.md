@@ -63,7 +63,7 @@ The site needs two encrypted secrets in the Cloudflare project, one for each Squ
 - `SQUARE_SHIP_TOKEN`
 - `SQUARE_PICKUP_TOKEN`
 
-A third one, `RESEND_API_KEY`, turns on the emails that send the bakery each order's details.
+Two more, `CLOUDFLARE_EMAIL_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, turn on the emails that send the bakery each order's details.
 
 Add them in the Cloudflare dashboard. Never save a Square token or an email key in this repository. The full checklist, including the domain, is in [SETUP.md](SETUP.md#going-live).
 
