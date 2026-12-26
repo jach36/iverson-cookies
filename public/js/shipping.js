@@ -16,7 +16,7 @@ export function parseRate(where, price) {
     const z = t.match(/^(\d{3}|\d{5})(?:\s*-\s*(\d{3}|\d{5}))?$/), s = t.toUpperCase(), full = Object.keys(NAMES).find(k => NAMES[k].toUpperCase() === s);
     if (z) { const lo = z[1].padEnd(5, '0'), hi = (z[2] || z[1]).padEnd(5, '9'); if (lo > hi) return null; r.zips.push([lo, hi]); } else if (NAMES[s]) r.states.push(s); else if (full) r.states.push(full); else return null;
   }
-  if (/^call( us)?$/i.test(price)) return { ...r, call: true };
+  if (/^call( us)?$/i.test(price)) return { ...r, call: true }; if (/^(e-?mail( us)?|case[ -]by[ -]case)$/i.test(price)) return { ...r, email: true };
   const p = price.match(/^\$?\s*(\d+(?:\.\d{1,2})?)\s+for\s+(?:up to\s+)?(\d{1,2})\s+box(?:es)?\s*,?\s*then\s+\$?\s*(\d+(?:\.\d{1,2})?)\s+(?:per|for each|for every)\s+(?:extra|additional)\s+box$/i);
   return p && +p[2] ? { ...r, fee: cents(p[1]), boxes: +p[2], extra: cents(p[3]) } : null;
 }
@@ -24,7 +24,7 @@ export function parseRate(where, price) {
 export function quote(rates, zip, boxes) {
   const state = stateOf(zip); if (!state) return { error: 'zip' }; if (!rates.length) return { error: 'closed', state };
   const r = rates.find(r => r.zips.some(([a, b]) => zip >= a && zip <= b)) || rates.find(r => r.states.includes(state)) || rates.find(r => r.rest);
-  if (!r) return { error: 'none', state }; if (r.call) return { error: 'call', state };
+  if (!r || r.email) return { error: 'email', state }; if (r.call) return { error: 'call', state };
   return { state, base: r.fee, fee: r.fee + Math.max(0, boxes - r.boxes) * r.extra, upTo: r.boxes, extra: r.extra };
 }
 const list = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -43,16 +43,20 @@ export function explainMonthly(q, boxes, charge, money) {
   if (charge === 'free') return `Shipping to ${stateName(q.state)} is included.`;
   return charge === 'once' ? `One shipping charge to ${stateName(q.state)} covers all ${boxes} boxes.` : `${money(q.each)} a box to ${stateName(q.state)}, for ${boxes} boxes`;
 }
+export const EMAIL = 'thegreatcookie@gmail.com';
+/** Who has to email for a price. Other countries always do, because the ZIP box only takes U.S. ZIP codes. */
+export const farPlaces = rates => ['99501', '96801', '00901'].every(z => quote(rates, z, 1).error === 'email') ? 'Alaska, Hawaii, U.S. territories and other countries' : 'other countries';
 /** What to say about one ZIP code. `money` formats cents. */
 export function explain(q, money) {
   if (q.error === 'zip') return 'We can’t find that ZIP code. Please check it.';
   if (q.error === 'closed') return 'We can’t show the shipping price right now. Please call us at 301-899-2711 and we’ll take your order.';
+  if (q.error === 'email') return `Shipping to ${stateName(q.state)} is priced case by case. Email us at ${EMAIL} and we’ll reply with a price.`;
   if (q.error) return `For shipping to ${stateName(q.state)}, please call us at 301-899-2711.`;
   return `${money(q.base)} to ${stateName(q.state)} for ${q.upTo === 1 ? '1 box' : `up to ${q.upTo} boxes`}${q.extra ? `, then ${money(q.extra)} for each extra box` : ''}`;
 }
 /** The small print under the ZIP box, written from whatever rates are in Square. */
 export function finePrint(rates) {
-  const r = rates.find(r => r.states.length && !r.call); if (!r) return 'Shipping is calculated from your ZIP code.';
+  const r = rates.find(r => r.states.length && r.fee >= 0); if (!r) return 'Shipping is calculated from your ZIP code.';
   const order = ['MD', 'DC', 'VA', 'NC'], names = [...r.states].sort((a, b) => (order.indexOf(a) + 1 || 9) - (order.indexOf(b) + 1 || 9)).map(s => s === 'DC' ? 'DC' : stateName(s));
   return `Flat-rate shipping on up to ${r.boxes} boxes in ${list(names)}. Larger orders and other states are calculated by ZIP code.`;
 }

@@ -30,8 +30,9 @@ Make one item with that name in the **shipping** account, with every region in i
     Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box
     Shipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box
     Shipping to FL, AL, MS, LA, AR, MO, IA, IL, WI, MN: $18.00 for 1 box, then $3.00 per extra box
-    Shipping to TX, OK, KS, NE, SD, ND, CO, NM, WY, PR, VI: $20.00 for 1 box, then $5.00 per extra box
-    Shipping to everywhere else: $24.00 for 1 box, then $6.00 per extra box
+    Shipping to TX, OK, KS, NE, SD, ND, CO, NM, WY: $20.00 for 1 box, then $5.00 per extra box
+    Shipping to CA, OR, WA, NV, AZ, UT, ID, MT: $24.00 for 1 box, then $6.00 per extra box
+    Shipping to everywhere else: email us
     3 month plan: 4 boxes, every 3 months
     6 month plan: 6 boxes, every 2 months
     12 month plan: 12 boxes, every month
@@ -43,6 +44,8 @@ Make one item with that name in the **shipping** account, with every region in i
     Hours needed before pickup: 3
     Closed: Nov 25 2027 to Nov 28 2027, Thanksgiving
 
+
+`email us` in place of a price turns the payment button into "Email us this order" for that area. It opens an email to the bakery with the order filled in, and the bakery replies with a price. `call us` shows the phone number instead. "Everywhere else" covers Alaska, Hawaii, the U.S. territories and military addresses. Customers in other countries get an email link under the ZIP code box.
 
 ### Adding an item with its photos
 1. In Square, open **Items** and create the item in the shipping account, the pickup account, or both.
