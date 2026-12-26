@@ -11,12 +11,12 @@ const cents = s => Math.round(parseFloat(s) * 100);
 /** "Shipping to NC, DC, VA, MD: $12.00 for 2 boxes, then $4.00 per extra box". Returns null if it can't be read. */
 export function parseRate(where, price) {
   const r = { states: [], zips: [], rest: false };
-  if (/^(everywhere else|all other states)$/i.test(where)) r.rest = true;
-  else for (const t of where.split(/\s*,\s*(?:and\s+)?|\s+and\s+/i).filter(Boolean)) {
+  for (const t of where.split(/\s*,\s*(?:and\s+)?|\s+and\s+/i).filter(Boolean)) {
+    if (/^(everywhere else|all other states|overseas|international)$/i.test(t)) { r.rest = true; continue; }
     const z = t.match(/^(\d{3}|\d{5})(?:\s*-\s*(\d{3}|\d{5}))?$/), s = t.toUpperCase(), full = Object.keys(NAMES).find(k => NAMES[k].toUpperCase() === s);
     if (z) { const lo = z[1].padEnd(5, '0'), hi = (z[2] || z[1]).padEnd(5, '9'); if (lo > hi) return null; r.zips.push([lo, hi]); } else if (NAMES[s]) r.states.push(s); else if (full) r.states.push(full); else return null;
   }
-  if (/^call( us)?$/i.test(price)) return { ...r, call: true }; if (/^(e-?mail( us)?|case[ -]by[ -]case)$/i.test(price)) return { ...r, email: true };
+  if (/^call( us)?$/i.test(price)) return { ...r, call: true }; if (/^(e-?mail( us)?|case[ -]by[ -]case( pricing| basis)?)\.?$/i.test(price)) return { ...r, email: true };
   const p = price.match(/^\$?\s*(\d+(?:\.\d{1,2})?)\s+for\s+(?:up to\s+)?(\d{1,2})\s+box(?:es)?\s*,?\s*then\s+\$?\s*(\d+(?:\.\d{1,2})?)\s+(?:per|for each|for every)\s+(?:extra|additional)\s+box$/i);
   return p && +p[2] ? { ...r, fee: cents(p[1]), boxes: +p[2], extra: cents(p[3]) } : null;
 }
@@ -45,7 +45,7 @@ export function explainMonthly(q, boxes, charge, money) {
 }
 export const EMAIL = 'thegreatcookie@gmail.com';
 /** Who has to email for a price. Other countries always do, because the ZIP box only takes U.S. ZIP codes. */
-export const farPlaces = rates => ['99501', '96801', '00901'].every(z => quote(rates, z, 1).error === 'email') ? 'Alaska, Hawaii, U.S. territories and other countries' : 'other countries';
+export const farPlaces = rates => list([['Alaska', ['99501']], ['Hawaii', ['96801']], ['U.S. territories', ['00901', '00801', '96910']]].filter(([, z]) => z.every(x => quote(rates, x, 1).error === 'email')).map(([n]) => n).concat('other countries'));
 /** What to say about one ZIP code. `money` formats cents. */
 export function explain(q, money) {
   if (q.error === 'zip') return 'We can’t find that ZIP code. Please check it.';

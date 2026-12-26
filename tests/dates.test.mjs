@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { quote, stateOf, boxesFor, monthlyQuote } from '../public/js/shipping.js';
+import { quote, stateOf, boxesFor, monthlyQuote, farPlaces } from '../public/js/shipping.js';
 import { parseDate, parseSettings, readyDate, notice, pickupDays, shopTimestamp, shopNow, planFor, startMonths, boxDates } from '../public/js/dates.js';
 const C = parseSettings('Closed: Dec 24 2026 to Dec 28 2026, Christmas').closures, H = [[720, 1080], ...Array(6).fill([600, 1260])];
 test('dates the owner might type', () => { for (const s of ['Dec 24 2026', 'December 24, 2026', '12/24/2026', '2026-12-24']) assert.equal(parseDate(s), '2026-12-24'); assert.equal(parseDate('Feb 30 2027'), null); });
@@ -47,8 +47,16 @@ test('orders are never blocked by missing prices or a long closing', async () =>
   const none = await set(''); const seen = new Set(); for (let z = 0; z < 1000; z++) { const zip = String(z).padStart(3, '0') + '01', st = stateOf(zip), q = quote(none.rates, zip, 1); if (!st) continue; seen.add(st); if (['AK', 'HI', 'PR', 'VI', 'GU', 'AE', 'AA', 'AP'].includes(st)) assert.equal(q.error, 'email', st); else assert.ok(q.fee > 0, st); }
   assert.equal(seen.size, 57); // 48 states and DC have a price. The other 8 email us.
   assert.equal(quote(none.rates, '90210', 2).fee, 3000);
+  assert.equal(farPlaces(none.rates), 'Alaska, Hawaii, U.S. territories and other countries'); assert.equal(farPlaces(parseSettings('Shipping to PR, VI: $13 for 2 boxes, then $5 per extra box\nShipping to everywhere else: email us').rates), 'Alaska, Hawaii and other countries');
   const own = await set('Shipping to CA: $30.00 for 1 box, then $5.00 per extra box'); assert.equal(quote(own.rates, '90210', 1).fee, 3000); assert.equal(quote(own.rates, '20748', 1).fee, 1700);
   for (const n of ['shipping cost', ' Shipping  Costs ', 'Website settings']) assert.equal(quote((await set('Shipping to CA: $31.00 for 1 box, then $5.00 per extra box', n)).rates, '90210', 1).fee, 3100, n);
   const only = await set('Shipping to everywhere else: $9.00 for 1 box, then $1.00 per extra box'); assert.equal(quote(only.rates, '20748', 1).fee, 900);
   assert.ok(pickupDays({ hours: Array(7).fill([600, 1200]), closures: parseSettings('Closed: Jan 2 2027 to Mar 10 2027, Repairs').closures, pickupHours: 3 }, { date: '2027-01-02', mins: 700 })[0].date === '2027-03-11');
+});
+
+test('the overseas line works the way people write it', () => {
+  for (const l of ['Shipping to HI, AK, and overseas case-by-case pricing', 'Shipping to HI, AK and overseas: case by case', 'Shipping to everywhere else: email us', 'Shipping to Hawaii, Alaska, overseas - email us']) {
+    const s = parseSettings('Shipping to CA: $14 for 2 boxes, then $5 per extra box\n' + l); assert.deepEqual(s.problems, [], l);
+    for (const z of ['96801', '99501', '96910']) assert.equal(quote(s.rates, z, 1).error, 'email', l); assert.equal(quote(s.rates, '90210', 3).fee, 1900);
+  }
 });

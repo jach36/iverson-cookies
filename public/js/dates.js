@@ -38,7 +38,8 @@ export function parseSettings(text = '') {
   const s = { closures: [], rates: [], units: [], plans: {}, home: [], monthlyShip: 'every box', shipDays: 1, pickupHours: 3, problems: [] };
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
-    const m = line.match(/^([^:]+):\s*(.*)$/); const key = m?.[1].trim().toLowerCase(), v = m?.[2].trim() ?? '';
+    // "Shipping to HI, AK, and overseas case-by-case pricing" works without the colon too.
+    const m = line.match(/^([^:]+):\s*(.*)$/) || line.match(/^(shipping to .+?)[\s,–-]+((?:case[ -]by[ -]case|e-?mail us)\b.*)$/i); const key = m?.[1].trim().toLowerCase(), v = m?.[2].trim() ?? '';
     let ok = true;
     if (key === 'closed') {
       const c = v.match(new RegExp(`^(${DATE})(?:\\s*(?:to|through|thru|until|-|–)\\s*(${DATE}))?(.*)$`, 'i'));
