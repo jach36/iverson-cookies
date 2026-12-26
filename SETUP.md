@@ -1,6 +1,8 @@
 # Iverson Cookies website
 
 ## For the owners: changing things in Square
+Make every product change in the Square Dashboard, under **Items & services**, then **Item library**. The Square Online Editor only changes the old website.
+
 The website checks Square about once a minute.
 
 | To change | Do this in Square |
@@ -50,6 +52,14 @@ Make one item with exactly that name in the **shipping** account, and don't show
 5. Add the cut-out photo second (below). It shows in the menu and in the spinning orbit on the homepage.
 
 Everything on the open menu, Shipping or Pickup, takes a turn in the orbit, then falls into Our cookies as people scroll. That includes brownies, goody bags and boxes. An item with no cut-out still takes its turn, with its normal photo in a circle.
+
+### Items with more than one size
+Keep the sizes in one item, such as Sweet Potato Pie with Mini and 9 inch.
+1. In **Item library**, open the item and scroll to **Variations**.
+2. Open each size and set its price.
+3. Add a photo to each size, then save.
+
+The picture and price on the website change when someone picks a size, and the cart shows the picture of the size they chose. A size with no photo of its own shows the item's main photo.
 
 ### Making a cut-out photo
 A cut-out is a picture with the background removed, so only the cookie, bag or box shows.

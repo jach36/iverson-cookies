@@ -1,6 +1,6 @@
 import { $, $$, menu, mode, setMode, carts, add, zip, setZip } from './app.js';
 import { shelf } from './lineup.js';
-import { card, esc, money, pic } from './render.js';
+import { card, esc, money, sizePic } from './render.js';
 import { quote, explain, finePrint } from './shipping.js';
 const grid = $('#grid'), chips = $('.chips'), how = $('.how'), sheet = $('#item'), platters = m => menu?.[m].find(i => /platter/i.test(i.name + ' ' + i.group))?.group;
 let group = new URLSearchParams(location.search).has('party') ? 'party' : '';
@@ -21,13 +21,16 @@ function badges() { if (!menu) return; for (const el of $$('.it', grid)) { const
 const needsNote = i => /\b(?:a|the|your|in) notes?\b/i.test(i.desc);
 function see(i) {
   let v = i.variations.find(v => !v.soldOut) || i.variations[0], n = 1; const gone = i.variations.every(v => v.soldOut);
-  sheet.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><img src="${pic(i)}" alt=""><form class="in" method="dialog"><h2>${esc(i.name)}</h2>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
+  sheet.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><img src="${sizePic(i, v)}" alt=""><form class="in" method="dialog"><h2>${esc(i.name)}</h2>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
 ${i.variations.length > 1 ? `<div class="opts">${i.variations.map(x => `<label><input type="radio" name="v" value="${esc(x.id)}" ${x === v ? 'checked' : ''} ${x.soldOut ? 'disabled' : ''}><span>${esc(x.name)}${x.soldOut ? ' (sold out)' : ''}</span></label>`).join('')}</div>` : ''}
 ${needsNote(i) ? '<label class="f">Your note<input name="note" maxlength="200" required placeholder="For example, chocolate chip"></label>' : ''}
 <div class="row" style="align-items:center"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><b aria-live="polite">1</b><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" style="flex:1" ${gone ? 'disabled' : ''}>${gone ? 'Sold out' : ''}</button></div></form>`;
   const form = $('form', sheet), btn = $('.btn', sheet), up = () => { $('.qty b', sheet).textContent = n; if (!gone) btn.textContent = `Add to cart, ${money(v.price === null ? null : v.price * n)}`; }; up();
+  // Each size can have its own photo. They load ahead of time, so the picture changes right away.
+  const im = $('img', sheet), swap = () => { const src = v.image || i.image; if (src && im.getAttribute('src') !== src) im.src = src; };
+  for (const x of i.variations) if (x.image) new Image().src = x.image;
   form.onclick = e => { const q = e.target.closest('[data-q]'); if (q) { n = Math.min(50, Math.max(1, n + +q.dataset.q)); up(); } };
-  form.onchange = e => { if (e.target.name === 'v') { v = i.variations.find(x => x.id === e.target.value); up(); } };
+  form.onchange = e => { if (e.target.name === 'v') { v = i.variations.find(x => x.id === e.target.value); up(); swap(); } };
   form.onsubmit = () => add(mode, v.id, n, form.note?.value.trim() || '');
   sheet.showModal();
 }

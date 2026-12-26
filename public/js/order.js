@@ -1,5 +1,5 @@
 import { $, menu, mode, setMode, carts, add, find, getMonthly, getNote, setNote, zip, setZip } from './app.js';
-import { esc, money, pic, count } from './render.js';
+import { esc, money, sizePic, count } from './render.js';
 import { quote, explain, stateName, finePrint, boxesFor, monthlyQuote, explainMonthly } from './shipping.js';
 import { notice, pickupDays, addDays, closureOn, shopNow, fmt, clock, boxDates, everyText } from './dates.js';
 const box = $('#order'), monthly = new URLSearchParams(location.search).has('monthly'), kept = { note: getNote() }; let ack = '';
@@ -17,7 +17,7 @@ function draw(msg = '') {
   if (!menu) { box.innerHTML = '<p>We can’t load your order right now. Please call us at 301-899-2711.</p>'; return; }
   const L = lines(), m = cur();
   if (!L.length) { box.innerHTML = `<p class="lead">${monthly ? 'Choose a plan, a start date and your cookies first.' : `Your ${m === 'pickup' ? 'pickup ' : ''}cart is empty.`}</p><p style="margin-top:20px"><a class="btn" href="${monthly ? '/monthly' : '/#shop'}">${monthly ? 'Choose your plan' : 'Shop cookies'}</a></p>`; return; }
-  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${pic(item)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${item.boxes} boxes. ${everyText(item.every)}.` : [count(item), l.note].filter(Boolean).join('. '))}</small></div><b>${money(v.price === null ? null : v.price * l.qty)}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(item.name)}">−</button><b>${l.qty}</b><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
+  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${sizePic(item, v)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${item.boxes} boxes. ${everyText(item.every)}.` : [count(item), l.note].filter(Boolean).join('. '))}</small></div><b>${money(v.price === null ? null : v.price * l.qty)}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(item.name)}">−</button><b>${l.qty}</b><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
   const prices = L.map(l => { const p = find(m, l.id).v.price; return p === null ? null : p * l.qty; }), total = prices.includes(null) ? null : prices.reduce((a, b) => a + b, 0);
   const n = notice(m, { ...menu.settings, hours: menu.hours }), days = m === 'pickup' ? pickupDays({ hours: menu.hours, ...menu.settings }) : [], long = d => fmt(d), c = n?.closure, dd = { month: 'long', day: 'numeric' };
   if (kept.day && !days.some(x => x.date === kept.day)) kept.day = ''; const day = days.find(x => x.date === kept.day) || days[0];

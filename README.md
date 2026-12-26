@@ -4,6 +4,17 @@ The online store for Iverson Mall Cookies, a family-owned bakery at 3813 Branch 
 
 Products, photos, prices, hours and holiday closings come from Square. The website runs on Cloudflare Pages, and customers pay on Square's checkout page.
 
+## Where to edit products
+
+**Edit every product in the Square Dashboard, under Items & services, then Item library. Nowhere else.** This applies to the owners, staff, developers and AI agents.
+
+- Names, prices, sizes, photos, descriptions, categories, sold-out status and online visibility all come from there. The website reads them about once a minute, so nothing needs to be deployed.
+- Don't use the Square Online **Editor** or its featured items sections. They only change the old Square website.
+- Don't add, rename, reprice, hide or remove a product in this repository. If a product looks wrong on the website, fix the item in Square.
+- `public/data/sample-menu.json` is made-up sample data for an account that isn't connected. Changing it does nothing to the live site.
+- Check the account first. **Iverson Mall Cookies** is shipping, and **Iverson Cookies** is pickup. An item sold both ways has to be edited in both.
+- To see what the website is getting from Square, open `/api/menu` on the site. It shows when Square was last read, which business each menu came from, and each item's last edit.
+
 ## Changing the website
 
 | To change | Go to |
@@ -20,6 +31,8 @@ Changes in Square show up on the site in about a minute. [SETUP.md](SETUP.md) ex
 There are two Square accounts. Items in the shipping account show under Shipping, and items in the pickup account show under Pickup.
 
 **To add an item:** create it in Square with a name, price, category and description, then add two photos. The first is the normal photo. The second is a cut-out, which is a PNG with the background removed. Do this for everything, including brownies, goody bags and gift boxes.
+
+**Items with sizes:** add each size as a variation of one item, such as Mini and 9 inch, and give each variation its own price and photo. The website changes the price and the picture when someone picks a size. A size with no photo of its own shows the item's main photo.
 
 **The homepage orbit:** every item on the open menu, Shipping or Pickup, takes a turn circling the big cookie, then falls into Our cookies as people scroll. Items with a cut-out look best. Items without one use their normal photo in a circle until a cut-out is added.
 
