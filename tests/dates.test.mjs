@@ -69,3 +69,10 @@ test('closings come from their own "Closed dates" item', async () => {
   assert.equal((await get([cost, it('Closed dates', text, { is_archived: true })])).settings.closures.length, 0);
   const v = { variations: [{ type: 'ITEM_VARIATION', id: 'v', present_at_all_locations: true, item_variation_data: { price_money: { amount: 100 } } }] }; assert.equal((await get([{ ...it('Holiday Cookies', '', v), present_at_all_locations: true }])).ship.length, 1);
 });
+
+test('short ways to write a closing', () => {
+  for (const [l, f, t, r] of [['Dec 24 to 28 2026', '2026-12-24', '2026-12-28', ''], ['Dec 24-28, 2026, Christmas', '2026-12-24', '2026-12-28', 'Christmas'], ['December 24th to 28th, 2026', '2026-12-24', '2026-12-28', ''], ['Dec 24 2026 to 28 2026', '2026-12-24', '2026-12-28', ''], ['Dec 30 to Jan 2 2027, Break', '2026-12-30', '2027-01-02', 'Break'], ['Dec 24 2026 to Dec 28 2026, x', '2026-12-24', '2026-12-28', 'x'], ['Jan 1 2027, New Year', '2027-01-01', '2027-01-01', 'New Year'], ['12/24/2026 to 12/28/2026', '2026-12-24', '2026-12-28', '']]) {
+    const s = parseSettings('Closed: ' + l); assert.deepEqual(s.problems, [], l); assert.deepEqual([s.closures[0].from, s.closures[0].to, s.closures[0].reason], [f, t, r], l);
+  }
+  for (const l of ['Dec 28 to 24 2026', 'Dec 28 to Dec 24 2026']) assert.equal(parseSettings('Closed: ' + l).problems.length, 1, l);
+});
