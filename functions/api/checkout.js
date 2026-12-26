@@ -58,7 +58,10 @@ export async function onRequestPost(ctx) {
     const street = text('street'), apt = text('apt'), city = text('city'); if (!street || !city) return no(400, 'address', 'Please add the full shipping address.');
     // The address is set here, so it always matches the ZIP code that was priced.
     order.fulfillments = [{ type: 'SHIPMENT', state: 'PROPOSED', shipment_details: { recipient: { display_name: name, phone_number, address: { address_line_1: street, ...(apt ? { address_line_2: apt } : {}), locality: city, administrative_district_level_1: q.state, postal_code: zip, country: 'US' } }, ...(boxNote ? { shipping_note: boxNote } : {}) } }];
-    if (amount) checkout_options.shipping_fee = { name: 'Shipping', charge: { amount, currency: 'USD' } };
+    // Square refuses a shipping fee unless its page also shows the address. It arrives filled in from the order above.
+    if (amount) { checkout_options.shipping_fee = { name: 'Shipping', charge: { amount, currency: 'USD' } }; checkout_options.ask_for_shipping_address = true; }
+    // The customer could still change the address there, so the order says which ZIP code the shipping price was for.
+    note += `, shipping priced for ${q.state} ${zip}`;
     if (n) { const s = `SHIP ON OR AFTER ${fmt(n.date)}`; note += `. ${s}`; lines[0].note = lines[0].note ? `${s}. ${lines[0].note}` : s; }
   }
   // Also on the first line, where it's hard to miss when packing.
@@ -66,5 +69,9 @@ export async function onRequestPost(ctx) {
   try {
     const r = await square(env, token, '/v2/online-checkout/payment-links', { idempotency_key: crypto.randomUUID(), order, checkout_options, payment_note: note.slice(0, 500) });
     return Response.json({ url: r.payment_link.url });
-  } catch (e) { console.error(e.message); return no(502, 'square', `We couldn’t open the payment page. ${CALL}`); }
+  } catch (e) {
+    console.error(e.message);
+    if (e.code === 'INVALID_PHONE_NUMBER') return no(400, 'contact', 'Square didn’t accept that phone number. Please check it and try again.');
+    return no(502, 'square', `We couldn’t open the payment page. ${CALL} (Square code: ${e.code || 'NO_ANSWER'})`, { field: e.field });
+  }
 }

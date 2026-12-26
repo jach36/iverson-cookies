@@ -17,6 +17,6 @@ http.createServer(async (q, r) => {
   const t = { 'Bearer SHIP': 'SHIP', 'Bearer PICK': 'PICK' }[q.headers.authorization]; if (!t) return send({ errors: [{ code: 'UNAUTHORIZED' }] }, 401); if (state.fail) return send({ errors: [{ code: 'DOWN' }] }, 500);
   if (q.url.startsWith('/v2/catalog/list')) { const all = [...cat, ...data(t), ...imgs()], c = new URL(q.url, 'http://x').searchParams.get('cursor'); return send(c ? { objects: all.slice(3) } : { objects: all.slice(0, 3), cursor: 'n' }); }
   if (q.url.startsWith('/v2/locations/')) return send({ location: { business_hours: { periods: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(d => ({ day_of_week: d, start_local_time: '11:00:00', end_local_time: '19:00:00' })) } } });
-  if (q.url === '/v2/online-checkout/payment-links') { state.links.push({ t, ...JSON.parse(b) }); return send({ payment_link: { url: 'http://127.0.0.1:8799/pay' } }); }
+  if (q.url === '/v2/online-checkout/payment-links') { const o = JSON.parse(b).checkout_options; if (o.shipping_fee && !o.ask_for_shipping_address) return send({ errors: [{ category: 'INVALID_REQUEST_ERROR', code: 'BAD_REQUEST', field: 'checkout_options.ask_for_shipping_address' }] }, 400); state.links.push({ t, ...JSON.parse(b) }); return send({ payment_link: { url: 'http://127.0.0.1:8799/pay' } }); }
   send({}, 404);
 }).listen(8799);
