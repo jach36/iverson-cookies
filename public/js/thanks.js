@@ -1,1 +1,9 @@
-import { clearCarts } from './app.js'; clearCarts();
+import { clearCarts } from './app.js';
+clearCarts();
+// Asks the website to email the order to the bakery. Square can take a few seconds to finish the payment, so it tries a few times.
+let id = new URLSearchParams(location.search).get('orderId'); try { id = sessionStorage.getItem('order') || id; } catch {}
+async function tell(tries = 5) {
+  let s = ''; try { s = (await (await fetch('/api/order-paid', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order: id }) })).json()).status; } catch {}
+  if (s === 'sent' || s === 'off' || s === 'skipped') { try { sessionStorage.removeItem('order'); } catch {} } else if (tries > 1) setTimeout(() => tell(tries - 1), 3000);
+}
+if (id) tell();

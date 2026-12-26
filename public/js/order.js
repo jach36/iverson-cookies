@@ -72,7 +72,7 @@ ${n ? `<label class="chk"><input type="checkbox" name="ack" ${ack === n.date ? '
     const b = $('.btn', f); b.disabled = true; b.textContent = 'Opening payment…';
     try {
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: m, items: lines().map(({ id, qty, note }) => ({ id, qty, note })), ...(monthly ? { start: L[0].start, day: L[0].day, picks: L[0].picks, dates: sched(L[0]).map(d => d.date) } : {}), ack, boxNote: kept.note, ...Object.fromEntries(['name', 'phone', 'street', 'apt', 'city'].map(k => [k, f.elements[k]?.value])), zip, fee, pickupAt: m === 'pickup' ? `${f.elements.day.value}T${f.elements.time.value}` : undefined }) }), j = await r.json();
-      if (r.ok) { location.href = j.url; return; } if (j.error === 'notice') { menu.settings.closures = [...menu.settings.closures.filter(x => x.from !== j.notice.closure.from), j.notice.closure]; ack = ''; } if (j.settings) Object.assign(menu.settings, j.settings); draw(j.message); seen();
+      if (r.ok) { try { sessionStorage.setItem('order', j.order || ''); } catch {} location.href = j.url; return; } if (j.error === 'notice') { menu.settings.closures = [...menu.settings.closures.filter(x => x.from !== j.notice.closure.from), j.notice.closure]; ack = ''; } if (j.settings) Object.assign(menu.settings, j.settings); draw(j.message); seen();
     } catch { draw('We couldn’t reach the payment page. Please check your connection and try again.'); seen(); }
   };
 }

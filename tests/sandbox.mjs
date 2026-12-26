@@ -65,6 +65,6 @@ const d = pickupDays({ hours: menu.hours, ...S })[2];
 const pick = await order('pickup', { mode: 'pickup', items: two, pickupAt: `${d.date}T${d.times[0]}` }), p = pick?.fulfillments?.[0]?.pickup_details;
 if (pick) ok('pickup time and note are on the order', p?.pickup_at && p.note === who.boxNote, p?.pickup_at);
 const start = startMonths()[0];
-const mon = await order('monthly', { mode: 'monthly', items: [{ id: box.variations[0].id, qty: 1 }], start, day: 15, picks: [v, v, v, v], dates: boxDates(box, start, 15, S).map(x => x.date), fee: monthlyQuote(S.rates, '20748', 4, S.monthlyShip).fee });
-if (mon) ok('all 4 ship dates are on the order', /Box 4, ship/.test(mon.line_items[0].note || ''), mon.line_items[0].note);
+const mon = await order('monthly', { mode: 'monthly', items: [{ id: box.variations[0].id, qty: 1 }], start, day: 15, picks: Array(box.boxes).fill(v), dates: boxDates(box, start, 15, S).map(x => x.date), fee: monthlyQuote(S.rates, '20748', box.boxes, S.monthlyShip).fee });
+if (mon) ok('every ship date is on the order', new RegExp(`Box ${box.boxes}, ship`).test(mon.line_items[0].note || ''), mon.line_items[0].note);
 console.log(n + ' checks passed');

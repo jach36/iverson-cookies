@@ -1,5 +1,6 @@
 import { getMenu, square, account } from '../../lib/square.js';
 import { quote, explain, boxesFor, monthlyQuote } from '../../public/js/shipping.js';
+import { DOT } from '../../lib/order-email.js';
 import { notice, pickupDays, shopTimestamp, fmt, boxDates } from '../../public/js/dates.js';
 const no = (status, error, message, extra) => Response.json({ error, message, ...extra }, { status });
 const CALL = 'Please call us at 301-899-2711 and we’ll take your order.';
@@ -19,17 +20,17 @@ export async function onRequestPost(ctx) {
     const v = known.get(l?.id), qty = Number(l?.qty);
     if (!v || v.soldOut) return no(409, 'item', `${v ? v.item.name + ' just sold out.' : 'One of your items is no longer available.'} Please take it out of your order and try again.`, { id: l?.id });
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return no(400, 'bad', 'Please check your quantities.');
-    lines.push({ catalog_object_id: v.id, quantity: String(qty), ...(l.note ? { note: String(l.note).slice(0, 480) } : {}) });
+    lines.push({ catalog_object_id: v.id, quantity: String(qty), ...(l.note ? { note: String(l.note).replace(/[\s•]+/g, ' ').trim().slice(0, 480) } : {}) });
   }
   if (!lines.length || (mode === 'monthly' && (lines.length > 1 || lines[0].quantity !== '1'))) return no(400, 'bad', 'Your order is empty.');
 
-  const boxNote = String(b.boxNote || '').replace(/[\s\p{C}]+/gu, ' ').trim().slice(0, 250), dateText = d => fmt(d, { month: 'short', day: 'numeric', year: 'numeric' }); let plan;
+  const boxNote = String(b.boxNote || '').replace(/[\s\p{C}•]+/gu, ' ').trim().slice(0, 250), dateText = d => fmt(d, { month: 'short', day: 'numeric', year: 'numeric' }); let plan;
   if (mode === 'monthly') {
     const item = known.get(lines[0].catalog_object_id).item, ship = new Map(menu.ship.flatMap(i => i.variations.map(v => [v.id, i.name]))), picks = Array.isArray(b.picks) ? b.picks.map(p => ship.get(p)) : [], { closures, shipDays } = menu.settings;
     const dates = boxDates(item, b.start, b.day, menu.settings)?.map(d => d.date);
     if (!dates || picks.length !== item.boxes || picks.some(p => !p)) return no(409, 'plan', 'Something in your monthly box changed. Please choose your plan and cookies again.');
     if (JSON.stringify(b.dates) !== JSON.stringify(dates)) return no(409, 'dates', 'One of your ship dates just changed. Please check the new dates.', { settings: { closures, shipDays } });
-    lines[0].note = dates.map((d, i) => `Box ${i + 1}, ship ${dateText(d)}: ${picks[i]}`).join('; ').slice(0, 1700); plan = `${item.boxes} boxes, first ships ${dateText(dates[0])}`;
+    lines[0].note = dates.map((d, i) => `Box ${i + 1}, ship ${dateText(d)}: ${picks[i]}`).join(DOT).slice(0, 1600); plan = `${item.boxes} boxes, first ships ${dateText(dates[0])}`;
   }
 
   const n = notice(mode, { ...menu.settings, hours: menu.hours });
@@ -62,13 +63,13 @@ export async function onRequestPost(ctx) {
     if (amount) { checkout_options.shipping_fee = { name: 'Shipping', charge: { amount, currency: 'USD' } }; checkout_options.ask_for_shipping_address = true; }
     // The customer could still change the address there, so the order says which ZIP code the shipping price was for.
     note += `, shipping priced for ${q.state} ${zip}`;
-    if (n) { const s = `SHIP ON OR AFTER ${fmt(n.date)}`; note += `. ${s}`; lines[0].note = lines[0].note ? `${s}. ${lines[0].note}` : s; }
+    if (n) { const s = `SHIP ON OR AFTER ${fmt(n.date)}`; note += `. ${s}`; lines[0].note = lines[0].note ? s + DOT + lines[0].note : s; }
   }
   // Also on the first line, where it's hard to miss when packing.
-  if (boxNote) { const s = `NOTE FOR THE BOX: ${boxNote}`; note += `. ${s}`; lines[0].note = lines[0].note ? `${s}. ${lines[0].note}` : s; }
+  if (boxNote) { const s = `NOTE FOR THE BOX: ${boxNote}`; note += `. ${s}`; lines[0].note = lines[0].note ? s + DOT + lines[0].note : s; }
   try {
     const r = await square(env, token, '/v2/online-checkout/payment-links', { idempotency_key: crypto.randomUUID(), order, checkout_options, payment_note: note.slice(0, 500) });
-    return Response.json({ url: r.payment_link.url });
+    return Response.json({ url: r.payment_link.url, order: r.payment_link.order_id });
   } catch (e) {
     console.error(e.message);
     if (e.code === 'INVALID_PHONE_NUMBER') return no(400, 'contact', 'Square didn’t accept that phone number. Please check it and try again.');
