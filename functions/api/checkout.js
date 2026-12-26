@@ -52,7 +52,7 @@ export async function onRequestPost(ctx) {
     if (q.error === 'zip') return no(400, 'zip', explain(q));
     const amount = q.fee ?? null;
     if (rates.length && q.error) return no(409, 'zip', explain(q));
-    if (amount === null) { console.error('No shipping price in the "Website settings" item'); return no(503, 'setup', `Online shipping orders aren’t open yet. ${CALL}`); }
+    if (amount === null) { console.error('No shipping price in the "Website settings" item'); return no(503, 'setup', `We can’t work out the shipping price right now. ${CALL}`); }
     // The customer pays the shipping price they saw. If Square changed since then, they see the new one first.
     if (b.fee !== amount) return no(409, 'fee', 'Our shipping price just changed. Please check the new total.', { settings: { rates, units, monthlyShip } });
     const street = text('street'), apt = text('apt'), city = text('city'); if (!street || !city) return no(400, 'address', 'Please add the full shipping address.');

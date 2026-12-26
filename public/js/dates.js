@@ -84,7 +84,7 @@ export function readyDate(today, days, closures) {
 /** Pickup days with their time slots, skipping closures and days the shop is shut. Notice only counts while the shop is open. */
 export function pickupDays({ hours, closures, pickupHours }, now = shopNow(), span = 30) {
   const out = []; let need = pickupHours * 60;
-  for (let i = 0; i <= span; i++) {
+  for (let i = 0; i <= span || (out.length < 10 && i <= 400); i++) { // looks past a long closing, so there's always a day to choose
     const date = addDays(now.date, i), h = hours[weekday(date)];
     if (!h || closureOn(date, closures)) continue;
     const start = i ? h[0] : Math.max(h[0], now.mins); if (start >= h[1]) continue;

@@ -46,7 +46,7 @@ export function explainMonthly(q, boxes, charge, money) {
 /** What to say about one ZIP code. `money` formats cents. */
 export function explain(q, money) {
   if (q.error === 'zip') return 'We can’t find that ZIP code. Please check it.';
-  if (q.error === 'closed') return 'Online shipping orders aren’t open yet. Please call us at 301-899-2711 and we’ll take your order.';
+  if (q.error === 'closed') return 'We can’t show the shipping price right now. Please call us at 301-899-2711 and we’ll take your order.';
   if (q.error) return `For shipping to ${stateName(q.state)}, please call us at 301-899-2711.`;
   return `${money(q.base)} to ${stateName(q.state)} for ${q.upTo === 1 ? '1 box' : `up to ${q.upTo} boxes`}${q.extra ? `, then ${money(q.extra)} for each extra box` : ''}`;
 }

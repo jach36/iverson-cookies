@@ -38,6 +38,8 @@ There are two Square accounts. Items in the shipping account show under Shipping
 
 **Pickup only or shipping only:** type `Pickup only` or `Shipping only` in the item's description, and the website keeps it off the other menu. The website can't read Square's own pickup and shipping switches, so the words are what count.
 
+**Orders are always open.** Customers can order at any hour and during holidays. A `Closed:` line in "Website settings" moves the ship or pickup date to after the closing and tells the customer the date. Shipping prices come from "Website settings" too. Until it has them, the site uses the starting prices in `lib/defaults.js`.
+
 **To take something down:** hide it online from the item's own page in Item library. Changes in the Square Online Editor only affect the old Square website, and archiving or deleting also takes the item off the store's register. If it's in both accounts, do it in both. New items need to be turned on for the online store to show. An item without a price doesn't show.
 
 [SETUP.md](SETUP.md#adding-an-item-with-its-photos) has the steps for taking the photo, removing the background and uploading it.

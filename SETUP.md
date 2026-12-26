@@ -25,7 +25,7 @@ The website checks Square about once a minute.
 - An item that was never turned on for the online store stays off this website too, so turn that on for new items.
 
 ### The "Website settings" item
-Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. Type these lines in its description:
+Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. The website already uses the shipping prices below, so orders work without this item. Add it to change them, and to add holiday closings. Type these lines in its description:
 
     Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box
     Shipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box
