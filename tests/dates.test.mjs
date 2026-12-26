@@ -10,7 +10,7 @@ test('settings lines', () => {
 test('shipping by ZIP', () => {
   const { rates } = parseSettings('Shipping to NC, DC, VA, MD: $12 for 2 boxes, then $4.50 per extra box\nShipping to 900-961: $20 for 2 boxes, then $7 per extra box\nShipping to 22314: $5 for 2 boxes, then $1 per extra box\nShipping to HI: call us\nShipping to everywhere else: 18 for 2 boxes, then 6 per extra box');
   const f = (z, n) => quote(rates, z, n).fee; assert.deepEqual([f('20748', 1), f('20748', 2), f('20748', 3), f('20001', 5), f('27601', 2), f('22314', 2), f('90210', 3), f('10001', 1), f('10001', 4)], [1200, 1200, 1650, 2550, 1200, 500, 2700, 1800, 3000]);
-  assert.equal(quote(rates, '96801', 1).error, 'call'); assert.equal(quote(rates, '00000', 1).error, 'zip'); assert.equal(quote([], '20748', 1).error, 'none');
+  assert.equal(quote(rates, '96801', 1).error, 'call'); assert.equal(quote(rates, '00000', 1).error, 'zip'); assert.equal(quote([], '20748', 1).error, 'closed');
   for (const [z, s] of Object.entries({ 20105: 'VA', 20001: 'DC', 20500: 'DC', 21201: 'MD', 22201: 'VA', 28202: 'NC', '02108': 'MA', '06103': 'CT', 26505: 'WV', 29401: 'SC', 73301: 'TX', 73102: 'OK', 19801: 'DE', 99501: 'AK' })) assert.equal(stateOf(z.padStart(5, '0')), s, z);
 });
 test('box counts and monthly shipping', () => {

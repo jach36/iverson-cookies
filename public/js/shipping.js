@@ -22,7 +22,7 @@ export function parseRate(where, price) {
 }
 /** Exact ZIP rules win, then states, then "everywhere else". */
 export function quote(rates, zip, boxes) {
-  const state = stateOf(zip); if (!state) return { error: 'zip' };
+  const state = stateOf(zip); if (!state) return { error: 'zip' }; if (!rates.length) return { error: 'closed', state };
   const r = rates.find(r => r.zips.some(([a, b]) => zip >= a && zip <= b)) || rates.find(r => r.states.includes(state)) || rates.find(r => r.rest);
   if (!r) return { error: 'none', state }; if (r.call) return { error: 'call', state };
   return { state, base: r.fee, fee: r.fee + Math.max(0, boxes - r.boxes) * r.extra, upTo: r.boxes, extra: r.extra };
@@ -46,6 +46,7 @@ export function explainMonthly(q, boxes, charge, money) {
 /** What to say about one ZIP code. `money` formats cents. */
 export function explain(q, money) {
   if (q.error === 'zip') return 'We can’t find that ZIP code. Please check it.';
+  if (q.error === 'closed') return 'Online shipping orders aren’t open yet. Please call us at 301-899-2711 and we’ll take your order.';
   if (q.error) return `For shipping to ${stateName(q.state)}, please call us at 301-899-2711.`;
   return `${money(q.base)} to ${stateName(q.state)} for ${q.upTo === 1 ? '1 box' : `up to ${q.upTo} boxes`}${q.extra ? `, then ${money(q.extra)} for each extra box` : ''}`;
 }
