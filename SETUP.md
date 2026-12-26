@@ -12,7 +12,8 @@ The website checks Square about once a minute.
 | Sold out for now | Mark it sold out |
 | Pickup hours | Edit the location's business hours in the pickup account |
 | The picture of a cookie in the menu and the homepage orbit | Add a cut-out photo to the item (below) |
-| Holidays, vacations, shipping fee | Edit the "Shipping costs" item (below) |
+| Shipping prices | Edit the "Shipping costs" item (below) |
+| Holidays, vacations and other closings | Edit the "Closed dates" item (below) |
 
 **Shipping and pickup are two Square accounts.** An item in the shipping account shows under Shipping. An item in the pickup account shows under Pickup. To sell something both ways, add it to both.
 
@@ -25,7 +26,7 @@ The website checks Square about once a minute.
 - An item that was never turned on for the online store stays off this website too, so turn that on for new items.
 
 ### The "Shipping costs" item
-Make one item with that name in the **shipping** account, with every region in it, and don't show it on the old Square store. The website already uses the shipping prices below, so orders work without this item. Add it to change them, and to add holiday closings. Type these lines in its description:
+Make one item with that name in the **shipping** account, with every region in it, and don't show it on the old Square store. The website already uses the shipping prices below, so orders work without this item. Add it to change them. Type these lines in its description:
 
     Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box
     Shipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box
@@ -42,8 +43,18 @@ Make one item with that name in the **shipping** account, with every region in i
     Large platters count as: 4 boxes
     Days needed before shipping: 1
     Hours needed before pickup: 3
-    Closed: Nov 25 2027 to Nov 28 2027, Thanksgiving
 
+
+### The "Closed dates" item
+Use this whenever the bakery closes for a holiday, a vacation or anything else. Make one item with that name in the **shipping** account and set its online visibility to hidden. It covers shipping and pickup. Put one closing on each line of its description:
+
+    Dec 25 2026 to Dec 27 2026, Christmas
+    Jan 1 2027, New Year's Day
+
+- The second date is the last day the bakery is closed. Always include the year.
+- The words after the comma are what customers see.
+- The notice shows up to 10 days ahead and goes away the day the bakery reopens. Orders stay open the whole time, and the ship or pickup date moves to after the closing.
+- To reopen early, change the end date or delete the line. Old lines can stay.
 
 `email us` in place of a price turns the payment button into "Email us this order" for that area. It opens an email to the bakery with the order filled in, and the bakery replies with a price. `call us` shows the phone number instead. "Everywhere else" covers Alaska, Hawaii, the U.S. territories and military addresses. Customers in other countries get an email link under the ZIP code box.
 
@@ -113,7 +124,7 @@ If you change the flat-rate states or the 2-box limit, also update the Shipping 
 ### Checklist before the switch
 The old Square stores keep taking orders until the switch, so there is no rush.
 - "Shipping costs" is in the shipping account, and typing a ZIP code on the order page shows the right shipping price.
-- The next holiday closing has a `Closed:` line, and the order page shows the notice.
+- The next holiday closing is in "Closed dates", and the order page shows the notice.
 - A changed price in each Square account shows on the website in about a minute. Change it back afterward.
 - An item marked sold out in Square can't be ordered.
 - A real pickup order, shipping order and monthly order each show up in the right Square account with the items, note, address or pickup time, tax and total. The customer gets a receipt, and the bakery gets its usual alert. Refund each one in Square.

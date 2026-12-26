@@ -42,7 +42,9 @@ export function parseSettings(text = '') {
     const m = line.match(/^([^:]+):\s*(.*)$/) || line.match(/^(shipping to .+?)[\s,–-]+((?:case[ -]by[ -]case|e-?mail us)\b.*)$/i); const key = m?.[1].trim().toLowerCase(), v = m?.[2].trim() ?? '';
     let ok = true;
     if (key === 'closed') {
-      const c = v.match(new RegExp(`^(${DATE})(?:\\s*(?:to|through|thru|until|-|–)\\s*(${DATE}))?(.*)$`, 'i'));
+      // "Dec 25 to Dec 27 2026" gets its first year from the second date.
+      const y = v.match(/^([a-z]{3,9}\.? \d{1,2})(\s*(?:to|through|thru|until|-|–)\s*)([a-z]{3,9}\.? \d{1,2}),? (\d{4})(.*)$/i), yr = y && (parseDate(`${y[1]} ${y[4]}`) > parseDate(`${y[3]} ${y[4]}`) ? y[4] - 1 : y[4]);
+      const c = (y ? `${y[1]} ${yr}${y[2]}${y[3]} ${y[4]}${y[5]}` : v).match(new RegExp(`^(${DATE})(?:\\s*(?:to|through|thru|until|-|–)\\s*(${DATE}))?(.*)$`, 'i'));
       const from = c && parseDate(c[1]), to = c && (c[2] ? parseDate(c[2]) : from);
       const b = c?.[3].match(new RegExp(`back\\s+(${DATE})`, 'i')), back = b ? parseDate(b[1]) : null;
       ok = !!(from && to && from <= to && (!b || (back && back > to)));

@@ -60,3 +60,12 @@ test('the overseas line works the way people write it', () => {
     for (const z of ['96801', '99501', '96910']) assert.equal(quote(s.rates, z, 1).error, 'email', l); assert.equal(quote(s.rates, '90210', 3).fee, 1900);
   }
 });
+
+test('closings come from their own "Closed dates" item', async () => {
+  const { buildMenu } = await import('../lib/square.js'), real = globalThis.fetch, it = (name, description, x = {}) => ({ type: 'ITEM', id: name, item_data: { name, description, ...x } });
+  const get = async objects => { globalThis.fetch = async u => Response.json(String(u).includes('catalog') ? { objects } : { location: {} }); try { return await buildMenu({ SQUARE_SHIP_TOKEN: 'x', SQUARE_PICKUP_TOKEN: 'x' }, { ship: [], pickup: [], settings: '' }); } finally { globalThis.fetch = real; } };
+  const cost = it('Shipping costs', 'Shipping to CA: $14 for 2 boxes, then $5 per extra box'), text = "Dec 25 to Dec 27 2026, Christmas\nClosed: Jan 1 2027, New Year's Day\nClosed Dec 31 to Jan 2, 2028, Break";
+  for (const name of ['Closed dates', 'closing dates', 'Holidays', 'Holiday closings', 'Closed days']) { const m = await get([cost, it(name, text, { ecom_visibility: 'HIDDEN' })]), c = m.settings.closures; assert.deepEqual(m.settings.problems, []); assert.deepEqual([...new Set(c.map(x => `${x.from} ${x.to} ${x.reason}`))], ['2026-12-25 2026-12-27 Christmas', "2027-01-01 2027-01-01 New Year's Day", '2027-12-31 2028-01-02 Break'], name); assert.equal(quote(m.settings.rates, '90210', 1).fee, 1400); assert.equal(m.ship.length, 0); }
+  assert.equal((await get([cost, it('Closed dates', text, { is_archived: true })])).settings.closures.length, 0);
+  const v = { variations: [{ type: 'ITEM_VARIATION', id: 'v', present_at_all_locations: true, item_variation_data: { price_money: { amount: 100 } } }] }; assert.equal((await get([{ ...it('Holiday Cookies', '', v), present_at_all_locations: true }])).ship.length, 1);
+});
