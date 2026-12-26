@@ -43,9 +43,10 @@ test('time zone offsets', () => { assert.equal(shopTimestamp('2026-12-29T12:00')
 
 test('orders are never blocked by missing prices or a long closing', async () => {
   const { DEFAULTS } = await import('../lib/defaults.js'), { buildMenu } = await import('../lib/square.js'), real = globalThis.fetch; assert.deepEqual(parseSettings(DEFAULTS).problems, []);
-  const set = async text => { globalThis.fetch = async u => Response.json(String(u).includes('catalog') ? { objects: [{ type: 'ITEM', id: 'w', item_data: { name: 'Website settings', description: text } }] } : { location: {} }); try { return (await buildMenu({ SQUARE_SHIP_TOKEN: 'x', SQUARE_PICKUP_TOKEN: 'x' }, { ship: [], pickup: [], settings: '' })).settings; } finally { globalThis.fetch = real; } };
+  const set = async (text, name = 'Shipping costs') => { globalThis.fetch = async u => Response.json(String(u).includes('catalog') ? { objects: [{ type: 'ITEM', id: 'w', item_data: { name, description: text } }] } : { location: {} }); try { return (await buildMenu({ SQUARE_SHIP_TOKEN: 'x', SQUARE_PICKUP_TOKEN: 'x' }, { ship: [], pickup: [], settings: '' })).settings; } finally { globalThis.fetch = real; } };
   const none = await set(''); for (const z of ['20748', '10001', '33101', '75201', '90210', '96801', '99501', '00901']) assert.ok(quote(none.rates, z, 1).fee > 0, z);
   const own = await set('Shipping to CA: $30.00 for 1 box, then $5.00 per extra box'); assert.equal(quote(own.rates, '90210', 1).fee, 3000); assert.equal(quote(own.rates, '20748', 1).fee, 1700);
+  for (const n of ['shipping cost', ' Shipping  Costs ', 'Website settings']) assert.equal(quote((await set('Shipping to CA: $31.00 for 1 box, then $5.00 per extra box', n)).rates, '90210', 1).fee, 3100, n);
   const only = await set('Shipping to everywhere else: $9.00 for 1 box, then $1.00 per extra box'); assert.equal(quote(only.rates, '20748', 1).fee, 900);
   assert.ok(pickupDays({ hours: Array(7).fill([600, 1200]), closures: parseSettings('Closed: Jan 2 2027 to Mar 10 2027, Repairs').closures, pickupHours: 3 }, { date: '2027-01-02', mins: 700 })[0].date === '2027-03-11');
 });

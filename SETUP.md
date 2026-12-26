@@ -12,7 +12,7 @@ The website checks Square about once a minute.
 | Sold out for now | Mark it sold out |
 | Pickup hours | Edit the location's business hours in the pickup account |
 | The picture of a cookie in the menu and the homepage orbit | Add a cut-out photo to the item (below) |
-| Holidays, vacations, shipping fee | Edit the "Website settings" item (below) |
+| Holidays, vacations, shipping fee | Edit the "Shipping costs" item (below) |
 
 **Shipping and pickup are two Square accounts.** An item in the shipping account shows under Shipping. An item in the pickup account shows under Pickup. To sell something both ways, add it to both.
 
@@ -24,8 +24,8 @@ The website checks Square about once a minute.
 - The same cookie can be in both accounts. Shipping is "Iverson Mall Cookies" and pickup is "Iverson Cookies".
 - An item that was never turned on for the online store stays off this website too, so turn that on for new items.
 
-### The "Website settings" item
-Make one item with exactly that name in the **shipping** account, and don't show it on the old Square store. The website already uses the shipping prices below, so orders work without this item. Add it to change them, and to add holiday closings. Type these lines in its description:
+### The "Shipping costs" item
+Make one item with that name in the **shipping** account, with every region in it, and don't show it on the old Square store. The website already uses the shipping prices below, so orders work without this item. Add it to change them, and to add holiday closings. Type these lines in its description:
 
     Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box
     Shipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box
@@ -75,7 +75,7 @@ A cut-out is a picture with the background removed, so only the cookie, bag or b
 - Keep normal photos under about 500 KB, so the menu loads quickly on phones.
 
 ### Choosing which cookies come first
-To choose which cookies lead the orbit and the menu, add this line to "Website settings", using item names from Square (up to 12). The rest of the menu follows them:
+To choose which cookies lead the orbit and the menu, add this line to "Shipping costs", using item names from Square (up to 12). The rest of the menu follows them:
 
     Homepage cookies: Snickerdoodles, Strawberry Shortcake Cookies, Chocolate Chip Cookies
 
@@ -109,7 +109,7 @@ If you change the flat-rate states or the 2-box limit, also update the Shipping 
 
 ### Checklist before the switch
 The old Square stores keep taking orders until the switch, so there is no rush.
-- "Website settings" is in the shipping account, and typing a ZIP code on the order page shows the right shipping price.
+- "Shipping costs" is in the shipping account, and typing a ZIP code on the order page shows the right shipping price.
 - The next holiday closing has a `Closed:` line, and the order page shows the notice.
 - A changed price in each Square account shows on the website in about a minute. Change it back afterward.
 - An item marked sold out in Square can't be ordered.
