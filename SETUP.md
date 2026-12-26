@@ -110,6 +110,8 @@ If you change the flat-rate states or the 2-box limit, also update the Shipping 
 
 **Closures.** Add one "Closed" line for each break. The site reopens the day after the last date unless you add "back" and a date. Customers see the new date and have to tick a box before they pay. Shipping orders stay off until the "Shipping to" lines are filled in, so nothing ships free by mistake. If the site can't understand a line, it skips it. You can see skipped lines under "problems" at /api/menu.
 
+**Sales tax.** Prices in Square are before tax. The website reads the tax rates turned on for each item in Square and always adds them on top, even if the tax is set to be included in the price there. An item with no tax in Square is sold without tax.
+
 ## Going live
 1. **GitHub.** The code lives in a private repository. Every push to `main` updates the site.
 2. **Cloudflare.** Workers & Pages, Create application, then the Cloudflare Pages link at the bottom, Import an existing Git repository. Build command `node build.mjs`, output directory `public`.

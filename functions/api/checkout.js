@@ -37,7 +37,14 @@ export async function onRequestPost(ctx) {
   if (n && b.ack !== n.date) return no(409, 'notice', 'Please confirm the date first.', { notice: n });
 
   const { token, location } = account(env, side), origin = new URL(request.url).origin;
-  const order = { location_id: location, line_items: lines, pricing_options: { auto_apply_taxes: true } };
+  // Square prices don't include sales tax, so each item's tax rate from Square is always added on top.
+  // Square's automatic tax isn't used, because it takes the tax out of the price when a tax is set to "included" there.
+  const taxes = [];
+  for (const l of lines) for (const { name, percentage } of known.get(l.catalog_object_id).item.taxes || []) {
+    let t = taxes.find(x => x.name === name && x.percentage === percentage); if (!t) taxes.push(t = { uid: 'tax-' + (taxes.length + 1), name, percentage, type: 'ADDITIVE', scope: 'LINE_ITEM' });
+    (l.applied_taxes ||= []).push({ tax_uid: t.uid });
+  }
+  const order = { location_id: location, line_items: lines, pricing_options: { auto_apply_taxes: false }, ...(taxes.length ? { taxes } : {}) };
   const checkout_options = { redirect_url: origin + '/thanks', merchant_support_email: 'thegreatcookie@gmail.com' };
   let note = `Website order: ${mode}${plan ? ', ' + plan : ''}`;
   const text = k => String(b[k] || '').replace(/\s+/g, ' ').trim().slice(0, 100), name = text('name'), digits = String(b.phone || '').replace(/\D/g, ''), phone_number = digits.length === 10 ? '+1' + digits : '+' + digits;
