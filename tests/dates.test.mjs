@@ -21,12 +21,12 @@ test('box counts and monthly shipping', () => {
 test('monthly plans start next month and keep their spacing', () => {
   const S = { shipDays: 1, closures: [] }, D = (n, start, day, today, s = S) => boxDates(planFor(n), start, day, s, today)?.map(d => d.date);
   assert.equal(startMonths('2027-02-10')[0], '2027-03'); assert.equal(startMonths('2026-12-25')[0], '2027-01'); assert.equal(startMonths('2027-02-10').length, 12);
-  assert.deepEqual(D(3, '2027-03', 15, '2027-02-10'), ['2027-03-15', '2027-06-15', '2027-09-15', '2027-12-15']);
-  assert.deepEqual(D(6, '2027-03', 5, '2027-02-10'), ['2027-03-05', '2027-05-05', '2027-07-05', '2027-09-05', '2027-11-05', '2028-01-05']);
+  assert.deepEqual(D(3, '2027-03', 15, '2027-02-10'), ['2027-03-15', '2027-04-15', '2027-05-15']);
+  assert.deepEqual(D(6, '2027-03', 5, '2027-02-10'), ['2027-03-05', '2027-04-05', '2027-05-05', '2027-06-05', '2027-07-05', '2027-08-05']);
   const y = D(12, '2027-03', 28, '2027-02-10'); assert.deepEqual([y.length, y[0], y[9], y[11]], [12, '2027-03-28', '2027-12-28', '2028-02-28']);
   assert.equal(D(3, '2027-02', 15, '2027-02-10'), undefined); assert.equal(D(3, '2028-03', 15, '2027-02-10'), undefined); assert.equal(D(3, '2027-03', 29, '2027-02-10'), undefined); assert.equal(D(3, '2027-03', '5', '2027-02-10'), undefined);
   assert.equal(D(12, '2026-12', 25, '2026-11-02', { shipDays: 1, closures: C })[0], '2026-12-29'); assert.equal(D(12, '2027-02', 1, '2027-01-31', { shipDays: 3, closures: [] })[0], '2027-02-03');
-  const p = parseSettings('3 month plan: 5 boxes, every 3 months\n12 month plan: 12 boxes, every month\n6 month plan: lots'); assert.deepEqual([planFor(3, p.plans), planFor(12, p.plans), planFor(6, p.plans), p.problems.length], [{ boxes: 5, every: 3 }, { boxes: 12, every: 1 }, { boxes: 6, every: 2 }, 1]);
+  const p = parseSettings('3 month plan: 5 boxes, every 3 months\n12 month plan: 12 boxes, every month\n6 month plan: lots'); assert.deepEqual([planFor(3, p.plans), planFor(12, p.plans), planFor(6, p.plans), p.problems.length], [{ boxes: 5, every: 3 }, { boxes: 12, every: 1 }, { boxes: 6, every: 1 }, 1]);
 });
 test('order on the 24th ships the 29th', () => assert.equal(readyDate('2026-12-24', 1, C).date, '2026-12-29'));
 test('order the day before closing also waits', () => assert.equal(readyDate('2026-12-23', 1, C).date, '2026-12-29'));

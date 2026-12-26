@@ -2,7 +2,7 @@ import { $, menu, getMonthly, setMonthly, zip, setZip } from './app.js';
 import { esc, money, pic } from './render.js';
 import { art } from './lineup.js';
 import { monthlyQuote, explainMonthly } from './shipping.js';
-import { startMonths, boxDates, everyText, fmt } from './dates.js';
+import { startMonths, boxDates, planText, fmt } from './dates.js';
 const plans = menu?.monthly || [], yr = $('#yr'), sheet = $('#pick'), months = startMonths();
 const ORDER = [/^snickerdoodles?\b(?!.*(pecan|m&m))/i, /^chocolate chip cookies?$/i, /strawberry/i, /oatmeal/i, /snickerdoodles?.*pecan/i, /macadamia/i, /peanut butter/i, /m&m/i, /fudge/i];
 const all = (menu?.ship || []).filter(i => !/box|bag|platter|brownie/i.test(i.name));
@@ -14,7 +14,7 @@ if (!plan || !all.length) $('#build').innerHTML = '<p class="lead">Monthly boxes
 else {
   const draw = () => {
     const D = boxDates(plan, start, on, menu.settings), late = D.filter(d => d.date !== d.planned);
-    $('#mo').innerHTML = plans.map(p => `<button type="button" data-n="${p.months}" aria-pressed="${p === plan}">${everyText(p.every)}<small>${p.boxes} boxes</small></button>`).join('');
+    $('#mo').innerHTML = plans.map(p => `<button type="button" data-n="${p.months}" aria-pressed="${p === plan}">${p.months} months<small>${p.every === 1 ? `${p.boxes} boxes` : planText(p)}</small></button>`).join('');
     yr.style.setProperty('--c', plan.boxes % 4 ? 3 : 4);
     yr.innerHTML = D.map(({ date }, i) => { const c = pick[i], k = art(menu, c)?.src; return `<button type="button" data-i="${i}" aria-label="${full(date)}: ${esc(c.name)}. Change"><span class="im"><img class="${k ? '' : 'r'}" src="${k ? esc(k) : pic(c)}" alt=""></span>${day(date)}</button>`; }).join('');
     $('#late').textContent = late.map(d => `Your ${day(d.planned)} box will ship ${day(d.date)}${d.planned < d.date && menu.settings.closures.some(c => d.planned >= c.from && d.planned < c.back) ? ' because we’re closed' : ''}.`).join(' ');

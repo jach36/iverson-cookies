@@ -34,9 +34,6 @@ Make one item with that name in the **shipping** account, with every region in i
     Shipping to TX, OK, KS, NE, SD, ND, CO, NM, WY: $20.00 for 1 box, then $5.00 per extra box
     Shipping to CA, OR, WA, NV, AZ, UT, ID, MT: $24.00 for 1 box, then $6.00 per extra box
     Shipping to everywhere else: email us
-    3 month plan: 4 boxes, every 3 months
-    6 month plan: 6 boxes, every 2 months
-    12 month plan: 12 boxes, every month
     Monthly box shipping: every box
     Small platters count as: 2 boxes
     Medium platters count as: 3 boxes
@@ -101,7 +98,7 @@ The starting prices come from the USPS Ground Advantage retail list dated Octobe
 
 **Box counts.** Every item ships as one box, however many cookies are in it. A "count as" line changes that for any item with those words in its name, such as `Medium platters count as: 3 boxes`.
 
-**Monthly boxes.** The "month plan" lines say how many boxes each plan sends and how far apart. The number at the start has to match the number in the item's name, such as "Monthly Box - 3 months". Each plan runs about a year, so the 3 month plan is 4 boxes, and its price in Square should cover all 4. Customers choose the first month (next month at the earliest) and a day from the 1st to the 28th. The order in Square lists every ship date and cookie. Nothing reminds you when a later box is due, so put the dates on your calendar when an order comes in. A box that lands on a closure ships the day you're back.
+**Monthly boxes.** Each plan sends one box every month. The number in the item's name, such as "Monthly Box - 3 months", sets how many boxes it sends, and its price in Square covers all of them. Customers choose the first month (next month at the earliest) and a day from the 1st to the 28th. The order in Square lists every ship date and cookie. Nothing reminds you when a later box is due, so put the dates on your calendar when an order comes in. A box that lands on a closure ships the day you're back.
 
 **Monthly box shipping.** `every box` charges shipping for each box, all at once when they order. Use `once` to charge a single shipment, or `free` if your price includes it. If you change this, update the FAQ too.
 
@@ -138,9 +135,8 @@ Pick a quiet hour, such as after closing.
 4. In the Pages project, open Custom domains and add `iversoncookies.com`, `www.iversoncookies.com` and `pickup.iversoncookies.com`. If Cloudflare says a record already exists for one, let it replace the record. The website sends the pickup address to the Pickup menu.
 5. Open all three addresses on a phone and place one small order.
 6. In each Square account, unpublish the old online store. Keep the Square accounts, items and payments as they are.
-7. Set the 3 month plan's price in Square. The old store used the same item, so this waits until the old store is off.
-8. Change the website, order and menu links on Google Business Profile, Facebook, Instagram, Yelp and any printed QR codes.
-9. Add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
+7. Change the website, order and menu links on Google Business Profile, Facebook, Instagram, Yelp and any printed QR codes.
+8. Add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
 
 **To go back:** remove the custom domains in the Pages project, put the old records from the photo back in Cloudflare, forward the main address to the old store, and publish the old store again.
 

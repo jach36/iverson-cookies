@@ -63,10 +63,9 @@ export function parseSettings(text = '') {
   return s;
 }
 
-/** What each monthly plan sends. Square can change it with a line like "3 month plan: 4 boxes, every 3 months". */
-const PLANS = { 3: { boxes: 4, every: 3 }, 6: { boxes: 6, every: 2 }, 12: { boxes: 12, every: 1 } };
-export const planFor = (months, plans = {}) => plans[months] || PLANS[months] || { boxes: months, every: 1 };
-export const everyText = n => n === 1 ? 'Every month' : `Every ${n} months`;
+/** A plan sends one box every month, so 3 months is 3 boxes. Square can change that with a line like "6 month plan: 6 boxes, every 2 months". */
+export const planFor = (months, plans = {}) => plans[months] || { boxes: months, every: 1 };
+export const planText = ({ months, boxes, every }) => every === 1 && boxes === months ? `One box every month for ${months} months` : `${boxes} boxes, one every ${every === 1 ? 'month' : `${every} months`}`;
 const addMonths = (ym, n) => { const t = +ym.slice(0, 4) * 12 + +ym.slice(5, 7) - 1 + n; return `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; };
 /** Months a monthly box can start in: next month and the 11 after it. */
 export const startMonths = (today = shopNow().date) => Array.from({ length: 12 }, (_, i) => addMonths(today, i + 1));
