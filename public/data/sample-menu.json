@@ -896,7 +896,7 @@
    "id": "QNA4EY3KKLWN3PAI3U2PZDFY",
    "name": "Brownies",
    "desc": "Soft Chewy Brownies. Cup (8 pieces) or Box (24 pieces).\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
-   "group": "Desserts",
+   "group": "More",
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/101654cb8b0fddcc0c89725a33d86c2ea8f09292/original.jpeg",
    "taxes": [
     {
@@ -925,7 +925,7 @@
    "id": "PZBL373BAZHI7Q3TQN3IOGR5",
    "name": "Catering Size Banana Pudding",
    "desc": "Just like Grandma used to make—this half pan of banana pudding is packed with sweet ripe bananas, crispy vanilla wafers, and fluffy whipped cream. Homemade goodness in every bite, perfect for 8 to 10 folks to enjoy together.",
-   "group": "Desserts",
+   "group": "More",
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/685d23e30d5010d6a07a5d1657d51ca19d41ffd5/original.jpeg",
    "taxes": [
     {
@@ -1079,7 +1079,7 @@
    "id": "PFNEN7EO6EUAXSVHXHNYWJCI",
    "name": "Sweet Potato Pie",
    "desc": "Homemade sweet potato pie — made with real sweet potatoes. Mini or 9 inch.\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
-   "group": "Desserts",
+   "group": "More",
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cb4709198869eda1f28d92e85c713afe676a3cd8/original.jpeg",
    "taxes": [
     {
@@ -1152,7 +1152,7 @@
    "id": "RJ5H64OA6D2BYRPI62HXKJWC",
    "name": "Banana Pudding Cup",
    "desc": "Banana pudding cup.\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
-   "group": "Desserts",
+   "group": "More",
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d9b35946a068da0d96d7d0184c9e73aa9fbc3176/original.jpeg",
    "taxes": [
     {
@@ -1174,7 +1174,7 @@
    "id": "pickup-dessert-cheese-danish",
    "name": "Cheese Danish",
    "desc": "Flaky pastry filled with creamy cheese and topped with a light icing drizzle.",
-   "group": "Desserts",
+   "group": "More",
    "image": "/img/desserts/cheese-danish.webp",
    "variations": [
     {
@@ -1189,7 +1189,7 @@
    "id": "pickup-dessert-cherry-danish",
    "name": "Cherry Danish",
    "desc": "Flaky pastry filled with sweet cherry compote, topped with a light glaze.",
-   "group": "Desserts",
+   "group": "More",
    "image": "/img/desserts/cherry-danish.webp",
    "variations": [
     {
@@ -1204,7 +1204,7 @@
    "id": "pickup-dessert-apple-danish",
    "name": "Apple Danish",
    "desc": "Flaky Danish pastry with an apple filling.",
-   "group": "Desserts",
+   "group": "More",
    "image": "/img/desserts/apple-danish.webp",
    "variations": [
     {
@@ -1489,7 +1489,7 @@
    "id": "pickup-dessert-dubai-chocolate-large",
    "name": "Dubai Chocolate - large",
    "desc": "A rich chocolate dessert with a handcrafted blend of creamy pistachio and crispy kadaif",
-   "group": "Desserts",
+   "group": "More",
    "image": "/img/desserts/dubai-chocolate-large.webp",
    "variations": [
     {
@@ -1549,7 +1549,7 @@
    "id": "pickup-dessert-chocolate-covered-strawberry-limited-quantity-selling-fast",
    "name": "Chocolate Covered Strawberry( Limited quantity,Selling fast!)",
    "desc": "5 extra large sized variety strawberries in milk chocolate\nLimited Valentine’s Edition",
-   "group": "Desserts",
+   "group": "More",
    "image": "/img/desserts/chocolate-covered-strawberry-limited-quantity-selling-fast.webp",
    "variations": [
     {

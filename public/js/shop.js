@@ -5,15 +5,23 @@ import { quote, explain, finePrint, farPlaces, EMAIL } from './shipping.js';
 const grid = $('#grid'), chips = $('.chips'), how = $('.how'), sheet = $('#item'), platters = m => menu?.[m].find(i => /platter/i.test(i.name + ' ' + i.group))?.group;
 let group = new URLSearchParams(location.search).has('party') ? 'party' : '';
 const groupsFor = i => i.categories || [i.group];
+const categoryOrder = ['Cookies', 'Platters', 'Gifts/Goody Bags', 'Cakes', 'Cupcakes', 'More'];
+function rank({ item }) {
+  const index = categoryOrder.findIndex(g => groupsFor(item).includes(g));
+  return index < 0 ? categoryOrder.length : index;
+}
 function show() {
   if (!menu) { grid.innerHTML = '<p>We can’t load the menu right now. Please call us at <a href="tel:+13018992711">301-899-2711</a>.</p>'; return; }
-  const items = menu[mode], groups = [...new Set(items.flatMap(groupsFor))];
+  const available = new Set(menu[mode].flatMap(groupsFor));
+  const groups = [...categoryOrder.filter(g => available.has(g)), ...[...available].filter(g => !categoryOrder.includes(g))];
   if (group === 'party') group = platters(mode) || '';
   if (group && !groups.includes(group)) group = '';
   chips.innerHTML = groups.length > 1 ? ['', ...groups].map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${g === group}">${esc(g || 'All')}</button>`).join('') : '';
   if (mode === 'pickup') how.textContent = 'Pick up at 3813 Branch Ave, Temple Hills, MD.';
   else if (!$('.zip', how)) { how.innerHTML = `<label class="zip">Shipping to<input inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code" value="${esc(zip)}"></label><span class="rate" aria-live="polite"></span><small>${esc(finePrint(menu.settings.rates))} For ${farPlaces(menu.settings.rates)}, <a class="link" href="mailto:${EMAIL}">email us</a> for a price.</small>`; rate(); }
-  grid.innerHTML = shelf(menu, mode).filter(x => !group || groupsFor(x.item).includes(group)).map(x => card(x.item, x.art)).join('') || '<p>Nothing here today. Check back soon.</p>'; badges(); dispatchEvent(new Event('shelf'));
+  const cards = shelf(menu, mode);
+  const visible = group ? cards.filter(x => groupsFor(x.item).includes(group)) : cards.sort((a, b) => rank(a) - rank(b));
+  grid.innerHTML = visible.map(x => card(x.item, x.art)).join('') || '<p>Nothing here today. Check back soon.</p>'; badges(); dispatchEvent(new Event('shelf'));
 }
 function rate() { $('.rate', how).textContent = zip.length === 5 ? explain(quote(menu.settings.rates, zip, 1), money) : ''; }
 how.addEventListener('input', e => { setZip(e.target.value); rate(); });

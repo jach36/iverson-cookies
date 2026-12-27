@@ -243,13 +243,13 @@
     "QNA4EY3KKLWN3PAI3U2PZDFY": {
       "label": "Brownies",
       "categories": [
-        "Desserts"
+        "More"
       ]
     },
     "PZBL373BAZHI7Q3TQN3IOGR5": {
       "label": "Catering Size Banana Pudding",
       "categories": [
-        "Desserts"
+        "More"
       ]
     },
     "JFOGFWJP37JO4RNXOJV64Q4U": {
@@ -295,7 +295,7 @@
     "PFNEN7EO6EUAXSVHXHNYWJCI": {
       "label": "Sweet Potato Pie",
       "categories": [
-        "Desserts"
+        "More"
       ],
       "image": "/img/desserts/sweet-potato-pie.webp"
     },
@@ -316,9 +316,177 @@
     "RJ5H64OA6D2BYRPI62HXKJWC": {
       "label": "Banana Pudding Cup",
       "categories": [
-        "Desserts"
+        "More"
       ],
       "image": "/img/desserts/banana-pudding.webp"
+    },
+    "O6NMFOA3TFNQCRRF4FGNH4HT": {
+      "label": "Cheese Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/cheese-danish.webp"
+    },
+    "V5WLVCW4W3SVCCPCIGCIB43G": {
+      "label": "Cherry Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/cherry-danish.webp"
+    },
+    "25GRNXHIUR5DWU4NJXVBOLJP": {
+      "label": "Apple Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/apple-danish.webp"
+    },
+    "QDBEUSAQK52XMZRRAWDMNK2I": {
+      "label": "Pound Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/pound-cake.webp"
+    },
+    "KNY4W5OZNAPS76YNLD6L2ZZ7": {
+      "label": "Cup Cake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cup-cake.webp"
+    },
+    "NLQ2EL234OVBWZBIAH5UUAWA": {
+      "label": "Cupcake - Strawberry Shortcake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-strawberry-shortcake.webp"
+    },
+    "6OXMTRD7PUQOOJGKCEPXOP6N": {
+      "label": "Cupcake - Oreo®",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-oreo.webp"
+    },
+    "535Z4EWWG75OHNYRATRAYF6M": {
+      "label": "Cupcake - Banana Pudding",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-banana-pudding.webp"
+    },
+    "FI7EOCRRNCTRGKRK5EARFHM4": {
+      "label": "Cupcake - Snickerdoodle",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-snickerdoodle.webp"
+    },
+    "SFB2OTUOUDAHSSJJQJTTVYO2": {
+      "label": "Cupcake - M&M's®",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-m-ms.webp"
+    },
+    "M5IRUGMP7MX4MKR74SZ2DRKG": {
+      "label": "White Slice Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/white-slice-cake.webp"
+    },
+    "WSHSIEMM3B7X7EXMXVOJBZRA": {
+      "label": "Strawberry Cheesecake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-cheesecake.webp"
+    },
+    "VNHDXKIXGYDL6ID2SB6YK4RD": {
+      "label": "Cheesecake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/cheesecake.webp"
+    },
+    "VZZNCSDBN5456VWOBYNGBNUN": {
+      "label": "Cup - Double Strawberry Shortcake Cups(8oz cup)",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/cup-double-strawberry-shortcake-cups-8oz-cup.webp"
+    },
+    "TXGTSZFU5HAP4OWRZ3FYP52W": {
+      "label": "Strawberry Shortcake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-shortcake-slice.webp"
+    },
+    "JYZZX3ZKJXQKRB6ZD3KAURTP": {
+      "label": "Red Velvet Slice Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/red-velvet-slice-cake.webp"
+    },
+    "SR6HPPUIKURV5UVVNUYHPWKW": {
+      "label": "Cupcake - Lemon",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-lemon.webp"
+    },
+    "QJM2RHIM7IW6IASUGD6B4TEO": {
+      "label": "Cupcake - Red Velvet",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-red-velvet.webp"
+    },
+    "UUNBZPDFVWO7LGG7F3KEN3JS": {
+      "label": "Cupcake - Yellow Chocolate Cake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-yellow-chocolate-cake.webp"
+    },
+    "OPGATWQCVWZMVCNMWBU6KXEX": {
+      "label": "Chocolate Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/chocolate-cake.webp"
+    },
+    "MUBAOWUP2LIKYGIDAYIZ6UTS": {
+      "label": "Cupcake - Strawberry Crunch",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-strawberry-crunch.webp"
+    },
+    "C7CC7L24SFMFMHA557NHMBJJ": {
+      "label": "Dubai Chocolate - large",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/dubai-chocolate-large.webp"
+    },
+    "EVP3LRJPC26JBIVSJBUREQ4N": {
+      "label": "Strawberry Crunch Cheesecake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-crunch-cheesecake-slice.webp"
+    },
+    "UEP7HYKX7H3B3S5INVVC7YGF": {
+      "label": "Italian Crème Cake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/italian-creme-cake-slice.webp"
     }
   }
 }
