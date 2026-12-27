@@ -1,0 +1,324 @@
+{
+  "ship": {
+    "TEOMCJQ5NKQBZBO4GWBUDP45": {
+      "label": "Almond Butter Crunch Cookies with Pecan",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "ILBPTLXKC4AY6RJAZNN672LJ": {
+      "label": "Chocolate Chip Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/chip.webp",
+      "largeImage": "/img/c/chip_l.webp"
+    },
+    "UU7MO2P4CPFVDWBZZT2IPEHS": {
+      "label": "Double Fudge Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/fudge.webp"
+    },
+    "POX4OQ572EEO6KAMQVUDSQAS": {
+      "label": "Oatmeal Raisin Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/oat.webp"
+    },
+    "BF4L6ECLECZ3LLM7XR5ISFHG": {
+      "label": "Peanut Butter Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/pb.webp"
+    },
+    "QGIDQ4T3OBJ6HTKAZYY2M7YC": {
+      "label": "Snickerdoodles (Sugar Cookies)",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/snick_s.webp",
+      "largeImage": "/img/c/snick.webp"
+    },
+    "UIEUXFWHVDK3AD55LIH52MXF": {
+      "label": "Chocolate Chip Cookies with Walnut",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "PIJWLSNV7CAO3YFBWQTDW6EH": {
+      "label": "Butter Crunch Cookies",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "KA7S3WMHLL47LA2EGE7IU46G": {
+      "label": "Snickerdoodles with Pecan",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/pecan.webp"
+    },
+    "D73Z5TB3FOW43NU7MRHBVL2I": {
+      "label": "Chocolate Chip Cookies with Pecan",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "4ZXREE4ANRVWBUB3X3FQA5YB": {
+      "label": "Macadamia Nuts White Chocolate Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/mac.webp"
+    },
+    "Z7M2XLO5MJYQE2SKMOMU6QMJ": {
+      "label": "Happy Birthday, Wedding , Mother's Day, Anniversary",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "CHIOEMSNHYKQTYEZC3G5PUYB": {
+      "label": "Halloween goody Bag",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "FNEP6IWYU5BNMGXRQP7ZEDHD": {
+      "label": "Christmas Goody Bag",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "RG5ELRFEC7GIZ73UYMIAKUB6": {
+      "label": "Brownies (24 pieces)",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "XO7FSETDU6X3OM36LCQC3PJ2": {
+      "label": "Strawberry Shortcake Cookies",
+      "autoCategories": false,
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/straw.webp"
+    },
+    "OPA57JCJU22PLTZU52CI5U3F": {
+      "label": "M&M Cookies (Snickerdoodles Made with M&M's)",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/mm.webp"
+    }
+  },
+  "pickup": {
+    "Q6GEMYLRELJVXVLOEIDGFOEV": {
+      "label": "Butter Crunch Pecan Cookies",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "6ZVRVZ4OL6NT5MTBPKYRGXK7": {
+      "label": "Choco Pecan",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "APJVI2OBK6RL3B27LZS46YUL": {
+      "label": "Chocolate Chip Cookies With Walnut",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "WOUDJHABXGENJKRZTWPFWSOZ": {
+      "label": "Double Fudge Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/fudge.webp"
+    },
+    "4TY36SQYZCEIHHIQQT4ZAU3J": {
+      "label": "Medium Cookie Platter",
+      "categories": [
+        "Platters"
+      ],
+      "image": "/img/c/platter.webp"
+    },
+    "W7WVFDXJZCHYRWJZM7JAEYQ7": {
+      "label": "Macadamia Nuts White Chocolate Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/mac.webp"
+    },
+    "O3Z2OWPMTADCADEZRPMZTQ2J": {
+      "label": "Chocolate Chip Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/chip.webp",
+      "largeImage": "/img/c/chip_l.webp"
+    },
+    "QBTFVWEZTXKDDFDFGPWKEQRS": {
+      "label": "Oatmeal Raisin Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/oat.webp"
+    },
+    "RT3XLROKKJQK3C4V5QUJXM62": {
+      "label": "Peanut Butter Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/pb.webp"
+    },
+    "BUFPXOCI2ZUJSEHOJP2NEXNL": {
+      "label": "Small Cookie Platter",
+      "categories": [
+        "Platters"
+      ]
+    },
+    "VYQRL3QSLHHMEDHMZI6OHKIU": {
+      "label": "Snickerdoodles (Sugar Cookies)",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/snick_s.webp",
+      "largeImage": "/img/c/snick.webp"
+    },
+    "G5DDJR2EAB72UTPFC4PWCGEA": {
+      "label": "Sugar Pecan",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/pecan.webp"
+    },
+    "D42XOKKKOPBG7J4ZHBFDAVAN": {
+      "label": "Happy Birthday, Wedding, Mother's day Goody Bag",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "J7ZJBVMTPBFL2JAHMZYP6EYW": {
+      "label": "Happy Birthday Box",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "QZKCQCFS577VJXGEA3WO572N": {
+      "label": "Ginger Bread Box",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "UEFPGD2JCHG2FBO6AIWVWCUL": {
+      "label": "Small Christmas Box",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "4B6AXZJPJWPJFAKAZ62TBKGW": {
+      "label": "Baby Shower Favor Box - Ribbon",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "OKH6F2FL72FPPEWD6HSZ5LBU": {
+      "label": "Large Cookie Platter",
+      "categories": [
+        "Platters"
+      ]
+    },
+    "IRVMVHHBJ6QYUGNWRVCUS5L4": {
+      "label": "Christmas, Gift, Party Favor Box (Red House)",
+      "categories": [
+        "Gifts/Goody Bags"
+      ]
+    },
+    "QNA4EY3KKLWN3PAI3U2PZDFY": {
+      "label": "Brownies",
+      "categories": [
+        "Desserts"
+      ]
+    },
+    "PZBL373BAZHI7Q3TQN3IOGR5": {
+      "label": "Catering Size Banana Pudding",
+      "categories": [
+        "Desserts"
+      ]
+    },
+    "JFOGFWJP37JO4RNXOJV64Q4U": {
+      "label": "Snickerdooles Made With M&M's®",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/mm.webp"
+    },
+    "AUXQJG4KFL6ZG7CUVIG5KBLK": {
+      "label": "S'More Cookie",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/smore.webp"
+    },
+    "X3YYC7STEGFKRQZBTAE5REYH": {
+      "label": "Strawberry Snickerdoodle",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/straw.webp"
+    },
+    "QSMH2K5XQJY6HHCFTEU27WJ2": {
+      "label": "Butter Crunch",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "YIRHDG2B74CYFWWFXW6WQRR5": {
+      "label": "Dubai Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/dubai.webp"
+    },
+    "K2DPLVCWP7TRM6YUFZZ4Q6MC": {
+      "label": "Cookie Pop",
+      "categories": [
+        "Cookies"
+      ]
+    },
+    "PFNEN7EO6EUAXSVHXHNYWJCI": {
+      "label": "Sweet Potato Pie",
+      "categories": [
+        "Desserts"
+      ],
+      "image": "/img/desserts/sweet-potato-pie.webp"
+    },
+    "22MFNBA37XJM7RUH7PG2U7EQ": {
+      "label": "Biscoff Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/bisc.webp"
+    },
+    "FSDZQ4USK6KWKXLH5MSNDZFN": {
+      "label": "Oreo Cookies",
+      "categories": [
+        "Cookies"
+      ],
+      "image": "/img/c/oreo.webp"
+    },
+    "RJ5H64OA6D2BYRPI62HXKJWC": {
+      "label": "Banana Pudding Cup",
+      "categories": [
+        "Desserts"
+      ],
+      "image": "/img/desserts/banana-pudding.webp"
+    }
+  }
+}

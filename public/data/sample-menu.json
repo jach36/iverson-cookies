@@ -1,5 +1,5 @@
 {
- "note": "Placeholder items and prices. Only shown until each Square account is connected.",
+ "note": "Offline preview of the Square catalog plus local dessert samples. Checkout disabled.",
  "settings": "Shipping to NC, DC, VA, MD: $17.00 for 2 boxes, then $3.00 per extra box\nShipping to DE, PA, NJ, NY, CT, RI, MA, VT, NH, ME, WV, OH, KY, TN, SC, GA, IN, MI: $17.00 for 1 box, then $3.00 per extra box\nShipping to FL, AL, MS, LA, AR, MO, IA, IL, WI, MN: $18.00 for 1 box, then $3.00 per extra box\nShipping to TX, OK, KS, NE, SD, ND, CO, NM, WY: $20.00 for 1 box, then $5.00 per extra box\nShipping to CA, OR, WA, NV, AZ, UT, ID, MT: $24.00 for 1 box, then $6.00 per extra box\nShipping to everywhere else: email us\nMonthly box shipping: every box\nSmall platters count as: 2 boxes\nMedium platters count as: 3 boxes\nLarge platters count as: 4 boxes\nClosed: Dec 24 2026 to Dec 28 2026, the holiday",
  "hours": [
   [
@@ -33,496 +33,1227 @@
  ],
  "ship": [
   {
-   "id": "ship-snickerdoodles",
-   "name": "Snickerdoodles",
-   "desc": "Our best selling cookies. Customers say we are the only ones who bake them right. 21 cookies.",
+   "id": "TEOMCJQ5NKQBZBO4GWBUDP45",
+   "name": "Almond Butter Crunch Cookies with Pecan",
+   "desc": "Monster sized cookies that are chewy and soft inside with pecan.\n\n\n$21 per box (contains 6 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
    "group": "Cookies",
-   "image": "/img/menu/ship-snickerdoodles.webp",
-   "variations": [
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a0211723a9b63520e1b4b90b47c2b6f5d53b1d27/original.jpeg",
+   "taxes": [
     {
-     "id": "ship-snickerdoodles-v",
-     "name": "Regular",
-     "price": 1600,
-     "soldOut": false
+     "name": "Sales Tax",
+     "percentage": "6.0"
     }
-   ]
-  },
-  {
-   "id": "ship-chocolate-chip-cookies",
-   "name": "Chocolate Chip Cookies",
-   "desc": "Our best selling chocolate cookies. With chunky chocolate chips. 21 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-chocolate-chip-cookies.webp",
+   ],
    "variations": [
     {
-     "id": "ship-chocolate-chip-cookies-v",
-     "name": "Regular",
-     "price": 1600,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-chocolate-chip-cookies-with-pecan",
-   "name": "Chocolate Chip Cookies with Pecan",
-   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan. 6 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-chocolate-chip-cookies-with-pecan.webp",
-   "variations": [
-    {
-     "id": "ship-chocolate-chip-cookies-with-pecan-v",
+     "id": "WFCKC5I27SOS2KN4PK3INJ63",
      "name": "Regular",
      "price": 2100,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-chocolate-chip-cookies-with-walnut",
-   "name": "Chocolate Chip Cookies with Walnut",
-   "desc": "With walnuts and chunky chocolate chips. 15 cookies.",
+   "id": "ILBPTLXKC4AY6RJAZNN672LJ",
+   "name": "Chocolate Chip Cookies",
+   "desc": "Our best selling chocolate cookies. It has chunky chocolate chips.\n\n$16 per box (contains 21 cookies).\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
    "group": "Cookies",
-   "image": "/img/menu/ship-chocolate-chip-cookies-with-walnut.webp",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fa71a08153c85d4f72d450dce07a19c35a5eb6c4/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "ship-chocolate-chip-cookies-with-walnut-v",
+     "id": "KEB5K5K7JWUGQTJNXZN3PHBH",
      "name": "Regular",
      "price": 1600,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-strawberry-shortcake-cookies",
+   "id": "UU7MO2P4CPFVDWBZZT2IPEHS",
+   "name": "Double Fudge Cookies",
+   "desc": "Rich dark chocolate cookies with chocolate chips\n\n\n$16 per box (contains 15 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/62caf3b2530e7d7b592823d791ba1211db73a37a/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "FGY4TPLIMCZHQLWSQCDMPSI5",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "POX4OQ572EEO6KAMQVUDSQAS",
+   "name": "Oatmeal Raisin Cookies",
+   "desc": "Classic cookie with raisin and oatmeal.\n\n\n$16 per box (contains 15 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7f4a2f560073004de5c102e2bed7e6302bd6eb63/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "WM4ZXYDKHZQD7NSVHDGUIRTW",
+     "name": "Oatmeal Raisin Cookies",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "BF4L6ECLECZ3LLM7XR5ISFHG",
+   "name": "Peanut Butter Cookies",
+   "desc": "Great taste of peanut butter.\n\n\n$16 per box (contains 15 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/16f203b1e82ee706ab205a6b7c4d12558fe3d182/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "RY3FM3LES34ENNG7PDY3TRIU",
+     "name": "Peanut Butter Cookies",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "QGIDQ4T3OBJ6HTKAZYY2M7YC",
+   "name": "Snickerdoodles (Sugar Cookies)",
+   "desc": "Our best selling cookies. Customers say we are the only one that bakes them right.\n\n$16 per box (contains 21 cookies).\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a3b28866ecb8cf8a17f8b208db722a78ef6082a7/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "HNONIQURYXTTPYQLS2OFHKBK",
+     "name": "Snickerdoodles (Sugar Cookies)",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "UIEUXFWHVDK3AD55LIH52MXF",
+   "name": "Chocolate Chip Cookies with Walnut",
+   "desc": "It has walnuts and chunky chocolate chips.\n\n$16 per box (contains 15 cookies).\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1181625f74187d9d63c59028d473f70f292edd3b/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "56ZXXPFWN2XDIROOSBLM2EZI",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "PIJWLSNV7CAO3YFBWQTDW6EH",
+   "name": "Butter Crunch Cookies",
+   "desc": "Butter Crunch cookie\n\n$16 per box (contains 15 cookies).\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3564c297ea851185b8499847b2a0529c9d0fb6ff/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "RUTDILLFE5B3V3NIXICBC55B",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "KA7S3WMHLL47LA2EGE7IU46G",
+   "name": "Snickerdoodles with Pecan",
+   "desc": "Monster sized snickerdoodles with pecan.\n\n\n$21 per box (contains 6 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/13b6853ab2e4958437d820c5ce407516bf925da2/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "LL2XSIBOKZKW67QNNCYZANGQ",
+     "name": "Snickerdoodles with Pecan",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "D73Z5TB3FOW43NU7MRHBVL2I",
+   "name": "Chocolate Chip Cookies with Pecan",
+   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan.\n\n\n$21 per box (contains 6 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/48db0c9155bd7f5578016d74091e65c56b48b7e9/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "POR3Q53VREF2J2YFB7MEXZDY",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "4ZXREE4ANRVWBUB3X3FQA5YB",
+   "name": "Macadamia Nuts White Chocolate Cookies",
+   "desc": "White chocolate cookies with Macadamia nuts\n\n\n$16 per box (contains 15 cookies).\n\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/712b8ef90114595ac76e57a63c63d09ebcd56474/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "7IMAQRW2REW2JFYKO7F37UCR",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "Z7M2XLO5MJYQE2SKMOMU6QMJ",
+   "name": "Happy Birthday, Wedding , Mother's Day, Anniversary",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.",
+   "group": "Goodie Bags / Party Favors",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/221fd526a8936ce1570e2822257d0e88df7461b8/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "ZXBQ5QR2KMQXH7XTWOUZGQBD",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "CHIOEMSNHYKQTYEZC3G5PUYB",
+   "name": "Halloween goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.",
+   "group": "Goodie Bags / Party Favors",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b05112abe01d6c6c1af0484d050f5c3c28cb980b/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "JXTAFHRC54OJWROJZUPF2A4Z",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "FNEP6IWYU5BNMGXRQP7ZEDHD",
+   "name": "Christmas Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.",
+   "group": "Goodie Bags / Party Favors",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b2748e7301d07f11bb1dab0c02cd26e182d917fa/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "MDBLNKAUSJ7G26GWS3PW6SVR",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "RG5ELRFEC7GIZ73UYMIAKUB6",
+   "name": "Brownies (24 pieces)",
+   "desc": "Soft Chewy Brownies. There are 24 mini brownies in a box. \nA cup of 8 brownies is only for pick up orders.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f43eb3ec1398f95fd372c63f52592b1e1e3e2525/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "762ZINBJPU43QXPNU6J2UJBR",
+     "name": "Regular",
+     "price": 1900,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "XO7FSETDU6X3OM36LCQC3PJ2",
    "name": "Strawberry Shortcake Cookies",
    "desc": "First created at Iverson Cookies, our very popular Strawberry Shortcake cookie went viral on social media. 15 cookies per box.",
    "group": "Cookies",
-   "image": "/img/menu/ship-strawberry-shortcake-cookies.webp",
-   "variations": [
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/951b445c785bebb6dc7a966f2e8d619149c62c96/original.jpeg",
+   "taxes": [
     {
-     "id": "ship-strawberry-shortcake-cookies-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
+     "name": "Sales Tax",
+     "percentage": "6.0"
     }
-   ]
-  },
-  {
-   "id": "ship-almond-butter-crunch-cookies-with-pecan",
-   "name": "Almond Butter Crunch Cookies with Pecan",
-   "desc": "Monster sized cookies that are chewy and soft inside with pecan. 6 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-almond-butter-crunch-cookies-with-pecan.webp",
+   ],
    "variations": [
     {
-     "id": "ship-almond-butter-crunch-cookies-with-pecan-v",
-     "name": "Regular",
-     "price": 2100,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-butter-crunch-cookies",
-   "name": "Butter Crunch Cookies",
-   "desc": "Butter Crunch cookie. 15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-butter-crunch-cookies.webp",
-   "variations": [
-    {
-     "id": "ship-butter-crunch-cookies-v",
+     "id": "N4VYJNTPHPCWYJGN32VAMJLX",
      "name": "Regular",
      "price": 1600,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-double-fudge-cookies",
-   "name": "Double Fudge Cookies",
-   "desc": "Rich dark chocolate cookies with chocolate chips. 15 cookies.",
+   "id": "OPA57JCJU22PLTZU52CI5U3F",
+   "name": "M&M Cookies (Snickerdoodles Made with M&M's)",
+   "desc": "15 cookies per box.",
    "group": "Cookies",
-   "image": "/img/menu/ship-double-fudge-cookies.webp",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b3d06394ed7d43fa2eda0a3fe7d41a4be20c5bc1/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "ship-double-fudge-cookies-v",
+     "id": "WMCLPDUZDSVMKVGB6M3Z4DFG",
      "name": "Regular",
      "price": 1600,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-m-m-snickerdoodles",
-   "name": "M&M Snickerdoodles",
-   "desc": "15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-m-m-snickerdoodles.webp",
-   "variations": [
-    {
-     "id": "ship-m-m-snickerdoodles-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-oatmeal-raisin-cookies",
-   "name": "Oatmeal Raisin Cookies",
-   "desc": "Classic cookie with raisin and oatmeal. 15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-oatmeal-raisin-cookies.webp",
-   "variations": [
-    {
-     "id": "ship-oatmeal-raisin-cookies-v",
-     "name": "Regular",
-     "price": 1600,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-peanut-butter-cookies",
-   "name": "Peanut Butter Cookies",
-   "desc": "Great taste of peanut butter. 15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-peanut-butter-cookies.webp",
-   "variations": [
-    {
-     "id": "ship-peanut-butter-cookies-v",
-     "name": "Regular",
-     "price": 1600,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-snickerdoodle-pecan",
-   "name": "Snickerdoodle Pecan",
-   "desc": "Monster sized snickerdoodles with pecan. 6 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-snickerdoodle-pecan.webp",
-   "variations": [
-    {
-     "id": "ship-snickerdoodle-pecan-v",
-     "name": "Regular",
-     "price": 2100,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-white-chocolate-macadamia-cookies",
-   "name": "White Chocolate Macadamia Cookies",
-   "desc": "White chocolate cookies with Macadamia nuts. 15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/ship-white-chocolate-macadamia-cookies.webp",
-   "variations": [
-    {
-     "id": "ship-white-chocolate-macadamia-cookies-v",
-     "name": "Regular",
-     "price": 1600,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-birthday-wedding-and-mother-s-day-bag",
-   "name": "Birthday, Wedding and Mother's Day Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-birthday-wedding-and-mother-s-day-bag.webp",
-   "variations": [
-    {
-     "id": "ship-birthday-wedding-and-mother-s-day-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-christmas-goody-bag",
-   "name": "Christmas Goody Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-christmas-goody-bag.webp",
-   "variations": [
-    {
-     "id": "ship-christmas-goody-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-halloween-goody-bag",
-   "name": "Halloween Goody Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-halloween-goody-bag.webp",
-   "variations": [
-    {
-     "id": "ship-halloween-goody-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-monthly-box-12-months",
-   "name": "Monthly Box - 12 months",
-   "desc": "A box of your choice every month.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-monthly-box-12-months.webp",
-   "variations": [
-    {
-     "id": "ship-monthly-box-12-months-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "ship-monthly-box-3-months",
+   "id": "E2ER6QE7KNNGZ3J4SH3V5LTJ",
    "name": "Monthly Box - 3 months",
-   "desc": "A box of your choice every month.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-monthly-box-3-months.webp",
+   "desc": "Every month, a cookie box of your choice will be delivered to you during the 1st week of every month. The subscription will make a great gift for your family and friends as well. If this is a gift, shipping address and the name must be your friend or family. This is a 3-month subscription with no automatic renewal. If you want to cancel the subscription, you can email thegreatcookie@gmail.com by 24th of each month and you will get the refund for the remaining months. $22.99 cancellation fee will be deducted from the refund. We will email or text you to get your choice. For example, you can let us know \"Month 1: Snickerdoodles, Month 2: Chocolate Chip and Snickerdoodles\". If we cannot get your choice, snickerdoodles will be shipped. Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Monthly Box Subscription",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4fb6f4b2eb841f11793968f3d7f5c5baa19cc815/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "ship-monthly-box-3-months-v",
+     "id": "N5WCILTTLGW5I2PCG3NAVJB5",
      "name": "Regular",
-     "price": null,
-     "soldOut": false
+     "price": 4800,
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-monthly-box-6-months",
+   "id": "HDDS6H5FVP3PVUKNYJ6EEOXG",
    "name": "Monthly Box - 6 months",
-   "desc": "A box of your choice every month.",
-   "group": "Gift boxes",
-   "image": "/img/menu/ship-monthly-box-6-months.webp",
+   "desc": "Every month, a cookie box of your choice will be delivered to you during the 1st week of every month. The subscription will make a great gift for your family and friends as well. If this is a gift, shipping address and the name must be your friend or family. This is a 12-month subscription with no automatic renewal. If you want to cancel the subscription, you can email thegreatcookie@gmail.com by 24th of each month and you will get the refund for the remaining months. $22.99 cancellation fee will be deducted from the refund. We will email or text you to get your choice. For example, you can let us know \"Month 1: Snickerdoodles, Month 2: Chocolate Chip and Snickerdoodles\". If we cannot get your choice, snickerdoodles will be shipped. Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Monthly Box Subscription",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4fb6f4b2eb841f11793968f3d7f5c5baa19cc815/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "ship-monthly-box-6-months-v",
+     "id": "V6EK62XKKGYMULNSM5KNJ66S",
      "name": "Regular",
-     "price": null,
-     "soldOut": false
+     "price": 9600,
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "ship-brownies-24-pieces",
-   "name": "Brownies (24 pieces)",
-   "desc": "Soft Chewy Brownies. There are 24 mini brownies in a box. A cup of 8 brownies is only for pick up orders.",
-   "group": "Desserts",
-   "image": "/img/menu/ship-brownies-24-pieces.webp",
+   "id": "3QY4WYSYU6EU6QHDUKSSWO6O",
+   "name": "Monthly Box - 12 months",
+   "desc": "Every month, a cookie box of your choice will be delivered to you during the 1st week of every month. The subscription will make a great gift for your family and friends as well. If this is a gift, shipping address and the name must be your friend or family. This is a 6-month subscription with no automatic renewal. If you want to cancel the subscription, you can email thegreatcookie@gmail.com by 24th of each month and you will get the refund for the remaining months. $22.99 cancellation fee will be deducted from the refund. We will email or text you to get your choice. For example, you can let us know \"Month 1: Snickerdoodles, Month 2: Chocolate Chip and Snickerdoodles\". If we cannot get your choice, snickerdoodles will be shipped. Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Monthly Box Subscription",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4fb6f4b2eb841f11793968f3d7f5c5baa19cc815/original.jpeg",
+   "taxes": [
+    {
+     "name": "Sales Tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "ship-brownies-24-pieces-v",
+     "id": "FWOFJSH5NEAR745UTZF6ERV3",
      "name": "Regular",
-     "price": null,
-     "soldOut": false
+     "price": 19200,
+     "soldOut": false,
+     "image": null
     }
    ]
   }
  ],
  "pickup": [
   {
-   "id": "pickup-snickerdoodles",
-   "name": "Snickerdoodles",
-   "desc": "Our best selling cookies. Customers say we are the only ones who bake them right. 21 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-snickerdoodles.webp",
-   "variations": [
-    {
-     "id": "pickup-snickerdoodles-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-chocolate-chip-cookies",
-   "name": "Chocolate Chip Cookies",
-   "desc": "Our best selling chocolate chip cookies. With mini chocolate chips. 21 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-chocolate-chip-cookies.webp",
-   "variations": [
-    {
-     "id": "pickup-chocolate-chip-cookies-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-chocolate-chip-cookies-with-walnut",
-   "name": "Chocolate Chip Cookies With Walnut",
-   "desc": "Chocolate chips with walnuts. 15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-chocolate-chip-cookies-with-walnut.webp",
-   "variations": [
-    {
-     "id": "pickup-chocolate-chip-cookies-with-walnut-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-strawberry-snickerdoodle",
-   "name": "Strawberry Snickerdoodle",
-   "desc": "15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-strawberry-snickerdoodle.webp",
-   "variations": [
-    {
-     "id": "pickup-strawberry-snickerdoodle-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-biscoff-cookies",
-   "name": "Biscoff Cookies",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-biscoff-cookies.webp",
-   "variations": [
-    {
-     "id": "pickup-biscoff-cookies-v",
-     "name": "Regular",
-     "price": 1400,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-butter-crunch",
-   "name": "Butter Crunch",
-   "desc": "15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-butter-crunch.webp",
-   "variations": [
-    {
-     "id": "pickup-butter-crunch-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-butter-crunch-pecan-cookies",
+   "id": "Q6GEMYLRELJVXVLOEIDGFOEV",
    "name": "Butter Crunch Pecan Cookies",
-   "desc": "Butter crunch cookies. 6 cookies.",
+   "desc": "Butter crunch cookies.\n\n$15 per box (contains 6 cookies) + tax\n\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
    "group": "Cookies",
-   "image": "/img/menu/pickup-butter-crunch-pecan-cookies.webp",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a0211723a9b63520e1b4b90b47c2b6f5d53b1d27/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "pickup-butter-crunch-pecan-cookies-v",
+     "id": "YPK24ORTN5HSFTSA3VK55ZDE",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "6ZVRVZ4OL6NT5MTBPKYRGXK7",
+   "name": "Choco Pecan",
+   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan.\n\n$15 per box (contains 6 cookies) + Tax\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/48db0c9155bd7f5578016d74091e65c56b48b7e9/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "AVAEB6CZ5DVHIIFZ7X24CPHO",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "APJVI2OBK6RL3B27LZS46YUL",
+   "name": "Chocolate Chip Cookies With Walnut",
+   "desc": "Chocolate chips with walnuts.\n\n$15 per box (contains15 cookies).\n\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1181625f74187d9d63c59028d473f70f292edd3b/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "3O45CCRYC6OJLXLJYZMURGMP",
      "name": "Regular",
      "price": 1500,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "pickup-chocolate-chip-pecan",
-   "name": "Chocolate Chip Pecan",
-   "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan. 6 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-chocolate-chip-pecan.webp",
-   "variations": [
-    {
-     "id": "pickup-chocolate-chip-pecan-v",
-     "name": "Regular",
-     "price": 1500,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-coconut-pecan",
-   "name": "Coconut Pecan",
-   "desc": "6 Coconut Pecans with Choco Chips.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-coconut-pecan.webp",
-   "variations": [
-    {
-     "id": "pickup-coconut-pecan-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-cookie-pops",
-   "name": "Cookie Pops",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-cookie-pops.webp",
-   "variations": [
-    {
-     "id": "pickup-cookie-pops-v",
-     "name": "Regular",
-     "price": 1400,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-double-fudge-cookies",
+   "id": "WOUDJHABXGENJKRZTWPFWSOZ",
    "name": "Double Fudge Cookies",
-   "desc": "Rich dark chocolate cookies with chocolate chips. 12 cookies.",
+   "desc": "Rich dark chocolate cookies with chocolate chips\n\n$15 per box (contains 12 cookies).\n\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
    "group": "Cookies",
-   "image": "/img/menu/pickup-double-fudge-cookies.webp",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/62caf3b2530e7d7b592823d791ba1211db73a37a/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "pickup-double-fudge-cookies-v",
+     "id": "RI4VGTI2BQDVDRBYSEACGHUD",
      "name": "Regular",
      "price": 1500,
-     "soldOut": false
+     "soldOut": false,
+     "image": null
     }
    ]
   },
   {
-   "id": "pickup-dubai-cookies",
-   "name": "Dubai Cookies",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-dubai-cookies.webp",
+   "id": "4TY36SQYZCEIHHIQQT4ZAU3J",
+   "name": "Medium Cookie Platter",
+   "desc": "** Please note that this is pick up only. \n\nCookie Platter contains 100 small sized cookies.\n\nYou can choose from snickerdoodles or chocolate chip cookies\n\n** Please note that this is pick up only. \n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Platters",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/22a4c651253b8c84a9f64bfec90570fa16e39a3a/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
    "variations": [
     {
-     "id": "pickup-dubai-cookies-v",
+     "id": "X2IDVI27JSLDC4YN75ANIGET",
+     "name": "Regular",
+     "price": 8700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "W7WVFDXJZCHYRWJZM7JAEYQ7",
+   "name": "Macadamia Nuts White Chocolate Cookies",
+   "desc": "White chocolate cookies with Macadamia nuts\n\n$15 per box (contains 12 cookies).\n\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/712b8ef90114595ac76e57a63c63d09ebcd56474/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "TKDHHHXM7UOUNHRYUJT6FTG5",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "O3Z2OWPMTADCADEZRPMZTQ2J",
+   "name": "Chocolate Chip Cookies",
+   "desc": "Our best selling chocolate chip cookies. It has mini chocolate chips.\n\n$15 per box (contains 21 cookies) + tax\n\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fa71a08153c85d4f72d450dce07a19c35a5eb6c4/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "NRT56MHL3QBSYLBMNEOKCBPQ",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "QBTFVWEZTXKDDFDFGPWKEQRS",
+   "name": "Oatmeal Raisin Cookies",
+   "desc": "Classic cookie with raisin and oatmeal.\n\n$15 per box (contains about 12 cookies).\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7f4a2f560073004de5c102e2bed7e6302bd6eb63/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "OKPARZZNWUM2Z5ZD4CSTBX2J",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "RT3XLROKKJQK3C4V5QUJXM62",
+   "name": "Peanut Butter Cookies",
+   "desc": "Great taste of peanut butter.\n\n$15 per box (contains about 12 cookies).\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/16f203b1e82ee706ab205a6b7c4d12558fe3d182/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "U4CHJSE4LK3J7JRTDGMV4SNU",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "BUFPXOCI2ZUJSEHOJP2NEXNL",
+   "name": "Small Cookie Platter",
+   "desc": "** Please note that this is pick up only. \n\nCookie Platter contains 60 small sized cookies.\n\nYou can choose from snickerdoodles or chocolate chip cookies.\n\n** Please note that this is pick up only. \n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.",
+   "group": "Platters",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/efae6a82f9486727bec406b3c447e10271bb4cee/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "IOCKKX5J2HSXVHK44U6W5VIJ",
+     "name": "Regular",
+     "price": 5200,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "VYQRL3QSLHHMEDHMZI6OHKIU",
+   "name": "Snickerdoodles (Sugar Cookies)",
+   "desc": "Our best selling cookies. Customers say we are the only one that bakes them right.\n\n$15 per box (contains about 21 cookies).\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a3b28866ecb8cf8a17f8b208db722a78ef6082a7/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "CIRERTDYQ3NQPZWS3DB2NAG3",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "G5DDJR2EAB72UTPFC4PWCGEA",
+   "name": "Sugar Pecan",
+   "desc": "Monster sized snickerdoodles with pecan.\n\n$15.00 per box (contains 6 cookies).\n\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/13b6853ab2e4958437d820c5ce407516bf925da2/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "P3JYZ3BKXRIFLLAAPU2TNVK2",
+     "name": "Regular",
+     "price": 2100,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "D42XOKKKOPBG7J4ZHBFDAVAN",
+   "name": "Happy Birthday, Wedding, Mother's day Goody Bag",
+   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1aa7bb7ad95a3817b103517afa8deb3c143c9514/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "NH7XO4FC64UGTBDXGNP6HD5B",
+     "name": "Regular",
+     "price": 2000,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "J7ZJBVMTPBFL2JAHMZYP6EYW",
+   "name": "Happy Birthday Box",
+   "desc": "This box includes 21 cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b8abfbc6d0f5f05dee41efaffff3550cf562ff21/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "HYS4KMAXNZFZOOJZA2FVTSOD",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "QZKCQCFS577VJXGEA3WO572N",
+   "name": "Ginger Bread Box",
+   "desc": "This box includes21 cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/342667ec6e43cf4c5b79cf5e6a1b7a294aeaed4b/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "TLS3RNBO2ODQEX2ALOEZJM4A",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "UEFPGD2JCHG2FBO6AIWVWCUL",
+   "name": "Small Christmas Box",
+   "desc": "This box includes 24 cookies. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fed47b2b4edb8f4a1d32397d84fc33cb071d2f9f/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "JE6W5XOO2GHWEQ4O34QG4WEU",
+     "name": "Regular",
+     "price": 1600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "4B6AXZJPJWPJFAKAZ62TBKGW",
+   "name": "Baby Shower Favor Box - Ribbon",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/338e840faa9f08ad9d76be6472661b8bc2c2500e/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "S7M7YUJESXPDJZMOAURJ2LCB",
+     "name": "Regular",
+     "price": 400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "OKH6F2FL72FPPEWD6HSZ5LBU",
+   "name": "Large Cookie Platter",
+   "desc": "** Please note that this is pick up only. Cookie Platter contains 150 small sized cookies. You can choose from snickerdoodles and chocolate chip cookie. Please note that this is pick up only. Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. The sales are final.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Platters",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/473981f3b590de481253a40c235f1a9b3f1c18e5/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "PO26YQJJTCEM7C5IC2GTJXFR",
+     "name": "Regular",
+     "price": 14000,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "IRVMVHHBJ6QYUGNWRVCUS5L4",
+   "name": "Christmas, Gift, Party Favor Box (Red House)",
+   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Please add a note stating your choice of cookies.\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Gift boxes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/20c9a4a978721cfe666511443d7c238f617556a7/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "C7ZSLJV6OMUX7RIUUDQBP5RT",
+     "name": "Regular",
+     "price": 400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "QNA4EY3KKLWN3PAI3U2PZDFY",
+   "name": "Brownies",
+   "desc": "Soft Chewy Brownies. Cup (8 pieces) or Box (24 pieces).\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Desserts",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/101654cb8b0fddcc0c89725a33d86c2ea8f09292/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "3D4TNPGQ7ZCXU5RMVHGP23YB",
+     "name": "Cup (8 pieces)",
+     "price": 600,
+     "soldOut": false,
+     "image": null
+    },
+    {
+     "id": "CGPWPYGWIHQV2NU3CEXZCXNG",
+     "name": "Box (24 pieces)",
+     "price": 1800,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "PZBL373BAZHI7Q3TQN3IOGR5",
+   "name": "Catering Size Banana Pudding",
+   "desc": "Just like Grandma used to make—this half pan of banana pudding is packed with sweet ripe bananas, crispy vanilla wafers, and fluffy whipped cream. Homemade goodness in every bite, perfect for 8 to 10 folks to enjoy together.",
+   "group": "Desserts",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/685d23e30d5010d6a07a5d1657d51ca19d41ffd5/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "L24NVE4HJQVMKFQLM5M2AZRZ",
+     "name": "Regular",
+     "price": 4500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "JFOGFWJP37JO4RNXOJV64Q4U",
+   "name": "Snickerdooles Made With M&M's®",
+   "desc": "$15 for 15 cookies\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b3d06394ed7d43fa2eda0a3fe7d41a4be20c5bc1/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "DYRXBBH3UNAT65MNVXYJHVZC",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "AUXQJG4KFL6ZG7CUVIG5KBLK",
+   "name": "S'More Cookie",
+   "desc": "4 for $14\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9eb723f75e7fb0a39bb471f6b2e9db8833ce09a8/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "AFY5CGZQQLIHWFOOLGO7TLNG",
      "name": "Regular",
      "price": 1400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "X3YYC7STEGFKRQZBTAE5REYH",
+   "name": "Strawberry Snickerdoodle",
+   "desc": "15 Cookies for $15",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/951b445c785bebb6dc7a966f2e8d619149c62c96/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "ICGCTST7AVAVRTSWGRUN3YYM",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "QSMH2K5XQJY6HHCFTEU27WJ2",
+   "name": "Butter Crunch",
+   "desc": "15 Cookies for $15\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3564c297ea851185b8499847b2a0529c9d0fb6ff/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "PBDGZWFZ7BLCWRYPJCEESYAG",
+     "name": "Regular",
+     "price": 1500,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "YIRHDG2B74CYFWWFXW6WQRR5",
+   "name": "Dubai Cookies",
+   "desc": "4 cookies for $14",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/dcc030fa1eeb9aa508a2b6f94bc24965fec28384/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "O5MP2GZFX3LN2YQRLKQBLUQY",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "K2DPLVCWP7TRM6YUFZZ4Q6MC",
+   "name": "Cookie Pop",
+   "desc": "4 for $14\n\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f153bb2778cebf413958ce3f0823174bca68fc59/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "DZYCEC4WZJQX75FPJFFW2BJI",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "PFNEN7EO6EUAXSVHXHNYWJCI",
+   "name": "Sweet Potato Pie",
+   "desc": "Homemade sweet potato pie — made with real sweet potatoes. Mini or 9 inch.\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Desserts",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cb4709198869eda1f28d92e85c713afe676a3cd8/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "PRNNYR25WIKGY4B4AB2WDUNZ",
+     "name": "Mini",
+     "price": 300,
+     "soldOut": false,
+     "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cb4709198869eda1f28d92e85c713afe676a3cd8/original.jpeg"
+    },
+    {
+     "id": "4BVQH4JPZAYUFABEAYAIHMFI",
+     "name": "9 inch",
+     "price": 1500,
+     "soldOut": false,
+     "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/742be7342cc6383f9ff92205a95f881bf97d7946/original.jpeg"
+    }
+   ]
+  },
+  {
+   "id": "22MFNBA37XJM7RUH7PG2U7EQ",
+   "name": "Biscoff Cookies",
+   "desc": "4 cookies for $14",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/295ad6a8fd56db30720ad618d7b2084075376b2d/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "MEPOIQ5KIX4HJIXRXNNUUR7L",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "FSDZQ4USK6KWKXLH5MSNDZFN",
+   "name": "Oreo Cookies",
+   "desc": "4 cookies for $14",
+   "group": "Cookies",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/28ad3ce67677e9afcdc9e1f0b4a5287690411382/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "3OG5DGJZVA6MN2WLDLLMJNTT",
+     "name": "Regular",
+     "price": 1400,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "RJ5H64OA6D2BYRPI62HXKJWC",
+   "name": "Banana Pudding Cup",
+   "desc": "Banana pudding cup.\n** We will take photo of Order Email and ID of person who ordered when picking up, Otherwise we will cancel the order.",
+   "group": "Desserts",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d9b35946a068da0d96d7d0184c9e73aa9fbc3176/original.jpeg",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "UJ2IDVXJ2ZGSGFTTUSZN3CF6",
+     "name": "Regular",
+     "price": 600,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cheese-danish",
+   "name": "Cheese Danish",
+   "desc": "Flaky pastry filled with creamy cheese and topped with a light icing drizzle.",
+   "group": "Desserts",
+   "image": "/img/desserts/cheese-danish.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cheese-danish-v",
+     "name": "Regular",
+     "price": 340,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-frosted-sugar-cookies",
-   "name": "Frosted Sugar Cookies",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-frosted-sugar-cookies.webp",
+   "id": "pickup-dessert-cherry-danish",
+   "name": "Cherry Danish",
+   "desc": "Flaky pastry filled with sweet cherry compote, topped with a light glaze.",
+   "group": "Desserts",
+   "image": "/img/desserts/cherry-danish.webp",
    "variations": [
     {
-     "id": "pickup-frosted-sugar-cookies-v",
+     "id": "pickup-dessert-cherry-danish-v",
+     "name": "Regular",
+     "price": 340,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-apple-danish",
+   "name": "Apple Danish",
+   "desc": "Flaky Danish pastry with an apple filling.",
+   "group": "Desserts",
+   "image": "/img/desserts/apple-danish.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-apple-danish-v",
+     "name": "Regular",
+     "price": 340,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-pound-cake",
+   "name": "Pound Cake",
+   "desc": "Traditional Pound Cake",
+   "group": "Cakes",
+   "image": "/img/desserts/pound-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-pound-cake-v",
+     "name": "Regular",
+     "price": 340,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cup-cake",
+   "name": "Cup Cake",
+   "desc": "Yellow cake with butter cream icing.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cup-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cup-cake-v",
+     "name": "Regular",
+     "price": 375,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-strawberry-shortcake",
+   "name": "Cupcake - Strawberry Shortcake",
+   "desc": "Enjoy our Strawberry Shortcake Cupcake! A fluffy vanilla cupcake topped with smooth whipped cream, a fresh strawberry, and a drizzle of sweet strawberry glaze. A mini version of the classic dessert!",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-strawberry-shortcake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-strawberry-shortcake-v",
      "name": "Regular",
      "price": 400,
      "soldOut": false
@@ -530,394 +1261,455 @@
    ]
   },
   {
-   "id": "pickup-m-m-snickerdoodles",
-   "name": "M&M Snickerdoodles",
-   "desc": "15 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-m-m-snickerdoodles.webp",
+   "id": "pickup-dessert-cupcake-oreo",
+   "name": "Cupcake - Oreo®",
+   "desc": "Oreo cookie Delight Cupcake",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-oreo.webp",
    "variations": [
     {
-     "id": "pickup-m-m-snickerdoodles-v",
+     "id": "pickup-dessert-cupcake-oreo-v",
      "name": "Regular",
-     "price": 1500,
+     "price": 400,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-oatmeal-raisin-cookies",
-   "name": "Oatmeal Raisin Cookies",
-   "desc": "Classic cookie with raisin and oatmeal. 12 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-oatmeal-raisin-cookies.webp",
+   "id": "pickup-dessert-cupcake-banana-pudding",
+   "name": "Cupcake - Banana Pudding",
+   "desc": "Creamy banana pudding cupcake topped with whipped frosting, a vanilla wafer, and drizzled with banana pudding.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-banana-pudding.webp",
    "variations": [
     {
-     "id": "pickup-oatmeal-raisin-cookies-v",
+     "id": "pickup-dessert-cupcake-banana-pudding-v",
      "name": "Regular",
-     "price": 1500,
+     "price": 400,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-oreo-cookies",
-   "name": "Oreo Cookies",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-oreo-cookies.webp",
+   "id": "pickup-dessert-cupcake-snickerdoodle",
+   "name": "Cupcake - Snickerdoodle",
+   "desc": "Snickerdoodle Delight Cupcake",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-snickerdoodle.webp",
    "variations": [
     {
-     "id": "pickup-oreo-cookies-v",
+     "id": "pickup-dessert-cupcake-snickerdoodle-v",
      "name": "Regular",
-     "price": 1400,
+     "price": 400,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-peanut-butter-cookies",
-   "name": "Peanut Butter Cookies",
-   "desc": "Great taste of peanut butter. 12 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-peanut-butter-cookies.webp",
+   "id": "pickup-dessert-cupcake-m-ms",
+   "name": "Cupcake - M&M's®",
+   "desc": "M&M cupcakes are great for kids’ birthday parties, potlucks, any dessert table!",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-m-ms.webp",
    "variations": [
     {
-     "id": "pickup-peanut-butter-cookies-v",
+     "id": "pickup-dessert-cupcake-m-ms-v",
      "name": "Regular",
-     "price": 1500,
+     "price": 400,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-s-more-cookies",
-   "name": "S'more Cookies",
-   "desc": "4 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-s-more-cookies.webp",
+   "id": "pickup-dessert-white-slice-cake",
+   "name": "White Slice Cake",
+   "desc": "White cake with Buttercream icing",
+   "group": "Cakes",
+   "image": "/img/desserts/white-slice-cake.webp",
    "variations": [
     {
-     "id": "pickup-s-more-cookies-v",
+     "id": "pickup-dessert-white-slice-cake-v",
      "name": "Regular",
-     "price": 1400,
+     "price": 700,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-snickerdoodle-pecan",
-   "name": "Snickerdoodle Pecan",
-   "desc": "Monster sized snickerdoodles with pecan. 6 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-snickerdoodle-pecan.webp",
+   "id": "pickup-dessert-strawberry-cheesecake",
+   "name": "Strawberry Cheesecake",
+   "desc": "a smooth, creamy vanilla cheesecake crowned with a brightly flavored, fresh strawberry topping",
+   "group": "Cakes",
+   "image": "/img/desserts/strawberry-cheesecake.webp",
    "variations": [
     {
-     "id": "pickup-snickerdoodle-pecan-v",
+     "id": "pickup-dessert-strawberry-cheesecake-v",
      "name": "Regular",
-     "price": 1500,
+     "price": 750,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-white-chocolate-macadamia-cookies",
-   "name": "White Chocolate Macadamia Cookies",
-   "desc": "White chocolate cookies with Macadamia nuts. 12 cookies.",
-   "group": "Cookies",
-   "image": "/img/menu/pickup-white-chocolate-macadamia-cookies.webp",
+   "id": "pickup-dessert-cheesecake",
+   "name": "Cheesecake",
+   "desc": "a smooth, creamy vanilla cheesecake",
+   "group": "Cakes",
+   "image": "/img/desserts/cheesecake.webp",
    "variations": [
     {
-     "id": "pickup-white-chocolate-macadamia-cookies-v",
+     "id": "pickup-dessert-cheesecake-v",
      "name": "Regular",
-     "price": 1500,
+     "price": 700,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-catering-size-banana-pudding",
-   "name": "Catering Size Banana Pudding",
-   "desc": "Half pan of banana pudding with ripe bananas, vanilla wafers and whipped cream. Feeds 8 to 10.",
+   "id": "pickup-dessert-cup-double-strawberry-shortcake-cups-8oz-cup",
+   "name": "Cup - Double Strawberry Shortcake Cups(8oz cup)",
+   "desc": "a delicious mix of fresh strawberries, cream, and cake",
+   "group": "Cakes",
+   "image": "/img/desserts/cup-double-strawberry-shortcake-cups-8oz-cup.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cup-double-strawberry-shortcake-cups-8oz-cup-v",
+     "name": "Regular",
+     "price": 600,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-strawberry-shortcake-slice",
+   "name": "Strawberry Shortcake Slice",
+   "desc": "A slice of sponge cake topped with whipped cream and glazed strawberries.",
+   "group": "Cakes",
+   "image": "/img/desserts/strawberry-shortcake-slice.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-strawberry-shortcake-slice-v",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-red-velvet-slice-cake",
+   "name": "Red Velvet Slice Cake",
+   "desc": "Three moist red velvet cake layers w/ chocolate flakes and three layers of rich cream cheese icing",
+   "group": "Cakes",
+   "image": "/img/desserts/red-velvet-slice-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-red-velvet-slice-cake-v",
+     "name": "Regular",
+     "price": 835,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-lemon",
+   "name": "Cupcake - Lemon",
+   "desc": "moist and fluffy, with a bright, zesty lemon flavor",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-lemon.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-lemon-v",
+     "name": "Regular",
+     "price": 400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-red-velvet",
+   "name": "Cupcake - Red Velvet",
+   "desc": "Rich frosting atop moist red velvet cake.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-red-velvet.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-red-velvet-v",
+     "name": "Regular",
+     "price": 375,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-yellow-chocolate-cake",
+   "name": "Cupcake - Yellow Chocolate Cake",
+   "desc": "Rich yellow chocolate cake cupcake.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-yellow-chocolate-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-yellow-chocolate-cake-v",
+     "name": "Regular",
+     "price": 375,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-chocolate-cake",
+   "name": "Chocolate Cake",
+   "desc": "Rich chocolate cake with buttercream icing and chocolate drip topped",
+   "group": "Cakes",
+   "image": "/img/desserts/chocolate-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-chocolate-cake-v",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-strawberry-crunch",
+   "name": "Cupcake - Strawberry Crunch",
+   "desc": "Strawberry crunch topped with cream cheese icing.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-strawberry-crunch.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-strawberry-crunch-v",
+     "name": "Regular",
+     "price": 375,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-dubai-chocolate-large",
+   "name": "Dubai Chocolate - large",
+   "desc": "A rich chocolate dessert with a handcrafted blend of creamy pistachio and crispy kadaif",
    "group": "Desserts",
-   "image": "/img/menu/pickup-catering-size-banana-pudding.webp",
+   "image": "/img/desserts/dubai-chocolate-large.webp",
    "variations": [
     {
-     "id": "pickup-catering-size-banana-pudding-v",
+     "id": "pickup-dessert-dubai-chocolate-large-v",
      "name": "Regular",
-     "price": null,
+     "price": 2300,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-strawberry-crunch-cheesecake-slice",
+   "name": "Strawberry Crunch Cheesecake Slice",
+   "desc": "A creamy, dreamy fusion of classic cheesecake and fluffy strawberry shortcake",
+   "group": "Cakes",
+   "image": "/img/desserts/strawberry-crunch-cheesecake-slice.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-strawberry-crunch-cheesecake-slice-v",
+     "name": "Regular",
+     "price": 835,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-large-cookie-platter",
-   "name": "Large Cookie Platter",
-   "desc": "",
-   "group": "Platters",
-   "image": "/img/menu/pickup-large-cookie-platter.webp",
+   "id": "pickup-dessert-italian-creme-cake-slice",
+   "name": "Italian Crème Cake Slice",
+   "desc": "Italian Creme Cake, an absolute treat for your taste buds. This delightful dessert is composed of six amazing layers, including three moist white cake layers filled with nuts and coconut, and three layers of heavenly cream cheese icing. To top it all off, the cake is beautifully iced with more real cream cheese icing and adorned with a flaked and toasted coconut mixture on the sides. The finishing touch: a charming white chocolate criss-cross design. This Italian Creme Cake is truly a traditional holiday favorite and a perfect addition to your celebrations, special events, or family get-togethers.",
+   "group": "Cakes",
+   "image": "/img/desserts/italian-creme-cake-slice.webp",
    "variations": [
     {
-     "id": "pickup-large-cookie-platter-v",
+     "id": "pickup-dessert-italian-creme-cake-slice-v",
      "name": "Regular",
-     "price": 14000,
+     "price": 575,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-oreo-slice-cake",
+   "name": "Oreo® Slice cake",
+   "desc": "Rich slice of cake with crushed Oreo cookies, topped with whipped cream and a whole Oreo.",
+   "group": "Cakes",
+   "image": "/img/desserts/oreo-slice-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-oreo-slice-cake-v",
+     "name": "Regular",
+     "price": 835,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-medium-cookie-platter",
-   "name": "Medium Cookie Platter",
-   "desc": "",
-   "group": "Platters",
-   "image": "/img/menu/pickup-medium-cookie-platter.webp",
-   "variations": [
-    {
-     "id": "pickup-medium-cookie-platter-v",
-     "name": "Regular",
-     "price": 8700,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-small-cookie-platter",
-   "name": "Small Cookie Platter",
-   "desc": "",
-   "group": "Platters",
-   "image": "/img/menu/pickup-small-cookie-platter.webp",
-   "variations": [
-    {
-     "id": "pickup-small-cookie-platter-v",
-     "name": "Regular",
-     "price": 5200,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-baby-shower-favor-box",
-   "name": "Baby Shower Favor Box",
-   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-baby-shower-favor-box.webp",
-   "variations": [
-    {
-     "id": "pickup-baby-shower-favor-box-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-birthday-wedding-and-mother-s-day-bag",
-   "name": "Birthday, Wedding and Mother's Day Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-birthday-wedding-and-mother-s-day-bag.webp",
-   "variations": [
-    {
-     "id": "pickup-birthday-wedding-and-mother-s-day-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-christmas-goody-bag",
-   "name": "Christmas Goody Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-christmas-goody-bag.webp",
-   "variations": [
-    {
-     "id": "pickup-christmas-goody-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-gingerbread-house-box",
-   "name": "Gingerbread House Box",
-   "desc": "This box includes 21 cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-gingerbread-house-box.webp",
-   "variations": [
-    {
-     "id": "pickup-gingerbread-house-box-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-handbag-favor-box",
-   "name": "Handbag Favor Box",
-   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-handbag-favor-box.webp",
-   "variations": [
-    {
-     "id": "pickup-handbag-favor-box-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-happy-birthday-box",
-   "name": "Happy Birthday Box",
-   "desc": "This box includes 21 cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-happy-birthday-box.webp",
-   "variations": [
-    {
-     "id": "pickup-happy-birthday-box-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-pink-wedding-favor-bag",
-   "name": "Pink Wedding Favor Bag",
-   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-pink-wedding-favor-bag.webp",
-   "variations": [
-    {
-     "id": "pickup-pink-wedding-favor-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-red-house-favor-box",
-   "name": "Red House Favor Box",
-   "desc": "This package comes with 4 cookies in a box. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-red-house-favor-box.webp",
-   "variations": [
-    {
-     "id": "pickup-red-house-favor-box-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-thanksgiving-goody-bag",
-   "name": "Thanksgiving Goody Bag",
-   "desc": "20 individually wrapped cookies. You can choose from snickerdoodles or chocolate chips. Tell us which in the note.",
-   "group": "Gift boxes",
-   "image": "/img/menu/pickup-thanksgiving-goody-bag.webp",
-   "variations": [
-    {
-     "id": "pickup-thanksgiving-goody-bag-v",
-     "name": "Regular",
-     "price": null,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "pickup-banana-pudding-cup",
-   "name": "Banana Pudding Cup",
-   "desc": "Banana pudding cup.",
+   "id": "pickup-dessert-chocolate-covered-strawberry-limited-quantity-selling-fast",
+   "name": "Chocolate Covered Strawberry( Limited quantity,Selling fast!)",
+   "desc": "5 extra large sized variety strawberries in milk chocolate\nLimited Valentine’s Edition",
    "group": "Desserts",
-   "image": "/img/menu/pickup-banana-pudding-cup.webp",
+   "image": "/img/desserts/chocolate-covered-strawberry-limited-quantity-selling-fast.webp",
    "variations": [
     {
-     "id": "pickup-banana-pudding-cup-v",
+     "id": "pickup-dessert-chocolate-covered-strawberry-limited-quantity-selling-fast-v",
      "name": "Regular",
-     "price": null,
+     "price": 2200,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-pineapple-upside-down-cake",
+   "name": "Pineapple Upside-Down Cake",
+   "desc": "a classic, moist retro dessert",
+   "group": "Cakes",
+   "image": "/img/desserts/pineapple-upside-down-cake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-pineapple-upside-down-cake-v",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cupcake-biscoff",
+   "name": "Cupcake - Biscoff",
+   "desc": "Topped with Biscoff cookie crumbs and smooth icing, this cupcake features a rich, spiced flavor with a hint of caramel.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-biscoff.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cupcake-biscoff-v",
+     "name": "Regular",
+     "price": 400,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-brownie-cup",
-   "name": "Brownie Cup",
-   "desc": "Soft Chewy Brownies. There are 8 mini brownies in a cup.",
-   "group": "Desserts",
-   "image": "/img/menu/pickup-brownie-cup.webp",
+   "id": "pickup-dessert-carrot-slice-cake",
+   "name": "Carrot Slice cake",
+   "desc": "Moist carrot cake with a touch of cinnamon, layered with creamy cheese frosting",
+   "group": "Cakes",
+   "image": "/img/desserts/carrot-slice-cake.webp",
    "variations": [
     {
-     "id": "pickup-brownie-cup-v",
+     "id": "pickup-dessert-carrot-slice-cake-v",
      "name": "Regular",
-     "price": null,
+     "price": 750,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-biscoff-cheesecake-slice",
+   "name": "Biscoff Cheesecake Slice",
+   "desc": "Creamy Biscoff-infused cheesecake drizzled with sweet cookie butter drizzle and topped with a crunchy Biscoff cookie.",
+   "group": "Cakes",
+   "image": "/img/desserts/biscoff-cheesecake-slice.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-biscoff-cheesecake-slice-v",
+     "name": "Regular",
+     "price": 840,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-brownies",
-   "name": "Brownies",
-   "desc": "Soft Chewy Brownies. Cup (8 pieces) or Box (24 pieces).",
-   "group": "Desserts",
-   "image": "/img/menu/pickup-brownies.webp",
+   "id": "pickup-dessert-strawberry-dream-crunch-cake",
+   "name": "Strawberry Dream Crunch Cake",
+   "desc": "Four layers of moist, fluffy pink sponge cake layered with smooth strawberry buttercream. Topped with a nostalgic, crispy strawberry-and-vanilla crunch crumble and a fresh strawberry slice.",
+   "group": "Cakes",
+   "image": "/img/desserts/strawberry-dream-crunch-cake.webp",
    "variations": [
     {
-     "id": "pickup-brownies-v",
+     "id": "pickup-dessert-strawberry-dream-crunch-cake-v",
      "name": "Regular",
-     "price": null,
+     "price": 835,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-sweet-potato-pie",
-   "name": "Sweet Potato Pie",
-   "desc": "Homemade sweet potato pie, made with real sweet potatoes. Mini or 9 inch.",
-   "group": "Desserts",
-   "image": "/img/menu/pickup-sweet-potato-pie.webp",
+   "id": "pickup-dessert-biscoff-slice-cake",
+   "name": "Biscoff Slice Cake",
+   "desc": "Layers of creamy Biscoff spread and crunchy Biscoff biscuit crumbs topped on a Biscoff cake.",
+   "group": "Cakes",
+   "image": "/img/desserts/biscoff-slice-cake.webp",
    "variations": [
     {
-     "id": "pickup-sweet-potato-pie-v",
+     "id": "pickup-dessert-biscoff-slice-cake-v",
      "name": "Regular",
-     "price": null,
+     "price": 800,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-sweet-potato-pie-9-inches",
-   "name": "Sweet Potato Pie - 9 inches",
-   "desc": "Homemade sweet potato pie, made with real sweet potatoes for a delicious treat in every bite!",
-   "group": "Desserts",
-   "image": "/img/menu/pickup-sweet-potato-pie-9-inches.webp",
+   "id": "pickup-dessert-oreo-cheesecake-slice",
+   "name": "Oreo Cheesecake Slice",
+   "desc": "Creamy cheesecake covered top-to-bottom in chocolate syrup & Oreo crumbs, finished with whipped cream icing and an Oreo cookie.",
+   "group": "Cakes",
+   "image": "/img/desserts/oreo-cheesecake-slice.webp",
    "variations": [
     {
-     "id": "pickup-sweet-potato-pie-9-inches-v",
+     "id": "pickup-dessert-oreo-cheesecake-slice-v",
      "name": "Regular",
-     "price": null,
+     "price": 850,
      "soldOut": false
     }
    ]
   },
   {
-   "id": "pickup-t-shirt",
-   "name": "T-Shirt",
-   "desc": "White T-shirt with Iversoncookies logo on short sleeves. Specify your preferred size (S, M, L, or XL) in the notes when making a purchase",
-   "group": "More",
-   "image": "/img/menu/pickup-t-shirt.webp",
+   "id": "pickup-dessert-cupcake-carrot",
+   "name": "Cupcake - Carrot",
+   "desc": "Moist carrot cake with raisins and cream cheese frosting",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cupcake-carrot.webp",
    "variations": [
     {
-     "id": "pickup-t-shirt-v",
+     "id": "pickup-dessert-cupcake-carrot-v",
      "name": "Regular",
-     "price": null,
+     "price": 400,
+     "soldOut": true
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-cookie-monster-cupcake",
+   "name": "Cookie Monster Cupcake",
+   "desc": "Cookie Monster Cupcake\nA delightful, moist vanilla cupcake topped with a generous swirl of vibrant blue buttercream frosting. Featuring two large candy eyes and a oreo cookie 'mouth', this playful treat is a fan favorite for all ages.",
+   "group": "Cupcakes",
+   "image": "/img/desserts/cookie-monster-cupcake.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-cookie-monster-cupcake-v",
+     "name": "Regular",
+     "price": 400,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "pickup-dessert-sweet-potato-cheesecake-slice",
+   "name": "Sweet Potato CHEESECAKE Slice",
+   "desc": "A delicious fusion of two favorites! Creamy, decadent cheesecake meets spiced, homemade sweet potato pie filling, finished with a crunchy crumble topping and whipped cream. Perfectly sweet, rich, and comforting.",
+   "group": "Cakes",
+   "image": "/img/desserts/sweet-potato-cheesecake-slice.webp",
+   "variations": [
+    {
+     "id": "pickup-dessert-sweet-potato-cheesecake-slice-v",
+     "name": "Regular",
+     "price": 850,
      "soldOut": false
     }
    ]
   }
- ]
+ ],
+ "snapshotAt": "2026-12-27T18:35:30.084Z"
 }

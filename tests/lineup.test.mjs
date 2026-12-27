@@ -14,7 +14,10 @@ test('oversized photos are skipped and reported, and checks are capped', async (
 test('homepage lineup', async () => {
   let m = await menu(); const usual = lineup(m); assert.equal(usual.length, 12); assert.deepEqual(giants(m).slice(0, 2), ['/img/c/snick.webp', '/img/c/chip_l.webp']);
   const it = m.ship.find(i => /almond/i.test(i.name)); it.cut = 'sq.png'; it.cutW = 1200; const l = lineup(m); assert.equal(l.length, 12); assert.equal(l.at(-1).src, 'sq.png'); assert.equal(giants(m)[0], '/img/c/snick.webp');
-  m = await menu('strawberry shortcake, Snickerdoodles, Nothing'); m.pickup.find(i => /^snickerdoodles$/i.test(i.name)).cut = 'pick.png'; const h = lineup(m); assert.deepEqual(h.map(f => f.src), ['/img/c/straw.webp', 'pick.png']); assert.equal(h[1].spare, '/img/c/snick_s.webp');
+  // Exercise name-based fallback with unmapped sample items, independent of the Square snapshot.
+  m = { settings: { home: ['strawberry shortcake', 'Snickerdoodles', 'Nothing'] },
+    ship: [{ name: 'Strawberry Shortcake Cookies' }, { name: 'Snickerdoodles' }],
+    pickup: [{ name: 'Snickerdoodles', cut: 'pick.png' }] }; const h = lineup(m); assert.deepEqual(h.map(f => f.src), ['/img/c/straw.webp', 'pick.png']); assert.equal(h[1].spare, '/img/c/snick_s.webp');
 });
 test('every item gets a turn in orbit', async () => {
   const m = await menu(), o = orbit(m, 'ship'), names = o.map(f => f.name); for (const i of m.ship) if (i.image) assert.ok(names.includes(i.name), i.name);
