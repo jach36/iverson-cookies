@@ -1,9 +1,26 @@
 import { cakeOptions } from './cake-options.js';
-import { $, menu, mode, setMode, carts, add, find, getMonthly, getNote, setNote, zip, setZip } from './app.js';
+import { $, menu, mode, setMode, carts as normalCarts, add, find as normalFind, getMonthly, getNote, setNote, zip, setZip } from './app.js';
 import { esc, money, sizePic, count } from './render.js';
 import { quote, explain, stateName, finePrint, boxesFor, monthlyQuote, explainMonthly, farPlaces, EMAIL } from './shipping.js';
 import { notice, pickupDays, addDays, closureOn, shopNow, fmt, clock, boxDates, planText } from './dates.js';
-const box = $('#order'), monthly = new URLSearchParams(location.search).has('monthly'), kept = { note: getNote() }; let ack = '';
+const box = $('#order');
+const phoneCart = new URLSearchParams(location.hash.slice(1)).get('cart');
+addEventListener('hashchange', () => {
+  const token = new URLSearchParams(location.hash.slice(1)).get('cart');
+  if (token && token !== phoneCart) location.reload();
+});
+let phone;
+if (phoneCart && menu) {
+  box.textContent = 'Opening your pickup cart...';
+  try {
+    const {openPhoneCart} = await import('./phone-cart.js');
+    phone = await openPhoneCart(phoneCart,menu);
+    document.querySelectorAll('a[href="/order"]').forEach(a=>a.href=location.href);
+  } catch {}
+}
+const carts = phoneCart ? {pickup:phone?.lines || [],ship:[]} : normalCarts;
+const find = (m,id) => phone ? phone.choices.get(id) : normalFind(m,id);
+const monthly = !phoneCart && new URLSearchParams(location.search).has('monthly'), kept = { note: phoneCart ? '' : getNote() }; let ack = '';
 const other = mode === 'ship' ? 'pickup' : 'ship'; if (!monthly && !carts[mode].length && carts[other].length) setMode(other); // open the cart that has something in it
 const cur = () => monthly ? 'monthly' : mode;
 const sched = l => boxDates(find('monthly', l.id).item, l.start, l.day, menu.settings);
@@ -15,7 +32,15 @@ function strip(n) {
 }
 const PAY = ['Continue to payment', 'You’ll pay on Square’s secure checkout. All sales are final.'];
 function draw(msg = '') {
-  $('#modes').hidden = monthly;
+  $('#modes').hidden = monthly || !!phoneCart;
+  if (phoneCart && (!phone || mode !== 'pickup')) {
+    box.innerHTML = '<p role="alert">This pickup link may have expired or an item is unavailable. Please call 301-899-2711 or <a class="link" href="/?mode=pickup#shop">browse the pickup menu</a>.</p>';
+    return;
+  }
+  if (phone) {
+    document.querySelectorAll('[data-count]').forEach(el=>el.textContent = ' (' + phone.lines.reduce((n,l)=>n+l.qty,0) + ')');
+    if (!phone.lines.length) { box.innerHTML = '<p>Your pickup cart is empty.</p>' + phone.picker(); return; }
+  }
   if (!menu) { box.innerHTML = '<p>We can’t load your order right now. Please call us at 301-899-2711.</p>'; return; }
   const L = lines(), m = cur();
   if (!L.length) { box.innerHTML = `<p class="lead">${monthly ? 'Choose a plan, a start date and your cookies first.' : `Your ${m === 'pickup' ? 'pickup ' : ''}cart is empty.`}</p><p style="margin-top:20px"><a class="btn" href="${monthly ? '/monthly' : '/#shop'}">${monthly ? 'Choose your plan' : 'Shop cookies'}</a></p>`; return; }
@@ -24,14 +49,14 @@ function draw(msg = '') {
     const p = find(m, l.id).v.price;
     return p === null || !options[k] ? null : (p + options[k].extra) * l.qty;
   });
-  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${sizePic(item, v)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${planText(item)}.` : [count(item), ...(options[k]?.labels || []), l.note].filter(Boolean).join('. '))}</small></div><b>${money(prices[k])}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(item.name)}">−</button><b>${l.qty}</b><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
+  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${sizePic(item, v)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${planText(item)}.` : [item.packSize ? (l.qty*item.packSize)+' cookies - '+money(v.price)+' per '+item.packSize : count(item), ...(options[k]?.labels || []), l.note].filter(Boolean).join('. '))}</small>${phone ? `<button type="button" class="link" data-k="${k}" data-d="-${l.qty}">Remove</button>` : ''}</div><b>${money(prices[k])}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="${item.packSize ? 'Remove '+item.packSize : 'One less'} ${esc(item.name)}">−</button><b aria-live="polite">${l.qty*(item.packSize || 1)}</b><button type="button" ${item.packSize && l.qty>=item.maxPacks ? 'disabled' : ''} data-k="${k}" data-d="1" aria-label="${item.packSize ? 'Add '+item.packSize : 'One more'} ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
   const total = prices.includes(null) ? null : prices.reduce((a, b) => a + b, 0);
   // The same tax the payment page adds: each rate in Square, on the items it applies to. Shipping isn't taxed.
   const taxed = {}; L.forEach((l, k) => (find(m, l.id).item.taxes || []).forEach(t => { taxed[t.percentage] = (taxed[t.percentage] || 0) + prices[k]; }));
   const rates = Object.keys(taxed), tax = rates.reduce((a, r) => a + Math.round(taxed[r] * r / 100), 0), taxRow = rates.length ? `<div class="sum"><span>Sales tax${rates.length === 1 ? ` (${+rates[0]}%)` : ''}</span><span data-tax>${money(total === null ? null : tax)}</span></div>` : '';
   const n = notice(m, { ...menu.settings, hours: menu.hours }), days = m === 'pickup' ? pickupDays({ hours: menu.hours, ...menu.settings }) : [], long = d => fmt(d), c = n?.closure, dd = { month: 'long', day: 'numeric' };
   if (kept.day && !days.some(x => x.date === kept.day)) kept.day = ''; const day = days.find(x => x.date === kept.day) || days[0];
-  box.innerHTML = `<div class="two"><section><h2>${monthly ? 'Your monthly box' : 'Your items'}</h2>${rows}${monthly ? `<ol class="sched" aria-label="Ship dates">${sched(L[0]).map((d, i) => `<li><b>${fmt(d.date, { month: 'short', day: 'numeric', year: 'numeric' })}</b><span>${esc(find('ship', L[0].picks[i]).item.name)}</span></li>`).join('')}</ol><small>These are the days your boxes leave our bakery.</small>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>${m === 'pickup' ? `${taxRow}<div class="sum"><span>Total</span><span data-total>${money(total === null ? null : total + tax)}</span></div>` : `<div class="ship"><label class="zip">Shipping to<input form="co" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code" required value="${esc(zip)}"></label><b data-fee></b></div><p data-why aria-live="polite"></p>${taxRow}<div class="sum"><span>Total</span><span data-total></span></div><small>${monthly ? '' : esc(finePrint(menu.settings.rates)) + ' '}For ${farPlaces(menu.settings.rates)}, <button type="button" class="link" data-mail>email us this order</button> and we’ll reply with a price.</small>`}<p style="margin-top:14px"><a class="link" href="${monthly ? '/monthly' : '/#shop'}">${monthly ? 'Change your plan' : 'Add more cookies'}</a></p></section>
+  box.innerHTML = `<div class="two"><section><h2>${monthly ? 'Your monthly box' : 'Your items'}</h2>${phone ? '<p>Review your pickup order. You can edit it before paying. Items are reserved only after payment.</p>' : ''}${rows}${monthly ? `<ol class="sched" aria-label="Ship dates">${sched(L[0]).map((d, i) => `<li><b>${fmt(d.date, { month: 'short', day: 'numeric', year: 'numeric' })}</b><span>${esc(find('ship', L[0].picks[i]).item.name)}</span></li>`).join('')}</ol><small>These are the days your boxes leave our bakery.</small>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>${m === 'pickup' ? `${taxRow}<div class="sum"><span>Total</span><span data-total>${money(total === null ? null : total + tax)}</span></div>` : `<div class="ship"><label class="zip">Shipping to<input form="co" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code" required value="${esc(zip)}"></label><b data-fee></b></div><p data-why aria-live="polite"></p>${taxRow}<div class="sum"><span>Total</span><span data-total></span></div><small>${monthly ? '' : esc(finePrint(menu.settings.rates)) + ' '}For ${farPlaces(menu.settings.rates)}, <button type="button" class="link" data-mail>email us this order</button> and we’ll reply with a price.</small>`}${phone ? phone.picker() : `<p style="margin-top:14px"><a class="link" href="${monthly ? '/monthly' : '/#shop'}">${monthly ? 'Change your plan' : 'Add more cookies'}</a></p>`}</section>
 <form class="card" id="co" novalidate>${n ? `<h2>${m === 'pickup' ? `The first day you can pick up is ${long(n.date)}.` : `Your cookies will ship on ${long(n.date)}.`}</h2><p>We’re closed ${c.from === c.to ? fmt(c.from, dd) : `${fmt(c.from, dd)} to ${fmt(c.to, dd)}`}${c.reason ? ' for ' + esc(c.reason) : ''}. You can still order today, and we’ll ${m === 'pickup' ? 'have it ready' : 'ship it'} when we’re back.</p>${strip(n)}` : `<h2>${m === 'pickup' ? 'Choose a pickup time' : 'Shipping address'}</h2>`}
 ${m === 'pickup' ? (day ? `<div class="row"><label class="f" style="flex:1 1 170px">Day<select name="day">${days.map(x => `<option value="${x.date}" ${x === day ? 'selected' : ''}>${fmt(x.date, { weekday: 'short', month: 'short', day: 'numeric' })}</option>`).join('')}</select></label><label class="f" style="flex:1 1 120px">Time<select name="time">${day.times.map(t => `<option value="${t}" ${t === kept.time ? 'selected' : ''}>${clock(t)}</option>`).join('')}</select></label></div><label class="f">Your name<input name="name" autocomplete="name" required value="${esc(kept.name)}"></label><label class="f">Phone<input name="phone" type="tel" autocomplete="tel" required value="${esc(kept.phone)}"></label><p>We need ${menu.settings.pickupHours} hours’ notice while we’re open. Bring your order email and the ID of the person who ordered.</p>` : '<p>There are no pickup times open right now. Please call us at 301-899-2711.</p>') : `${n ? '<h2>Shipping address</h2>' : ''}<p>If it’s a gift, use their name and address.</p>${[['name', 'Full name', 'name'], ['street', 'Street address', 'address-line1'], ['apt', 'Apartment or suite (optional)', 'address-line2'], ['city', 'City', 'address-level2']].map(([k, l, a]) => `<label class="f">${l}<input name="${k}" autocomplete="${a}" maxlength="100" ${k === 'apt' ? '' : 'required'} value="${esc(kept[k])}"></label>`).join('')}<p><b data-place></b></p><label class="f">Phone<input name="phone" type="tel" autocomplete="tel" required value="${esc(kept.phone)}"></label>`}
 ${m === 'pickup' && !day ? '' : `<label class="f">Note for the box (optional)<textarea name="note" rows="3" maxlength="250" placeholder="For example, Happy birthday, Mom!">${esc(kept.note)}</textarea><small>Is it a gift? Write your message here and we’ll add it to the box.</small></label>`}
@@ -75,17 +100,25 @@ ${n ? `<label class="chk"><input type="checkbox" name="ack" ${ack === n.date ? '
   };
   const go = k => { const el = f.elements[k]; if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
   f.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  box.oninput = e => { const t = e.target; if (t.name === 'ack') { ack = t.checked ? n.date : ''; price(); } else if (t.name === 'zip') { setZip(t.value); price(); } else { kept[t.name] = t.value; if (t.name === 'note') setNote(t.value); if (t.name === 'day') return draw(); } if (tried && q.error !== 'email') mark(check()); else mark([]); };
+  box.oninput = e => { const t = e.target; if (t.name === 'ack') { ack = t.checked ? n.date : ''; price(); } else if (t.name === 'zip') { setZip(t.value); price(); } else { kept[t.name] = t.value; if (!phone && t.name === 'note') setNote(t.value); if (t.name === 'day') return draw(); } if (tried && q.error !== 'email') mark(check()); else mark([]); };
   f.onsubmit = async e => {
     e.preventDefault(); if (m !== 'pickup' && q.error === 'email') return mail(); const o = check(); tried = true; mark(o); if (o.length) return o.some(x => x[2] || !x[0]) ? seen() : go(o[0][0]);
     const b = $('.btn', f); b.disabled = true; b.textContent = 'Opening payment…';
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: m, items: lines().map(({ id, qty, note, selections }) => ({ id, qty, note, selections })), ...(monthly ? { start: L[0].start, day: L[0].day, picks: L[0].picks, dates: sched(L[0]).map(d => d.date) } : {}), ack, boxNote: kept.note, ...Object.fromEntries(['name', 'phone', 'street', 'apt', 'city'].map(k => [k, f.elements[k]?.value])), zip, fee, pickupAt: m === 'pickup' ? `${f.elements.day.value}T${f.elements.time.value}` : undefined }) }), j = await r.json();
-      if (r.ok) { try { sessionStorage.setItem('order', j.order || ''); } catch {} location.href = j.url; return; } if (j.error === 'notice') { menu.settings.closures = [...menu.settings.closures.filter(x => x.from !== j.notice.closure.from), j.notice.closure]; ack = ''; } if (j.settings) Object.assign(menu.settings, j.settings); draw(j.message); seen();
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: m, ...(phone ? {phoneCart} : {}), items: lines().map(({ id, qty, note, selections }) => ({ id, qty, note, selections })), ...(monthly ? { start: L[0].start, day: L[0].day, picks: L[0].picks, dates: sched(L[0]).map(d => d.date) } : {}), ack, boxNote: kept.note, ...Object.fromEntries(['name', 'phone', 'street', 'apt', 'city'].map(k => [k, f.elements[k]?.value])), zip, fee, pickupAt: m === 'pickup' ? `${f.elements.day.value}T${f.elements.time.value}` : undefined }) }), j = await r.json();
+      if (r.ok) { try { sessionStorage.setItem('order', j.order || ''); if (phone) sessionStorage.setItem('phone-paid:'+j.order,phoneCart); } catch {} location.href = j.url; return; } if (j.error === 'notice') { menu.settings.closures = [...menu.settings.closures.filter(x => x.from !== j.notice.closure.from), j.notice.closure]; ack = ''; } if (j.settings) Object.assign(menu.settings, j.settings); draw(j.message); seen();
     } catch { draw('We couldn’t reach the payment page. Please check your connection and try again.'); seen(); }
   };
 }
 // Brings a message from the bakery's side into view after a redraw.
 function seen() { $('.msg:not([hidden])', box)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-box.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { const l = carts[mode][b.dataset.k]; add(mode, l.id, +b.dataset.d, l.note || '', l.selections); } });
+box.addEventListener('click', e => { const b = e.target.closest('[data-k]');
+  if (phone) {
+    if (b) phone.change(phone.lines[b.dataset.k].id,+b.dataset.d);
+    else if (e.target.closest('[data-extra]')) phone.change($('[data-choice]',box).value,1);
+    else return;
+    draw();
+    return;
+  }
+  if (b) { const l = carts[mode][b.dataset.k]; add(mode, l.id, +b.dataset.d, l.note || '', l.selections); } });
 addEventListener('mode', () => { ack = ''; draw(); }); addEventListener('cart', () => draw()); addEventListener('pageshow', e => { if (e.persisted) draw(); }); draw();

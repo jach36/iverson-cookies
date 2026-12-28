@@ -91,3 +91,11 @@ bash tests/run.sh                                         # full site test with 
 `node tests/sandbox.mjs` places test orders in Square's sandbox. It needs a sandbox access token.
 
 
+
+## Editable phone pickup carts
+
+Deploy this site before switching Cookie AI to `PICKUP_MODE=cart`. The Pages functions default to `https://cookie-ai.aaronjiwoo7963.workers.dev`. Override `COOKIE_WORKER_ORIGIN` on Pages if the Worker moves. The existing Square pickup credentials and location must be active.
+
+A link to `/order?mode=pickup#cart=<token>` opens a separate cart. Edits persist in that tab. The link opens the original order in a fresh session and expires after 24 hours. Treat the link as private. The server checks the original items against the pickup catalog again before Square checkout. Regular phone packs are priced from Cookie's server-side rules. Additional catalog products use Square prices. No employee recount is triggered by edits.
+
+Run `node --test tests/*.test.mjs` to check the integration with mocked payment and cart services.
