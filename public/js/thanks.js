@@ -1,5 +1,15 @@
 import { clearCarts } from './app.js';
-clearCarts();
+// A phone order is independent of the customer's ordinary website cart.
+let phoneOrder = new URLSearchParams(location.search).has('phoneCart');
+try {
+  const key = 'phone-paid:' + (new URLSearchParams(location.search).get('orderId') || sessionStorage.getItem('order'));
+  const ticket = sessionStorage.getItem(key);
+  if (ticket) {
+    phoneOrder = true;
+    sessionStorage.removeItem('cookie-cart:' + ticket);
+  }
+} catch {}
+if (!phoneOrder) clearCarts();
 // Asks the website to email the order to the bakery. Square can take a few seconds to finish the payment, so it tries a few times.
 let id = new URLSearchParams(location.search).get('orderId'); try { id = sessionStorage.getItem('order') || id; } catch {}
 async function tell(tries = 5) {
