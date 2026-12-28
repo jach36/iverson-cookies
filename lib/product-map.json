@@ -116,6 +116,24 @@
     }
   },
   "pickup": {
+    "FWXM6HDI3JXZKMGZAHLGG7VO": {
+      "label": "Cupcake - Biscoff",
+      "categories": [
+        "Cupcakes"
+      ]
+    },
+    "GQLAVGLIH73RRFAA6VSST5H6": {
+      "label": "Cookie Monster Cupcake",
+      "categories": [
+        "Cupcakes"
+      ]
+    },
+    "JFSBWWRRAEH46ZVC2BDRUGZ2": {
+      "label": "Cookie Cake",
+      "categories": [
+        "Cakes"
+      ]
+    },
     "Q6GEMYLRELJVXVLOEIDGFOEV": {
       "label": "Butter Crunch Pecan Cookies",
       "categories": [
