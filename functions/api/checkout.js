@@ -1,3 +1,4 @@
+import { cakeOptions, COOKIE_CAKE } from '../../public/js/cake-options.js';
 import { getMenu, square, account } from '../../lib/square.js';
 import { quote, explain, boxesFor, monthlyQuote } from '../../public/js/shipping.js';
 import { DOT } from '../../lib/order-email.js';
@@ -20,7 +21,14 @@ export async function onRequestPost(ctx) {
     const v = known.get(l?.id), qty = Number(l?.qty);
     if (!v || v.soldOut) return no(409, 'item', `${v ? v.item.name + ' just sold out.' : 'One of your items is no longer available.'} Please take it out of your order and try again.`, { id: l?.id });
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return no(400, 'bad', 'Please check your quantities.');
-    lines.push({ catalog_object_id: v.id, quantity: String(qty), ...(l.note ? { note: String(l.note).replace(/[\s•]+/g, ' ').trim().slice(0, 480) } : {}) });
+    const choices = cakeOptions(v.item, l.selections);
+    if (!choices || (v.item.id === COOKIE_CAKE && !v.item.modifierLists?.length))
+      return no(409, 'item', 'Please remove this item and choose its options again.', { id: v.id });
+    const line = { catalog_object_id: v.id, quantity: String(qty) };
+    if (choices.ids.length) line.modifiers = choices.ids.map(catalog_object_id => ({ catalog_object_id, quantity: '1' }));
+    const detail = [...choices.writing, l.note].filter(Boolean).join(' • ');
+    if (detail) line.note = detail.replace(/[\s•]+/g, ' ').trim().slice(0, 480);
+    lines.push(line);
   }
   if (!lines.length || (mode === 'monthly' && (lines.length > 1 || lines[0].quantity !== '1'))) return no(400, 'bad', 'Your order is empty.');
 

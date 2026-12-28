@@ -1,3 +1,4 @@
+import { cakeOptions } from './cake-options.js';
 import { $, menu, mode, setMode, carts, add, find, getMonthly, getNote, setNote, zip, setZip } from './app.js';
 import { esc, money, sizePic, count } from './render.js';
 import { quote, explain, stateName, finePrint, boxesFor, monthlyQuote, explainMonthly, farPlaces, EMAIL } from './shipping.js';
@@ -18,8 +19,13 @@ function draw(msg = '') {
   if (!menu) { box.innerHTML = '<p>We can’t load your order right now. Please call us at 301-899-2711.</p>'; return; }
   const L = lines(), m = cur();
   if (!L.length) { box.innerHTML = `<p class="lead">${monthly ? 'Choose a plan, a start date and your cookies first.' : `Your ${m === 'pickup' ? 'pickup ' : ''}cart is empty.`}</p><p style="margin-top:20px"><a class="btn" href="${monthly ? '/monthly' : '/#shop'}">${monthly ? 'Choose your plan' : 'Shop cookies'}</a></p>`; return; }
-  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${sizePic(item, v)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${planText(item)}.` : [count(item), l.note].filter(Boolean).join('. '))}</small></div><b>${money(v.price === null ? null : v.price * l.qty)}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(item.name)}">−</button><b>${l.qty}</b><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
-  const prices = L.map(l => { const p = find(m, l.id).v.price; return p === null ? null : p * l.qty; }), total = prices.includes(null) ? null : prices.reduce((a, b) => a + b, 0);
+  const options = L.map(l => cakeOptions(find(m, l.id).item, l.selections));
+  const prices = L.map((l, k) => {
+    const p = find(m, l.id).v.price;
+    return p === null || !options[k] ? null : (p + options[k].extra) * l.qty;
+  });
+  const rows = L.map((l, k) => { const { item, v } = find(m, l.id); return `<div class="line"><img src="${sizePic(item, v)}" alt=""><div><b>${monthly ? 'Monthly box' : esc(item.name)}</b>${item.variations.length > 1 ? ` (${esc(v.name)})` : ''}<small>${esc(monthly ? `${planText(item)}.` : [count(item), ...(options[k]?.labels || []), l.note].filter(Boolean).join('. '))}</small></div><b>${money(prices[k])}</b>${monthly ? '' : `<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(item.name)}">−</button><b>${l.qty}</b><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(item.name)}">+</button></div>`}</div>`; }).join('');
+  const total = prices.includes(null) ? null : prices.reduce((a, b) => a + b, 0);
   // The same tax the payment page adds: each rate in Square, on the items it applies to. Shipping isn't taxed.
   const taxed = {}; L.forEach((l, k) => (find(m, l.id).item.taxes || []).forEach(t => { taxed[t.percentage] = (taxed[t.percentage] || 0) + prices[k]; }));
   const rates = Object.keys(taxed), tax = rates.reduce((a, r) => a + Math.round(taxed[r] * r / 100), 0), taxRow = rates.length ? `<div class="sum"><span>Sales tax${rates.length === 1 ? ` (${+rates[0]}%)` : ''}</span><span data-tax>${money(total === null ? null : tax)}</span></div>` : '';
@@ -74,12 +80,12 @@ ${n ? `<label class="chk"><input type="checkbox" name="ack" ${ack === n.date ? '
     e.preventDefault(); if (m !== 'pickup' && q.error === 'email') return mail(); const o = check(); tried = true; mark(o); if (o.length) return o.some(x => x[2] || !x[0]) ? seen() : go(o[0][0]);
     const b = $('.btn', f); b.disabled = true; b.textContent = 'Opening payment…';
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: m, items: lines().map(({ id, qty, note }) => ({ id, qty, note })), ...(monthly ? { start: L[0].start, day: L[0].day, picks: L[0].picks, dates: sched(L[0]).map(d => d.date) } : {}), ack, boxNote: kept.note, ...Object.fromEntries(['name', 'phone', 'street', 'apt', 'city'].map(k => [k, f.elements[k]?.value])), zip, fee, pickupAt: m === 'pickup' ? `${f.elements.day.value}T${f.elements.time.value}` : undefined }) }), j = await r.json();
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: m, items: lines().map(({ id, qty, note, selections }) => ({ id, qty, note, selections })), ...(monthly ? { start: L[0].start, day: L[0].day, picks: L[0].picks, dates: sched(L[0]).map(d => d.date) } : {}), ack, boxNote: kept.note, ...Object.fromEntries(['name', 'phone', 'street', 'apt', 'city'].map(k => [k, f.elements[k]?.value])), zip, fee, pickupAt: m === 'pickup' ? `${f.elements.day.value}T${f.elements.time.value}` : undefined }) }), j = await r.json();
       if (r.ok) { try { sessionStorage.setItem('order', j.order || ''); } catch {} location.href = j.url; return; } if (j.error === 'notice') { menu.settings.closures = [...menu.settings.closures.filter(x => x.from !== j.notice.closure.from), j.notice.closure]; ack = ''; } if (j.settings) Object.assign(menu.settings, j.settings); draw(j.message); seen();
     } catch { draw('We couldn’t reach the payment page. Please check your connection and try again.'); seen(); }
   };
 }
 // Brings a message from the bakery's side into view after a redraw.
 function seen() { $('.msg:not([hidden])', box)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-box.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { const l = carts[mode][b.dataset.k]; add(mode, l.id, +b.dataset.d, l.note || ''); } });
+box.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { const l = carts[mode][b.dataset.k]; add(mode, l.id, +b.dataset.d, l.note || '', l.selections); } });
 addEventListener('mode', () => { ack = ''; draw(); }); addEventListener('cart', () => draw()); addEventListener('pageshow', e => { if (e.persisted) draw(); }); draw();

@@ -7,7 +7,7 @@ import { orbit } from './lineup.js';
 const stage = $('.stage'), pin = $('.pin'), sky = $('.sky'), rain = $('.rain'), mark = $('#mark'), home = $('.nav .logo'), big = $('#big'), copy = $('.copy'), grid = $('#grid'), TAU = Math.PI * 2, SPEED = .00003;
 let G, list = [], fl = [], built = '';
 function mk(f) {
-  const d = document.createElement('div'), im = new Image(); d.className = f.round ? 'fly r' : 'fly'; d.hidden = true; d.dataset.n = f.name; im.alt = ''; im.decoding = 'async';
+  const d = document.createElement('div'), im = new Image(); d.className = f.round ? 'fly r' : 'fly'; d.hidden = true; d.dataset.n = f.name; d.dataset.id = f.item.id; im.alt = ''; im.decoding = 'async';
   d.append(im); sky.append(d); fl.push({ d, im, f, round: f.round });
 }
 // Pictures load just before their turn, so a long menu doesn't slow the page down.

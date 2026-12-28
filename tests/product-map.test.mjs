@@ -26,7 +26,7 @@ test('Square ID survives renames and keeps Square variation data', async t => {
   const menu = await buildMenu({ SQUARE_PICKUP_TOKEN: 'mock', SQUARE_PICKUP_LOCATION: 'shop' }, { ship: [] });
   const [{ item, art }] = shelf(menu, 'pickup');
   assert.equal(item.name, 'New name');
-  assert.equal(art.src, '/img/c/chip.webp');
+  assert.equal(art.src, products.pickup[id].image);
   assert.deepEqual(item.categories, ['Cookies']);
   assert.equal(item.variations[0].id, 'variation');
   assert.equal(item.variations[0].price, 1432);

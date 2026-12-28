@@ -33,6 +33,15 @@ dialog::backdrop{background:rgba(43,20,6,.55)}
 .stage{padding-bottom:6vh;position:relative;z-index:2;pointer-events:none}.pin{position:relative;height:100vh;height:100svh}
 #big,.fly{position:absolute;left:0;top:0;will-change:transform}.fly img{will-change:transform}#big{object-fit:contain;max-width:none;width:208vw;height:208vw;transform:translate(-134vw,-124vw)}
 .fly::before,.ph.cut::before{content:"";position:absolute;inset:6% 0 -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(91,52,24,.5),rgba(91,52,24,0))}
+/* Cookie platters, Cookie Pop, Brownies and Banana Pudding */
+.fly[data-id="4TY36SQYZCEIHHIQQT4ZAU3J"]::before,.it[data-id="4TY36SQYZCEIHHIQQT4ZAU3J"] .ph.cut::before,
+.fly[data-id="BUFPXOCI2ZUJSEHOJP2NEXNL"]::before,.it[data-id="BUFPXOCI2ZUJSEHOJP2NEXNL"] .ph.cut::before,
+.fly[data-id="OKH6F2FL72FPPEWD6HSZ5LBU"]::before,.it[data-id="OKH6F2FL72FPPEWD6HSZ5LBU"] .ph.cut::before,
+.fly[data-id="K2DPLVCWP7TRM6YUFZZ4Q6MC"]::before,.it[data-id="K2DPLVCWP7TRM6YUFZZ4Q6MC"] .ph.cut::before,
+.fly[data-id="RG5ELRFEC7GIZ73UYMIAKUB6"]::before,.it[data-id="RG5ELRFEC7GIZ73UYMIAKUB6"] .ph.cut::before,
+.fly[data-id="QNA4EY3KKLWN3PAI3U2PZDFY"]::before,.it[data-id="QNA4EY3KKLWN3PAI3U2PZDFY"] .ph.cut::before,
+.fly[data-id="PFNEN7EO6EUAXSVHXHNYWJCI"]::before,.it[data-id="PFNEN7EO6EUAXSVHXHNYWJCI"] .ph.cut::before,
+.fly[data-id="RJ5H64OA6D2BYRPI62HXKJWC"]::before,.it[data-id="RJ5H64OA6D2BYRPI62HXKJWC"] .ph.cut::before{content:none}
 .fly img{position:relative;width:100%;height:100%;object-fit:contain}.fly.r img,.it .cut .round{border-radius:50%;object-fit:cover}.fly.r::before{opacity:var(--s,1)}.fly[hidden]{display:none}
 /* The logo sits in the part of the big cookie that shows, then shrinks into the top bar */
 #mark{position:absolute;z-index:41;left:0;top:0;max-width:none;width:90px;height:90px;transform:translate(16px,8px);border-radius:50%;box-shadow:0 8px 28px rgba(60,28,6,.4);pointer-events:none}
@@ -53,6 +62,7 @@ h2.t{font-size:36px}
 @media(hover:hover){.it:hover .ph img{transform:scale(1.06)}.btn:hover{transform:translateY(-2px)}}
 .sheet{border:0;padding:0;background:var(--cream);color:inherit;width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow:auto}
 .sheet[open]{animation:up .32s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.it .ph img[src^="/img/menu/square/"][src*="-cookie-platter-"],.sheet>img[src^="/img/menu/square/"][src*="-cookie-platter-"]{object-fit:contain}
 .sheet>img{width:100%;aspect-ratio:1.25;object-fit:cover}.sheet .in{padding:22px 20px 26px;display:grid;gap:14px}.sheet h2{font-size:32px}
 .qty{display:inline-flex;align-items:center;background:var(--tan);border-radius:99px}.qty button{width:46px;height:46px;font-size:22px;font-weight:700}.qty b{min-width:26px;text-align:center}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{cursor:pointer}.opts span{display:block;padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--line);font-weight:700}.opts input{position:absolute;opacity:0}.opts :checked+span{background:var(--yellow);box-shadow:none}.opts :focus-visible+span{outline:3px solid var(--cocoa)}
