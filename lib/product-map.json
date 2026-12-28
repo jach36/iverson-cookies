@@ -47,7 +47,8 @@
       "label": "Chocolate Chip Cookies with Walnut",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/c/chip-walnut.png"
     },
     "PIJWLSNV7CAO3YFBWQTDW6EH": {
       "label": "Butter Crunch Cookies",
@@ -66,7 +67,8 @@
       "label": "Chocolate Chip Cookies with Pecan",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/c/chip-pecan.png"
     },
     "4ZXREE4ANRVWBUB3X3FQA5YB": {
       "label": "Macadamia Nuts White Chocolate Cookies",
@@ -138,83 +140,85 @@
       "label": "Butter Crunch Pecan Cookies",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/menu/square/butter-crunch-pecan-ca7300bf.png"
     },
     "6ZVRVZ4OL6NT5MTBPKYRGXK7": {
       "label": "Choco Pecan",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/menu/square/choco-pecan-9caf12b0.png"
     },
     "APJVI2OBK6RL3B27LZS46YUL": {
       "label": "Chocolate Chip Cookies With Walnut",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/menu/square/chip-walnut-cba527a9.png"
     },
     "WOUDJHABXGENJKRZTWPFWSOZ": {
       "label": "Double Fudge Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/fudge.webp"
+      "image": "/img/menu/square/double-fudge-251ad332.png"
     },
     "4TY36SQYZCEIHHIQQT4ZAU3J": {
       "label": "Medium Cookie Platter",
       "categories": [
         "Platters"
       ],
-      "image": "/img/c/platter.webp"
+      "image": "/img/menu/square/medium-cookie-platter-f87e63fc.png"
     },
     "W7WVFDXJZCHYRWJZM7JAEYQ7": {
       "label": "Macadamia Nuts White Chocolate Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/mac.webp"
+      "image": "/img/menu/square/macadamia-nuts-white-chocolate-cookies-4ccdb6ce.png"
     },
     "O3Z2OWPMTADCADEZRPMZTQ2J": {
       "label": "Chocolate Chip Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/chip.webp",
-      "largeImage": "/img/c/chip_l.webp"
+      "image": "/img/menu/square/chocolate-chip-cookies-1b204c63.png"
     },
     "QBTFVWEZTXKDDFDFGPWKEQRS": {
       "label": "Oatmeal Raisin Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/oat.webp"
+      "image": "/img/menu/square/oatmeal-raisin-cookies-474b7c25.png"
     },
     "RT3XLROKKJQK3C4V5QUJXM62": {
       "label": "Peanut Butter Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/pb.webp"
+      "image": "/img/menu/square/peanut-butter-cookies-14ee12e8.png"
     },
     "BUFPXOCI2ZUJSEHOJP2NEXNL": {
       "label": "Small Cookie Platter",
       "categories": [
         "Platters"
-      ]
+      ],
+      "image": "/img/menu/square/small-cookie-platter-f87e63fc.png"
     },
     "VYQRL3QSLHHMEDHMZI6OHKIU": {
       "label": "Snickerdoodles (Sugar Cookies)",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/snick_s.webp",
-      "largeImage": "/img/c/snick.webp"
+      "image": "/img/menu/square/snickerdoodles-sugar-cookies-28a511db.png"
     },
     "G5DDJR2EAB72UTPFC4PWCGEA": {
       "label": "Sugar Pecan",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/pecan.webp"
+      "image": "/img/menu/square/sugar-pecan-6c7f0597.png"
     },
     "D42XOKKKOPBG7J4ZHBFDAVAN": {
       "label": "Happy Birthday, Wedding, Mother's day Goody Bag",
@@ -250,7 +254,8 @@
       "label": "Large Cookie Platter",
       "categories": [
         "Platters"
-      ]
+      ],
+      "image": "/img/menu/square/large-cookie-platter-fa0036c8.png"
     },
     "IRVMVHHBJ6QYUGNWRVCUS5L4": {
       "label": "Christmas, Gift, Party Favor Box (Red House)",
@@ -261,13 +266,14 @@
     "QNA4EY3KKLWN3PAI3U2PZDFY": {
       "label": "Brownies",
       "categories": [
-        "Desserts"
-      ]
+        "More"
+      ],
+      "image": "/img/menu/square/brownies-box.png"
     },
     "PZBL373BAZHI7Q3TQN3IOGR5": {
       "label": "Catering Size Banana Pudding",
       "categories": [
-        "Desserts"
+        "More"
       ]
     },
     "JFOGFWJP37JO4RNXOJV64Q4U": {
@@ -275,45 +281,47 @@
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/mm.webp"
+      "image": "/img/menu/square/snickerdoodle-mm-37180fe1.png"
     },
     "AUXQJG4KFL6ZG7CUVIG5KBLK": {
       "label": "S'More Cookie",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/smore.webp"
+      "image": "/img/menu/square/smore-bbe10903.png"
     },
     "X3YYC7STEGFKRQZBTAE5REYH": {
       "label": "Strawberry Snickerdoodle",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/straw.webp"
+      "image": "/img/menu/square/strawberry-snickerdoodle-06bc6b8c.png"
     },
     "QSMH2K5XQJY6HHCFTEU27WJ2": {
       "label": "Butter Crunch",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/menu/square/butter-crunch-20b83839.png"
     },
     "YIRHDG2B74CYFWWFXW6WQRR5": {
       "label": "Dubai Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/dubai.webp"
+      "image": "/img/menu/square/dubai-cookie-be895968.png"
     },
     "K2DPLVCWP7TRM6YUFZZ4Q6MC": {
       "label": "Cookie Pop",
       "categories": [
         "Cookies"
-      ]
+      ],
+      "image": "/img/menu/square/cookie-pop-7f278846.png"
     },
     "PFNEN7EO6EUAXSVHXHNYWJCI": {
       "label": "Sweet Potato Pie",
       "categories": [
-        "Desserts"
+        "More"
       ],
       "image": "/img/desserts/sweet-potato-pie.webp"
     },
@@ -322,21 +330,189 @@
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/bisc.webp"
+      "image": "/img/menu/square/biscoff-cookie-736818b8.png"
     },
     "FSDZQ4USK6KWKXLH5MSNDZFN": {
       "label": "Oreo Cookies",
       "categories": [
         "Cookies"
       ],
-      "image": "/img/c/oreo.webp"
+      "image": "/img/menu/square/oreo-cookies-06aad724.png"
     },
     "RJ5H64OA6D2BYRPI62HXKJWC": {
-      "label": "Banana Pudding Cup",
+      "label": "Banana Pudding",
       "categories": [
-        "Desserts"
+        "More"
       ],
-      "image": "/img/desserts/banana-pudding.webp"
+      "image": "/img/menu/square/banana-pudding-main.png"
+    },
+    "O6NMFOA3TFNQCRRF4FGNH4HT": {
+      "label": "Cheese Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/cheese-danish.webp"
+    },
+    "V5WLVCW4W3SVCCPCIGCIB43G": {
+      "label": "Cherry Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/cherry-danish.webp"
+    },
+    "25GRNXHIUR5DWU4NJXVBOLJP": {
+      "label": "Apple Danish",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/apple-danish.webp"
+    },
+    "QDBEUSAQK52XMZRRAWDMNK2I": {
+      "label": "Pound Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/pound-cake.webp"
+    },
+    "KNY4W5OZNAPS76YNLD6L2ZZ7": {
+      "label": "Cup Cake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cup-cake.webp"
+    },
+    "NLQ2EL234OVBWZBIAH5UUAWA": {
+      "label": "Cupcake - Strawberry Shortcake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-strawberry-shortcake.webp"
+    },
+    "6OXMTRD7PUQOOJGKCEPXOP6N": {
+      "label": "Cupcake - Oreo®",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-oreo.webp"
+    },
+    "535Z4EWWG75OHNYRATRAYF6M": {
+      "label": "Cupcake - Banana Pudding",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-banana-pudding.webp"
+    },
+    "FI7EOCRRNCTRGKRK5EARFHM4": {
+      "label": "Cupcake - Snickerdoodle",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-snickerdoodle.webp"
+    },
+    "SFB2OTUOUDAHSSJJQJTTVYO2": {
+      "label": "Cupcake - M&M's®",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-m-ms.webp"
+    },
+    "M5IRUGMP7MX4MKR74SZ2DRKG": {
+      "label": "White Slice Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/white-slice-cake.webp"
+    },
+    "WSHSIEMM3B7X7EXMXVOJBZRA": {
+      "label": "Strawberry Cheesecake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-cheesecake.webp"
+    },
+    "VNHDXKIXGYDL6ID2SB6YK4RD": {
+      "label": "Cheesecake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/cheesecake.webp"
+    },
+    "VZZNCSDBN5456VWOBYNGBNUN": {
+      "label": "Cup - Double Strawberry Shortcake Cups(8oz cup)",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/cup-double-strawberry-shortcake-cups-8oz-cup.webp"
+    },
+    "TXGTSZFU5HAP4OWRZ3FYP52W": {
+      "label": "Strawberry Shortcake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-shortcake-slice.webp"
+    },
+    "JYZZX3ZKJXQKRB6ZD3KAURTP": {
+      "label": "Red Velvet Slice Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/red-velvet-slice-cake.webp"
+    },
+    "SR6HPPUIKURV5UVVNUYHPWKW": {
+      "label": "Cupcake - Lemon",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-lemon.webp"
+    },
+    "QJM2RHIM7IW6IASUGD6B4TEO": {
+      "label": "Cupcake - Red Velvet",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-red-velvet.webp"
+    },
+    "UUNBZPDFVWO7LGG7F3KEN3JS": {
+      "label": "Cupcake - Yellow Chocolate Cake",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-yellow-chocolate-cake.webp"
+    },
+    "OPGATWQCVWZMVCNMWBU6KXEX": {
+      "label": "Chocolate Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/chocolate-cake.webp"
+    },
+    "MUBAOWUP2LIKYGIDAYIZ6UTS": {
+      "label": "Cupcake - Strawberry Crunch",
+      "categories": [
+        "Cupcakes"
+      ],
+      "image": "/img/desserts/cupcake-strawberry-crunch.webp"
+    },
+    "C7CC7L24SFMFMHA557NHMBJJ": {
+      "label": "Dubai Chocolate - large",
+      "categories": [
+        "More"
+      ],
+      "image": "/img/desserts/dubai-chocolate-large.webp"
+    },
+    "EVP3LRJPC26JBIVSJBUREQ4N": {
+      "label": "Strawberry Crunch Cheesecake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/strawberry-crunch-cheesecake-slice.webp"
+    },
+    "UEP7HYKX7H3B3S5INVVC7YGF": {
+      "label": "Italian Crème Cake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/italian-creme-cake-slice.webp"
     }
   }
 }

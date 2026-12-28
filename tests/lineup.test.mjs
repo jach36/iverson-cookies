@@ -12,7 +12,11 @@ test('oversized photos are skipped and reported, and checks are capped', async (
   try { const items = [{ name: 'Big', photos: ['x.jpg', 'huge.png'] }, { name: 'Ok', photos: ['y.jpg', 'ok.png'] }, ...Array.from({ length: 60 }, (_, i) => ({ name: 'n' + i, photos: [`main${i}.png`] }))], p = await addCutouts(items); assert.equal(p.length, 1); assert.equal(items[0].cut, undefined); assert.equal(items[1].cut, 'ok.png'); assert.equal(calls, 40); } finally { globalThis.fetch = real; }
 });
 test('homepage lineup', async () => {
-  let m = await menu(); const usual = lineup(m); assert.equal(usual.length, 12); assert.deepEqual(giants(m).slice(0, 2), ['/img/c/snick.webp', '/img/c/chip_l.webp']);
+  // Use a fixed catalog for the fallback and high-resolution artwork checks.
+  let m = await menu();
+  m.ship = ['Snickerdoodles', 'Strawberry', 'Chocolate Chip Cookies', 'Oreo', 'Snickerdoodle Pecan', 'M&M', 'Double Fudge', 'Oatmeal', 'Platter', 'Macadamia', 'Peanut Butter', "S'More", 'Almond'].map(name => ({ name, image: 'photo.jpg' }));
+  m.pickup = [];
+  const usual = lineup(m); assert.equal(usual.length, 12); assert.deepEqual(giants(m).slice(0, 2), ['/img/c/snick.webp', '/img/c/chip_l.webp']);
   const it = m.ship.find(i => /almond/i.test(i.name)); it.cut = 'sq.png'; it.cutW = 1200; const l = lineup(m); assert.equal(l.length, 12); assert.equal(l.at(-1).src, 'sq.png'); assert.equal(giants(m)[0], '/img/c/snick.webp');
   // Exercise name-based fallback with unmapped sample items, independent of the Square snapshot.
   m = { settings: { home: ['strawberry shortcake', 'Snickerdoodles', 'Nothing'] },
@@ -20,9 +24,13 @@ test('homepage lineup', async () => {
     pickup: [{ name: 'Snickerdoodles', cut: 'pick.png' }] }; const h = lineup(m); assert.deepEqual(h.map(f => f.src), ['/img/c/straw.webp', 'pick.png']); assert.equal(h[1].spare, '/img/c/snick_s.webp');
 });
 test('every item gets a turn in orbit', async () => {
-  const m = await menu(), o = orbit(m, 'ship'), names = o.map(f => f.name); for (const i of m.ship) if (i.image) assert.ok(names.includes(i.name), i.name);
+  const m = await menu();
+  // Cover the round-photo fallback independently of today's Square images.
+  const brownie = { id: 'sample-brownie', name: 'Sample brownie', fromSquare: true, image: 'brownie.jpg' };
+  m.ship.push(brownie);
+  const o = orbit(m, 'ship'), names = o.map(f => f.name); for (const i of m.ship) if (i.image) assert.ok(names.includes(i.name), i.name);
   assert.ok(o.some(f => /brownie/i.test(f.name) && f.round)); assert.ok(o.every(f => m.ship.includes(f.item))); assert.ok(!orbit(m, 'pickup').some(f => /shirt/i.test(f.name)));
-  m.ship.find(i => /brownie/i.test(i.name)).cut = 'b.png'; assert.ok(orbit(m, 'ship').some(f => f.src === 'b.png' && !f.round));
+  brownie.cut = 'b.png'; assert.ok(orbit(m, 'ship').some(f => f.src === 'b.png' && !f.round));
 });
 test('old addresses land on the new site', () => {
   assert.equal(oldAddress('https://pickup.iversoncookies.com/s/order?x=1'), 'https://iversoncookies.com/?mode=pickup#shop');
