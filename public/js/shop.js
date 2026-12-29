@@ -1,3 +1,5 @@
+import { clock, fmt } from './dates.js';
+import { COOKIE_CAKE, writingFields, cakeDays, cakePickupLabel } from './cake-options.js';
 import { $, $$, menu, mode, setMode, carts, add, zip, setZip } from './app.js';
 import { shelf } from './lineup.js';
 import { card, esc, money, sizePic } from './render.js';
@@ -28,6 +30,16 @@ how.addEventListener('input', e => { setZip(e.target.value); rate(); });
 function badges() { if (!menu) return; for (const el of $$('.it', grid)) { const i = menu[mode].find(i => i.id === el.dataset.id), n = carts[mode].filter(l => i.variations.some(v => v.id === l.id)).reduce((a, l) => a + l.qty, 0), b = $('.add', el); if (b) { b.textContent = n || '+'; b.classList.toggle('n', !!n); } } }
 // "Please add a note" asks for one. "Please note that" doesn't.
 const needsNote = i => /\b(?:a|the|your|in) notes?\b/i.test(i.desc);
+const cakeOrder = ['Cookie Flavor', 'Icing Type', 'Border Icing Color', 'Writing', 'Writing Color'];
+function displayModifiers(item) {
+  const lists = item.modifierLists || [];
+  if (item.id !== COOKIE_CAKE) return lists;
+  const rank = list => {
+    const index = cakeOrder.indexOf(list.name);
+    return index < 0 ? cakeOrder.length : index;
+  };
+  return [...lists].sort((a, b) => rank(a) - rank(b));
+}
 function modifierField(list) {
   const title = esc(list.name) + (list.required ? '' : ' (optional)');
   const attrs = `data-option="${esc(list.id)}" ${list.required ? 'required' : ''}`;
@@ -35,23 +47,69 @@ function modifierField(list) {
   const options = list.options.map(o => `<option value="${esc(o.id)}" data-price="${o.price}">${esc(o.name)}${o.price ? ' (+' + money(o.price) + ')' : ''}</option>`).join('');
   return `<label class="f">${title}<select ${attrs}><option value="">${list.required ? 'Choose one' : 'None'}</option>${options}</select></label>`;
 }
+function pickupFields(days) {
+  const first = days[0];
+  if (!first) return '<p>No Cookie Cake pickup times are available. Please call us at 301-899-2711.</p>';
+  return `<fieldset class="cake-schedule"><legend>Cookie Cake pickup</legend>
+    <p>Pickup starts at noon the next day, subject to store hours. All times are Eastern.</p>
+    <label class="f">Pickup date<input type="date" name="cakeDate" required min="${first.date}" max="${days.at(-1).date}"></label>
+    <label class="f">Pickup time<select name="cakeTime" required disabled><option value="">Choose a date first</option></select></label>
+    <small aria-live="polite" data-cake-hint>First available: ${fmt(first.date)} at ${clock(first.times[0])}.</small>
+  </fieldset>`;
+}
+
 function see(i) {
+  const days = mode === 'pickup' && i.id === COOKIE_CAKE ? cakeDays(menu) : null;
   let v = i.variations.find(v => !v.soldOut) || i.variations[0], n = 1; const gone = i.variations.every(v => v.soldOut);
   sheet.innerHTML = `<button class="x" type="button" data-close aria-label="Close">×</button><img src="${sizePic(i, v)}" alt=""><form class="in" method="dialog"><h2>${esc(i.name)}</h2>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
 ${i.variations.length > 1 ? `<div class="opts">${i.variations.map(x => `<label><input type="radio" name="v" value="${esc(x.id)}" ${x === v ? 'checked' : ''} ${x.soldOut ? 'disabled' : ''}><span>${esc(x.name)}${x.soldOut ? ' (sold out)' : ''}</span></label>`).join('')}</div>` : ''}
-${(i.modifierLists || []).map(modifierField).join('')}
+${displayModifiers(i).map(modifierField).join('')}
+${days ? pickupFields(days) : ''}
 ${needsNote(i) ? '<label class="f">Your note<input name="note" maxlength="200" required placeholder="For example, chocolate chip"></label>' : ''}
 <div class="row" style="align-items:center"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><b aria-live="polite">1</b><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" style="flex:1" ${gone ? 'disabled' : ''}>${gone ? 'Sold out' : ''}</button></div></form>`;
   const fields = [...sheet.querySelectorAll('[data-option]')];
   const extra = () => fields.reduce((sum, field) => sum + Number(field.selectedOptions?.[0]?.dataset.price || 0), 0);
   const form = $('form', sheet), btn = $('.btn', sheet), up = () => { $('.qty b', sheet).textContent = n; if (!gone) btn.textContent = `Add to cart, ${money(v.price === null ? null : (v.price + extra()) * n)}`; }; up();
+  const { writing, color } = writingFields(i);
+  if (writing && color) {
+    const message = fields.find(f => f.dataset.option === writing.id);
+    const dropdown = fields.find(f => f.dataset.option === color.id);
+    const syncColor = () => {
+      dropdown.disabled = !message.value.trim();
+      dropdown.required = !dropdown.disabled && color.required;
+      if (dropdown.disabled) dropdown.value = '';
+      up();
+    };
+    message.addEventListener('input', syncColor);
+    syncColor();
+  }
+  if (days && !days.length) btn.disabled = true;
+  if (days?.length) {
+    const { cakeDate, cakeTime } = form.elements;
+    const hint = $('[data-cake-hint]', form);
+    cakeDate.oninput = () => {
+      const day = days.find(d => d.date === cakeDate.value);
+      cakeTime.disabled = !day;
+      cakeTime.replaceChildren(new Option(day ? 'Choose a time' : 'Choose a date first', ''));
+      for (const t of day?.times || []) cakeTime.add(new Option(clock(t), t));
+      hint.textContent = day || !cakeDate.value ? '' : 'No cake pickup on this date. Choose another day.';
+      cakeDate.setCustomValidity(hint.textContent);
+    };
+  }
   // Each size can have its own photo. They load ahead of time, so the picture changes right away.
   const im = $('img', sheet), swap = () => { const src = v.image || i.image; if (src && im.getAttribute('src') !== src) im.src = src; };
   for (const x of i.variations) if (x.image) new Image().src = x.image;
   form.onclick = e => { const q = e.target.closest('[data-q]'); if (q) { n = Math.min(50, Math.max(1, n + +q.dataset.q)); up(); } };
   form.onchange = e => { if (e.target.name === 'v') { v = i.variations.find(x => x.id === e.target.value); swap(); } up(); };
-  form.onsubmit = () => add(mode, v.id, n, form.note?.value.trim() || '',
-    fields.length ? Object.fromEntries(fields.map(f => [f.dataset.option, f.value.trim()])) : undefined);
+  form.onsubmit = e => {
+    const cakePickupAt = days ? form.elements.cakeDate?.value + 'T' + form.elements.cakeTime?.value : undefined;
+    if (days && !cakePickupLabel(days, cakePickupAt)) {
+      e.preventDefault();
+      return;
+    }
+    add(mode, v.id, n, form.note?.value.trim() || '',
+    fields.length ? Object.fromEntries(fields.filter(f => !f.disabled).map(f => [f.dataset.option, f.value.trim()])) : undefined, cakePickupAt);
+  };
   sheet.showModal();
 }
 grid.addEventListener('click', e => { const el = e.target.closest('.it'); if (!el) return; const i = menu[mode].find(i => i.id === el.dataset.id); if (e.target.closest('[data-add]') && i.variations.length === 1 && !i.modifierLists?.length && !needsNote(i)) add(mode, i.variations[0].id); else if (e.target.closest('button')) see(i); });

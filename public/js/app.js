@@ -13,9 +13,9 @@ export function setMode(m) { mode = m; save('mode', m); paint(); dispatchEvent(n
 /** One cart per tab, because shipping and pickup have different items and prices. */
 export const carts = { ship: [], pickup: [], ...read('cart', {}) };
 export const find = (m, vid) => { for (const i of menu?.[m] || []) { const v = i.variations.find(v => v.id === vid); if (v) return { item: i, v }; } };
-export function add(m, id, qty = 1, note = '', selections) {
-  const l = carts[m].find(l => l.id === id && (l.note || '') === note && JSON.stringify(l.selections) === JSON.stringify(selections));
-  if (l) l.qty = Math.min(50, l.qty + qty); else carts[m].push({ id, qty, note, selections });
+export function add(m, id, qty = 1, note = '', selections, cakePickupAt) {
+  const l = carts[m].find(l => l.id === id && l.cakePickupAt === cakePickupAt && (l.note || '') === note && JSON.stringify(l.selections) === JSON.stringify(selections));
+  if (l) l.qty = Math.min(50, l.qty + qty); else carts[m].push({ id, qty, note, selections, cakePickupAt });
   carts[m] = carts[m].filter(l => l.qty > 0); save('cart', carts); paint(); dispatchEvent(new Event('cart'));
 }
 export let zip = read('zip', '');

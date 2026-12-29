@@ -37,8 +37,8 @@
    "name": "Chocolate Chip Cookies",
    "desc": "Our best selling chocolate chip cookies. It has mini chocolate chips.\n$16 per box (contains 21 cookies) + tax\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1b204c63814e5a335bdc2bd611dac076eb4a7c4e/original.png",
-   "previewImage": "/img/menu/square/ship-chocolate-chip-cookies-1b204c63-e7f3c117.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/1b204c63814e5a335bdc2bd611dac076eb4a7c4e/original.png",
+   "previewImage": "/img/menu/square/ship-chocolate-chip-cookies-1b204c63-ddb45b422073.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -60,8 +60,8 @@
    "name": "Double Fudge Cookies",
    "desc": "Rich dark chocolate cookies with chocolate chips\n$16 per box (contains 12 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ee125951cd0f5196eb71f8af6bcf046a8567278f/original.png",
-   "previewImage": "/img/menu/square/ship-double-fudge-cookies-ee125951-aa90fc7a.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/ee125951cd0f5196eb71f8af6bcf046a8567278f/original.png",
+   "previewImage": "/img/menu/square/ship-double-fudge-cookies-ee125951-f2cc8dd7cb69.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -83,8 +83,8 @@
    "name": "Dubai Cookies",
    "desc": "4 for $12\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5441d7aa6ec1ad347da3476381139b61c6f68ed0/original.png",
-   "previewImage": "/img/menu/square/ship-dubai-cookies-5441d7aa-2c848221.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/5441d7aa6ec1ad347da3476381139b61c6f68ed0/original.png",
+   "previewImage": "/img/menu/square/ship-dubai-cookies-5441d7aa-4b94b712d89a.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -106,8 +106,8 @@
    "name": "Macadamia Nuts White Chocolate Cookies",
    "desc": "White chocolate cookies with Macadamia nuts\n$16 per box (contains 12 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4ccdb6ce2dd59b923e5efb63f2127b3c5b92e1ae/original.png",
-   "previewImage": "/img/menu/square/ship-macadamia-nuts-white-chocolate-cookies-4ccdb6ce-c9bd53f1.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/4ccdb6ce2dd59b923e5efb63f2127b3c5b92e1ae/original.png",
+   "previewImage": "/img/menu/square/ship-macadamia-nuts-white-chocolate-cookies-4ccdb6ce-3e64739c49e0.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -129,8 +129,8 @@
    "name": "Oatmeal Raisin Cookies",
    "desc": "Classic cookie with raisin and oatmeal.\n$16 per box (contains about 21 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/474b7c257be30b34259bb6affb4d509a20f5cc67/original.png",
-   "previewImage": "/img/menu/square/ship-oatmeal-raisin-cookies-474b7c25-897b2f3c.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/474b7c257be30b34259bb6affb4d509a20f5cc67/original.png",
+   "previewImage": "/img/menu/square/ship-oatmeal-raisin-cookies-474b7c25-aaaa7f219950.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -152,8 +152,8 @@
    "name": "Peanut Butter Cookies",
    "desc": "Great taste of peanut butter.\n$16 per box (contains about 12 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/14ee12e8863c1182541c303a91ab778a7c7196cb/original.png",
-   "previewImage": "/img/menu/square/ship-peanut-butter-cookies-14ee12e8-44603550.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/14ee12e8863c1182541c303a91ab778a7c7196cb/original.png",
+   "previewImage": "/img/menu/square/ship-peanut-butter-cookies-14ee12e8-05ed5e5317fa.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -175,8 +175,8 @@
    "name": "S'More Cookie",
    "desc": "4 for $12\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1f58d53e9724ebcd73fc6c1e4ba76efe5507a3cb/original.png",
-   "previewImage": "/img/menu/square/ship-s-more-cookie-1f58d53e-78275de4.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/1f58d53e9724ebcd73fc6c1e4ba76efe5507a3cb/original.png",
+   "previewImage": "/img/menu/square/ship-s-more-cookie-1f58d53e-9de7719df1f2.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -198,8 +198,8 @@
    "name": "Snickerdoodles (Sugar Cookies)",
    "desc": "Our best selling cookies. Customers say we are the only one that bakes them right.\n$16 per box (contains about 21 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/28a511dbf217ad2ae9a9aab3d1414f3fd3b7fd44/original.png",
-   "previewImage": "/img/menu/square/ship-snickerdoodles-sugar-cookies-28a511db-625679e8.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/28a511dbf217ad2ae9a9aab3d1414f3fd3b7fd44/original.png",
+   "previewImage": "/img/menu/square/ship-snickerdoodles-sugar-cookies-28a511db-4de9fa27b8a4.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -290,8 +290,8 @@
    "name": "Butter Crunch Cookies with Pecan",
    "desc": "Butter crunch cookies.\n$21 per box (contains 6 cookies) + tax\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/81ba03c010f434cf7cd967bba6ce6d45dce41d8f/original.png",
-   "previewImage": "/img/menu/square/ship-butter-crunch-pecan-cookies-81ba03c0-19a256d0.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/81ba03c010f434cf7cd967bba6ce6d45dce41d8f/original.png",
+   "previewImage": "/img/menu/square/ship-butter-crunch-pecan-cookies-81ba03c0-609bf854e2be.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -313,8 +313,8 @@
    "name": "Chocolate Chip Cookies with Walnut",
    "desc": "Chocolate chips with walnuts.\n$16 per box (contains 15 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6ce67acd4db04001dab5c70128729bf9f049267a/original.png",
-   "previewImage": "/img/menu/square/ship-chocolate-chip-cookies-with-walnut-6ce67acd-cf992cf2.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/6ce67acd4db04001dab5c70128729bf9f049267a/original.png",
+   "previewImage": "/img/menu/square/ship-chocolate-chip-cookies-with-walnut-6ce67acd-bffdb1988954.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -336,8 +336,8 @@
    "name": "Butter Crunch Cookies",
    "desc": "15 Cookies for $16\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c48c1922b160297778837695630f94c2ac236b59/original.png",
-   "previewImage": "/img/menu/square/ship-butter-crunch-c48c1922-21abf48c.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/c48c1922b160297778837695630f94c2ac236b59/original.png",
+   "previewImage": "/img/menu/square/ship-butter-crunch-c48c1922-655268f6e688.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -359,8 +359,8 @@
    "name": "Snickerdoodles with Pecan",
    "desc": "Monster sized snickerdoodles with pecan.\n$21.00 per box (contains 6 cookies).\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6c7f0597f10543e141c5792625ba6ebffe0b2bb6/original.png",
-   "previewImage": "/img/menu/square/ship-sugar-pecan-6c7f0597-76e47229.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/6c7f0597f10543e141c5792625ba6ebffe0b2bb6/original.png",
+   "previewImage": "/img/menu/square/ship-sugar-pecan-6c7f0597-c6069227e661.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -382,8 +382,8 @@
    "name": "Chocolate Chip Cookies with Pecan",
    "desc": "Monster sized cookies that are chewy inside with chunky chocolate chips and pecan.\n$21 per box (contains 6 cookies) + Tax\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9caf12b0a807e0a6a963c99328e9b8f7cc6fec0f/original.png",
-   "previewImage": "/img/menu/square/ship-choco-pecan-9caf12b0-b4b2b130.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/9caf12b0a807e0a6a963c99328e9b8f7cc6fec0f/original.png",
+   "previewImage": "/img/menu/square/ship-choco-pecan-9caf12b0-a8454d31e8bb.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -435,8 +435,8 @@
    "name": "Strawberry Snickerdoodle",
    "desc": "15 Cookies for $16\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/06bc6b8c53fb7ff38f243d01aec586ddc5be4945/original.png",
-   "previewImage": "/img/menu/square/ship-strawberry-snickerdoodles-06bc6b8c-6eaf6865.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/06bc6b8c53fb7ff38f243d01aec586ddc5be4945/original.png",
+   "previewImage": "/img/menu/square/ship-strawberry-snickerdoodles-06bc6b8c-3a590d28d625.png",
    "taxes": [
     {
      "name": "Sales Tax",
@@ -458,8 +458,8 @@
    "name": "M&M Cookies (Snickerdoodles Made with M&M's)",
    "desc": "$16 for 15 cookies\n** Please note that the cookies won't be as fresh as the ones you purchase in person. There is no refund or return accepted. Sales are final.",
    "group": "Cookies",
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/efa6f1a1f80d197d556db0e00cff03784df03b7d/original.png",
-   "previewImage": "/img/menu/square/ship-snickerdoodles-made-with-m-m-s-efa6f1a1-3c5bef10.png",
+   "image": "https://items-images-production-f.squarecdn.com/files/efa6f1a1f80d197d556db0e00cff03784df03b7d/original.png",
+   "previewImage": "/img/menu/square/ship-snickerdoodles-made-with-m-m-s-efa6f1a1-9fd0aa72e714.png",
    "taxes": [
     {
      "name": "Sales Tax",

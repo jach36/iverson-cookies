@@ -1,4 +1,4 @@
-import { cakeOptions, COOKIE_CAKE } from '../../public/js/cake-options.js';
+import { cakeOptions, COOKIE_CAKE, cakeDays, cakePickupLabel } from '../../public/js/cake-options.js';
 import { getMenu, square, account } from '../../lib/square.js';
 import { quote, explain, boxesFor, monthlyQuote } from '../../public/js/shipping.js';
 import { DOT } from '../../lib/order-email.js';
@@ -17,6 +17,7 @@ export async function onRequestPost(ctx) {
   // Prices never come from the browser. We only accept item IDs and quantities, and Square sets the price.
   const known = new Map(menu[mode].flatMap(i => i.variations.map(v => [v.id, { ...v, item: i }])));
   const lines = [];
+  let cakeSlots;
   for (const l of Array.isArray(b.items) ? b.items.slice(0, 60) : []) {
     const v = known.get(l?.id), qty = Number(l?.qty);
     if (!v || v.soldOut) return no(409, 'item', `${v ? v.item.name + ' just sold out.' : 'One of your items is no longer available.'} Please take it out of your order and try again.`, { id: l?.id });
@@ -26,7 +27,14 @@ export async function onRequestPost(ctx) {
       return no(409, 'item', 'Please remove this item and choose its options again.', { id: v.id });
     const line = { catalog_object_id: v.id, quantity: String(qty) };
     if (choices.ids.length) line.modifiers = choices.ids.map(catalog_object_id => ({ catalog_object_id, quantity: '1' }));
-    const detail = [...choices.writing, l.note].filter(Boolean).join(' • ');
+    let pickupLabel;
+    if (mode === 'pickup' && v.item.id === COOKIE_CAKE) {
+      cakeSlots ??= cakeDays(menu);
+      pickupLabel = cakePickupLabel(cakeSlots, l.cakePickupAt);
+      if (!pickupLabel) return no(409, 'cakeSlot', 'Please remove the Cookie Cake and add it again with an available pickup time.');
+      if (b.cakeAck !== true) return no(400, 'cakeAck', 'Please acknowledge the separate Cookie Cake pickup time.');
+    }
+    const detail = [pickupLabel, ...choices.writing, l.note].filter(Boolean).join(' • ');
     if (detail) line.note = detail.replace(/[\s•]+/g, ' ').trim().slice(0, 480);
     lines.push(line);
   }
@@ -41,7 +49,8 @@ export async function onRequestPost(ctx) {
     lines[0].note = dates.map((d, i) => `Box ${i + 1}, ship ${dateText(d)}: ${picks[i]}`).join(DOT).slice(0, 1600); plan = `${item.boxes} boxes, first ships ${dateText(dates[0])}`;
   }
 
-  const n = notice(mode, { ...menu.settings, hours: menu.hours });
+  const schedule = { ...menu.settings, hours: menu.hours };
+  const n = notice(mode, schedule);
   if (n && b.ack !== n.date) return no(409, 'notice', 'Please confirm the date first.', { notice: n });
 
   const { token, location } = account(env, side), origin = new URL(request.url).origin;
@@ -58,8 +67,8 @@ export async function onRequestPost(ctx) {
   const text = k => String(b[k] || '').replace(/\s+/g, ' ').trim().slice(0, 100), name = text('name'), digits = String(b.phone || '').replace(/\D/g, ''), phone_number = digits.length === 10 ? '+1' + digits : '+' + digits;
   if (!name || digits.length < 10 || digits.length > 15) return no(400, 'contact', 'Please add your name and a phone number.');
   if (mode === 'pickup') {
-    const [d, t] = String(b.pickupAt || '').split('T');
-    if (!pickupDays({ hours: menu.hours, ...menu.settings }).some(x => x.date === d && x.times.includes(t))) return no(409, 'slot', 'That pickup time isn’t available any more. Please pick another.');
+    const [d, t] = typeof b.pickupAt === 'string' ? b.pickupAt.split('T') : [];
+    if (b.pickupAt !== `${d}T${t}` || !pickupDays(schedule).some(x => x.date === d && x.times.includes(t))) return no(409, 'slot', 'That pickup time isn’t available any more. Please pick another.');
     order.fulfillments = [{ type: 'PICKUP', state: 'PROPOSED', pickup_details: { schedule_type: 'SCHEDULED', pickup_at: shopTimestamp(`${d}T${t}`), recipient: { display_name: name, phone_number }, ...(boxNote ? { note: boxNote } : {}) } }];
     note += `, ${fmt(d)} ${t}`;
   } else {

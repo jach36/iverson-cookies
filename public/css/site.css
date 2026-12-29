@@ -114,3 +114,7 @@ footer{background:#2b1406;color:#d9c3a1;font-size:13px;line-height:1.9}footer .w
 .buzz .list{list-style:none;padding:0;margin:0}.buzz .list li{margin:0;padding:22px 0 14px}.buzz .list img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:16px}.buzz .list h2{font-size:28px;margin-bottom:6px}.buzz .list p{margin-top:0}
 @media(min-width:900px){.buzz .bz .wrap{padding:64px 44px 70px}.buzz .bz h1{font-size:64px!important;max-width:15ch}.buzz .bz>img{width:560px;right:-60px;bottom:-150px}.buzz .bz .pl{width:620px}.buzz .doc h2{font-size:40px}.buzz .list li{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;padding:18px 0}.buzz .list img{margin:0}.buzz .cmp .us td:first-child{padding-left:12px}.buzz .cmp td:first-child{width:200px}.buzz .list h2{font-size:31px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cake-schedule{border:0;margin:1rem 0;padding:0;min-width:0}
+.cake-schedule legend{font-weight:700}
+.line .cake-pickup{display:block;color:#b00016;font-weight:800;margin-top:.4rem}
