@@ -20,6 +20,7 @@ test('editable pickup link reprices changes and requires a valid cart at checkou
   t.mock.method(globalThis,'fetch', async (url,init)=>{
     if (url==='/api/phone-cart') return preload(context(init.body));
     if (url.endsWith('/phone-cart')) {
+      assert.equal(init.redirect,'manual');
       assert.equal(JSON.parse(init.body).token,token);
       if (expired) return new Response(null,{status:404});
       return Response.json({flavors:['Chocolate Chip','Snickerdoodles'],items:[{flavor:'Chocolate Chip',quantity:14}],packSize:7,packCents:500,maxPacks:10});

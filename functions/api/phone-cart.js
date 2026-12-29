@@ -8,7 +8,7 @@ export async function loadCart(env, token, menu) {
   if (typeof token !== 'string' || !/^[a-f0-9-]{36}$/.test(token)) return null;
   const origin = env.COOKIE_WORKER_ORIGIN || 'https://cookie-ai.aaronjiwoo7963.workers.dev';
   const res = await fetch(new URL('/phone-cart', origin).href, {
-    method: 'POST', redirect: 'error', headers: {'Content-Type':'application/json'},
+    method: 'POST', redirect: 'manual', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({token}), signal: AbortSignal.timeout(5000)
   });
   if (!res.ok) return null;
