@@ -40,5 +40,5 @@ export function shelf(menu, mode) {
 }
 /** Everything that takes a turn in the homepage orbit: the menu of the tab that's open, so each cookie has a card to land on. Items without a cut-out use their photo in a circle. */
 export const orbit = (menu, mode) => shelf(menu, mode).filter(x => !/shirt/i.test(x.item.name)).map(({ item, art }) => ({ name: item.name, ...(art || { src: item.image, spare: '', round: 1 }), item: menu[mode].find(i => i.id === item.id) })).filter(f => f.src && f.item);
-/** Pictures for the giant cookies: the first two in the lineup that are sharp enough. */
-export const giants = menu => lineup(menu).map(f => f.big).filter(Boolean);
+/** Fixed data-home slots: logo and monthly box, then the family story. */
+export const giants = () => [file('snick'), file('chip_l')];

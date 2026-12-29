@@ -1,4 +1,5 @@
 import { cakeOptions, COOKIE_CAKE, cakeDays, cakePickupLabel } from '../../public/js/cake-options.js';
+import { loadCart } from './phone-cart.js';
 import { getMenu, square, account } from '../../lib/square.js';
 import { quote, explain, boxesFor, monthlyQuote } from '../../public/js/shipping.js';
 import { DOT } from '../../lib/order-email.js';
@@ -14,14 +15,26 @@ export async function onRequestPost(ctx) {
   const side = mode === 'pickup' ? 'pickup' : 'ship';
   if (!menu.live[side]) return no(503, 'preview', 'This is a preview, so payment isn’t connected yet.');
 
-  // Prices never come from the browser. We only accept item IDs and quantities, and Square sets the price.
+  // Prices never come from the browser. We only accept item IDs and quantities, and resolve prices server-side.
   const known = new Map(menu[mode].flatMap(i => i.variations.map(v => [v.id, { ...v, item: i }])));
+  if (b.phoneCart) {
+    if (mode !== 'pickup') return no(400,'bad','Phone orders are pickup only.');
+    const cart = await loadCart(env,b.phoneCart,menu).catch(()=>null);
+    if (!cart) return no(409,'cart','This cart expired or an item is unavailable. Please call the bakery.');
+    for (const item of cart.packs) known.set(item.id,{...item.variations[0],item});
+  }
   const lines = [];
   let cakeSlots;
+  const packIds = new Set();
+  if (b.phoneCart && b.items?.length > 60) return no(400,'bad','Please limit your cart to 60 items.');
   for (const l of Array.isArray(b.items) ? b.items.slice(0, 60) : []) {
     const v = known.get(l?.id), qty = Number(l?.qty);
     if (!v || v.soldOut) return no(409, 'item', `${v ? v.item.name + ' just sold out.' : 'One of your items is no longer available.'} Please take it out of your order and try again.`, { id: l?.id });
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return no(400, 'bad', 'Please check your quantities.');
+    if (v.item.packSize) {
+      if (qty > v.item.maxPacks || packIds.has(v.id)) return no(400,'bad','Please check the number of packs.');
+      packIds.add(v.id);
+    }
     const choices = cakeOptions(v.item, l.selections);
     if (!choices || (v.item.id === COOKIE_CAKE && !v.item.modifierLists?.length))
       return no(409, 'item', 'Please remove this item and choose its options again.', { id: v.id });
@@ -61,8 +74,19 @@ export async function onRequestPost(ctx) {
     let t = taxes.find(x => x.name === name && x.percentage === percentage); if (!t) taxes.push(t = { uid: 'tax-' + (taxes.length + 1), name, percentage, type: 'ADDITIVE', scope: 'LINE_ITEM' });
     (l.applied_taxes ||= []).push({ tax_uid: t.uid });
   }
+  // Attach current Square taxes first, then replace each phone-only ID
+  // with a priced pickup bundle. Ordinary catalog lines remain unchanged.
+  for (const line of lines) {
+    const v = known.get(line.catalog_object_id);
+    if (!v.item.packSize) continue;
+    const packs = Number(line.quantity);
+    delete line.catalog_object_id;
+    line.name = (packs * v.item.packSize) + ' ' + v.item.name;
+    line.quantity = '1';
+    line.base_price_money = {amount:packs * v.price, currency:'USD'};
+  }
   const order = { location_id: location, line_items: lines, pricing_options: { auto_apply_taxes: false }, ...(taxes.length ? { taxes } : {}) };
-  const checkout_options = { redirect_url: origin + '/thanks', merchant_support_email: 'thegreatcookie@gmail.com' };
+  const checkout_options = { redirect_url: origin + (b.phoneCart ? '/thanks?phoneCart=1' : '/thanks'), merchant_support_email: 'thegreatcookie@gmail.com' };
   let note = `Website order: ${mode}${plan ? ', ' + plan : ''}`;
   const text = k => String(b[k] || '').replace(/\s+/g, ' ').trim().slice(0, 100), name = text('name'), digits = String(b.phone || '').replace(/\D/g, ''), phone_number = digits.length === 10 ? '+1' + digits : '+' + digits;
   if (!name || digits.length < 10 || digits.length > 15) return no(400, 'contact', 'Please add your name and a phone number.');
