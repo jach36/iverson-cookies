@@ -12,6 +12,18 @@ function rank({ item }) {
   const index = categoryOrder.findIndex(g => groupsFor(item).includes(g));
   return index < 0 ? categoryOrder.length : index;
 }
+function cakeRank({ item }) {
+  if (/cheesecake/i.test(item.name)) return 0;
+  if (/slice/i.test(item.name)) return 1;
+  if (/cookie cake/i.test(item.name)) return 3;
+  if (/pound cake/i.test(item.name)) return 4;
+  return 2; // Other cakes, including shortcake cups.
+}
+function compareCards(a, b) {
+  const category = group || categoryOrder[rank(a)];
+  if (!group && rank(a) !== rank(b)) return rank(a) - rank(b);
+  return mode === 'pickup' && category === 'Cakes' ? cakeRank(a) - cakeRank(b) : 0;
+}
 function show() {
   if (!menu) { grid.innerHTML = '<p>We can’t load the menu right now. Please call us at <a href="tel:+13018992711">301-899-2711</a>.</p>'; return; }
   const available = new Set(menu[mode].flatMap(groupsFor));
@@ -22,7 +34,8 @@ function show() {
   if (mode === 'pickup') how.textContent = 'Pick up at 3813 Branch Ave, Temple Hills, MD.';
   else if (!$('.zip', how)) { how.innerHTML = `<label class="zip">Shipping to<input inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code" value="${esc(zip)}"></label><span class="rate" aria-live="polite"></span><small>${esc(finePrint(menu.settings.rates))} For ${farPlaces(menu.settings.rates)}, <a class="link" href="mailto:${EMAIL}">email us</a> for a price.</small>`; rate(); }
   const cards = shelf(menu, mode);
-  const visible = group ? cards.filter(x => groupsFor(x.item).includes(group)) : cards.sort((a, b) => rank(a) - rank(b));
+  const visible = group ? cards.filter(x => groupsFor(x.item).includes(group)) : cards;
+  visible.sort(compareCards);
   grid.innerHTML = visible.map(x => card(x.item, x.art)).join('') || '<p>Nothing here today. Check back soon.</p>'; badges(); dispatchEvent(new Event('shelf'));
 }
 function rate() { $('.rate', how).textContent = zip.length === 5 ? explain(quote(menu.settings.rates, zip, 1), money) : ''; }

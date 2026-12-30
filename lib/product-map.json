@@ -525,6 +525,41 @@
         "Cakes"
       ],
       "image": "/img/desserts/italian-creme-cake-slice.webp"
+    },
+    "KO7BBG3B2YUKEMQ3OMHLUSWI": {
+      "label": "Oreo® Slice cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/oreo-slice-cake.webp"
+    },
+    "BGIPU4YP5BIETG65ZT5GTUFF": {
+      "label": "Biscoff Cheesecake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/biscoff-cheesecake-slice.webp"
+    },
+    "BG5AJEZ2SCUMWQ52LD6UOO2B": {
+      "label": "Biscoff Slice Cake",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/biscoff-slice-cake.webp"
+    },
+    "B4A2Q3WA4NGZ2BDMMNPWILDZ": {
+      "label": "Oreo Cheesecake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/oreo-cheesecake-slice.webp"
+    },
+    "AJKRJ2VFW3ATRGEPSG6FXTN5": {
+      "label": "Sweet Potato Cheesecake Slice",
+      "categories": [
+        "Cakes"
+      ],
+      "image": "/img/desserts/sweet-potato-cheesecake-slice.webp"
     }
   }
 }

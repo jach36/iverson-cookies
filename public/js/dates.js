@@ -35,7 +35,7 @@ export function shopTimestamp(local) {
 
 /** Reads the "Website settings" item description the owner edits in Square. */
 export function parseSettings(text = '') {
-  const s = { closures: [], rates: [], units: [], plans: {}, home: [], monthlyShip: 'every box', shipDays: 1, pickupHours: 3, problems: [] };
+  const s = { closures: [], rates: [], units: [], plans: {}, home: [], monthlyShip: 'every box', shipDays: 1, pickupHours: 1, problems: [] };
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
     // "Shipping to HI, AK, and overseas case-by-case pricing" works without the colon too.

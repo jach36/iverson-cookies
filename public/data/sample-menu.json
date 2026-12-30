@@ -1978,6 +1978,121 @@
      "image": null
     }
    ]
+  },
+  {
+   "id": "KO7BBG3B2YUKEMQ3OMHLUSWI",
+   "name": "Oreo® Slice cake",
+   "desc": "Rich slice of cake with crushed Oreo cookies, topped with whipped cream and a whole Oreo.",
+   "group": "Cakes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d9ac33f439ea069f0089687e8451c3bb5644886f/original.png",
+   "previewImage": "/img/menu/square/pickup-oreo-slice-cake-d9ac33f4.png",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "ERHECUYCLRNOQ562ZQ4JOBL7",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "BGIPU4YP5BIETG65ZT5GTUFF",
+   "name": "Biscoff Cheesecake Slice",
+   "desc": "Creamy Biscoff-infused cheesecake drizzled with sweet cookie butter drizzle and topped with a crunchy Biscoff cookie.",
+   "group": "Cakes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/2e4d7438ac130a84d0783d24698af922c7f1f6c0/original.png",
+   "previewImage": "/img/menu/square/pickup-biscoff-cheesecake-slice-2e4d7438.png",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "SKGWIH6ZZAJZFJDYZYWBVLIV",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "BG5AJEZ2SCUMWQ52LD6UOO2B",
+   "name": "Biscoff Slice Cake",
+   "desc": "Layers of creamy Biscoff spread and crunchy Biscoff biscuit crumbs topped on a Biscoff cake.",
+   "group": "Cakes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1d8456b2928e085cddcd40c6a216d5702451452a/original.png",
+   "previewImage": "/img/menu/square/pickup-biscoff-slice-cake-1d8456b2.png",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "6M2NHBBC6P2RCRMAK44YTBJG",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "B4A2Q3WA4NGZ2BDMMNPWILDZ",
+   "name": "Oreo Cheesecake Slice",
+   "desc": "Creamy cheesecake covered top-to-bottom in chocolate syrup & Oreo crumbs, finished with whipped cream icing and an Oreo cookie.",
+   "group": "Cakes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4f6bb025a058a0111a9971a81448e0d4f120bae0/original.png",
+   "previewImage": "/img/menu/square/pickup-oreo-cheesecake-slice-4f6bb025.png",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "SGEU73ZT335GQB2MVBHD7B2P",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "AJKRJ2VFW3ATRGEPSG6FXTN5",
+   "name": "Sweet Potato Cheesecake Slice",
+   "desc": "A delicious fusion of two favorites! Creamy, decadent cheesecake meets spiced, homemade sweet potato pie filling, finished with a crunchy crumble topping and whipped cream. Perfectly sweet, rich, and comforting.",
+   "group": "Cakes",
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/92b7764a49628a6931df7e0b38dfd2b47ab26b14/original.png",
+   "previewImage": "/img/menu/square/pickup-sweet-potato-cheesecake-slice-92b7764a.png",
+   "taxes": [
+    {
+     "name": "sales tax",
+     "percentage": "6.0"
+    }
+   ],
+   "variations": [
+    {
+     "id": "G7R6FPJ5Z3I3VKGQ6ULPZKC3",
+     "name": "Regular",
+     "price": 700,
+     "soldOut": false,
+     "image": null
+    }
+   ]
   }
  ],
  "snapshotAt": "2026-12-28T17:37:54.567Z"
