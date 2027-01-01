@@ -24,6 +24,7 @@ export async function onRequestPost(ctx) {
     for (const item of cart.packs) known.set(item.id,{...item.variations[0],item});
   }
   const lines = [];
+  const appointments = [];
   let cakeSlots;
   const packIds = new Set();
   if (b.phoneCart && b.items?.length > 60) return no(400,'bad','Please limit your cart to 60 items.');
@@ -45,13 +46,18 @@ export async function onRequestPost(ctx) {
       cakeSlots ??= cakeDays(menu);
       pickupLabel = cakePickupLabel(cakeSlots, l.cakePickupAt);
       if (!pickupLabel) return no(409, 'cakeSlot', 'Please remove the Cookie Cake and add it again with an available pickup time.');
-      if (b.cakeAck !== true) return no(400, 'cakeAck', 'Please acknowledge the separate Cookie Cake pickup time.');
+      appointments.push(l.cakePickupAt);
     }
     const detail = [pickupLabel, ...choices.writing, l.note].filter(Boolean).join(' • ');
     if (detail) line.note = detail.replace(/[\s•]+/g, ' ').trim().slice(0, 480);
     lines.push(line);
   }
   if (!lines.length || (mode === 'monthly' && (lines.length > 1 || lines[0].quantity !== '1'))) return no(400, 'bad', 'Your order is empty.');
+
+  // Only validated item appointments count. Square has one fulfillment per order.
+  const scheduledOnly = appointments.length === lines.length;
+  if (appointments.length && !scheduledOnly && b.cakeAck !== true)
+    return no(400, 'cakeAck', 'Please acknowledge the separate Cookie Cake pickup time.');
 
   const boxNote = String(b.boxNote || '').replace(/[\s\p{C}•]+/gu, ' ').trim().slice(0, 250), dateText = d => fmt(d, { month: 'short', day: 'numeric', year: 'numeric' }); let plan;
   if (mode === 'monthly') {
@@ -63,7 +69,7 @@ export async function onRequestPost(ctx) {
   }
 
   const schedule = { ...menu.settings, hours: menu.hours };
-  const n = notice(mode, schedule);
+  const n = scheduledOnly ? null : notice(mode, schedule);
   if (n && b.ack !== n.date) return no(409, 'notice', 'Please confirm the date first.', { notice: n });
 
   const { token, location } = account(env, side), origin = new URL(request.url).origin;
@@ -91,8 +97,9 @@ export async function onRequestPost(ctx) {
   const text = k => String(b[k] || '').replace(/\s+/g, ' ').trim().slice(0, 100), name = text('name'), digits = String(b.phone || '').replace(/\D/g, ''), phone_number = digits.length === 10 ? '+1' + digits : '+' + digits;
   if (!name || digits.length < 10 || digits.length > 15) return no(400, 'contact', 'Please add your name and a phone number.');
   if (mode === 'pickup') {
-    const [d, t] = typeof b.pickupAt === 'string' ? b.pickupAt.split('T') : [];
-    if (b.pickupAt !== `${d}T${t}` || !pickupDays(schedule).some(x => x.date === d && x.times.includes(t))) return no(409, 'slot', 'That pickup time isn’t available any more. Please pick another.');
+    const pickupAt = scheduledOnly ? appointments.sort()[0] : b.pickupAt;
+    const [d, t] = typeof pickupAt === 'string' ? pickupAt.split('T') : [];
+    if (pickupAt !== `${d}T${t}` || !pickupDays(schedule).some(x => x.date === d && x.times.includes(t))) return no(409, 'slot', 'That pickup time isn’t available any more. Please pick another.');
     order.fulfillments = [{ type: 'PICKUP', state: 'PROPOSED', pickup_details: { schedule_type: 'SCHEDULED', pickup_at: shopTimestamp(`${d}T${t}`), recipient: { display_name: name, phone_number }, ...(boxNote ? { note: boxNote } : {}) } }];
     note += `, ${fmt(d)} ${t}`;
   } else {

@@ -26,6 +26,7 @@ test('pickup checkout uses live modifier IDs and keeps the writing on the correc
     { type: 'ITEM', id: COOKIE_CAKE, item_data: { name: 'Cookie Cake',
       modifier_list_info: [{ modifier_list_id: 'flavor', min_selected_modifiers: 1 }, { modifier_list_id: 'message' }],
       variations: [{ id: 'size', item_variation_data: { name: '12 inch', price_money: { amount: 5500 } } }] } },
+    { type: 'ITEM', id: 'cookie', item_data: { name: 'Cookie', variations: [{ id: 'regular', item_variation_data: { name: 'Regular', price_money: { amount: 200 } } }] } },
     { type: 'MODIFIER_LIST', id: 'flavor', modifier_list_data: { name: 'Cookie Flavor', modifiers: [
       { id: 'chip', modifier_data: { name: 'Chocolate Chip', price_money: { amount: 0 } } },
       { id: 'pb', modifier_data: { name: 'Peanut Butter', price_money: { amount: 100 } } }
@@ -56,8 +57,9 @@ test('pickup checkout uses live modifier IDs and keeps the writing on the correc
   const slots = cakeDays(m);
   const items = ['chip', 'pb'].map((flavor, k) => ({ id: 'size', qty: 1, cakePickupAt: slots[k].date + 'T' + slots[k].times[0], selections: { flavor, message: 'Cake ' + k } }));
   assert.equal(cakeOptions(m.pickup[0], items[1].selections).extra, 100);
+  const mixed = [...items, { id: 'regular', qty: 1, cakePickupAt: items[0].cakePickupAt }];
   for (const invalid of [undefined, day.date + 'T00:00', day.date + 'T12:15']) {
-    const rejected = await post(items, invalid);
+    const rejected = await post(mixed, invalid);
     assert.equal(rejected.status, 409);
     assert.equal((await rejected.json()).error, 'slot');
     assert.equal(sent, undefined);
@@ -67,12 +69,17 @@ test('pickup checkout uses live modifier IDs and keeps the writing on the correc
     const r = await post([{ ...items[0], cakePickupAt: invalid }], picked);
     assert.equal((await r.json()).error, 'cakeSlot');
   }
-  assert.equal((await (await post(items, picked, false)).json()).error, 'cakeAck');
+  assert.equal((await (await post(mixed, picked, false)).json()).error, 'cakeAck');
   assert.equal(sent, undefined);
-  const result = await post(items, picked);
+  const result = await post(mixed, picked);
   assert.equal(pickup.schedule_type, 'SCHEDULED');
   assert.equal(pickup.pickup_at, shopTimestamp(picked));
   assert.equal(result.status, 200, await result.text());
+  assert.equal((await post([items[1]], undefined, false)).status, 200);
+  assert.equal(pickup.pickup_at, shopTimestamp(items[1].cakePickupAt));
+  assert.equal((await post([...items].reverse(), picked, false)).status, 200);
+  assert.equal(pickup.pickup_at, shopTimestamp(items[0].cakePickupAt));
+  sent.reverse();
   assert.deepEqual(sent.map(l => l.modifiers[0].catalog_object_id), ['chip', 'pb']);
   assert.deepEqual(sent.map(l => l.note), items.map((i, k) => cakePickupLabel(slots, i.cakePickupAt) + ' Writing: Cake ' + k));
 });
